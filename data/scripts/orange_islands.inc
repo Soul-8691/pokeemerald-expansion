@@ -7,6 +7,19 @@ OI_Common_EventScript_NurseJoy:: @ 0x816a2cf
 	release
 	end
 
+OI_Common_EventScript_PhoneCall:: @ 0x81a6a7a
+	goto_if_unset FLAG_SYS_POKEDEX_GET, EventScript_TurnOffPC
+	playse SE_PC_LOGIN
+	msgbox OI_Common_Text_SelectedPhoneCall
+	msgbox OI_Common_Text_WouldYouLikeToCall, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OI_Common_EventScript_PhoneCall_1
+	call OI_Common_EventScript_PhoneCall_2
+	goto OI_Common_EventScript_PhoneCall_1
+
+OI_Common_EventScript_PhoneCall_1:: @ 0x81a6ab2
+	msgbox OI_Common_Text_EndedPhoneCall
+	goto EventScript_PCMainMenu
+
 OI_Common_EventScript_CableClubReceptionist:: @ 0x81a8cf6
 	call CableClub_EventScript_UnionRoomAttendant_Frlg
 	end
@@ -89,6 +102,23 @@ OI_Common_EventScript_Clerk3:: @ 0x8944159
 	msgbox OI_Common_Text_PleaseComeAgain3
 	release
 	end
+
+OI_Common_EventScript_PhoneCall_2:: @ 0x8945e72
+	waitmessage
+	goto_if_eq VAR_OI_STORYLINE, 18, OI_Common_EventScript_PhoneCall_3
+	goto_if_set FLAG_OI_GS_BALL_GIVEN_TO_OAK, OI_Common_EventScript_PhoneCall_4
+	msgbox OI_Common_Text_HelloOohHiNiceTo
+	return
+
+OI_Common_EventScript_PhoneCall_3:: @ 0x8945e91
+	msgbox OI_Common_Text_HelloOohHiNiceTo2
+	setvar VAR_OI_STORYLINE, 19
+	setflag FLAG_OI_GS_BALL
+	goto OI_Common_EventScript_PhoneCall_1
+
+OI_Common_EventScript_PhoneCall_4:: @ 0x8945ea7
+	msgbox OI_Common_Text_HelloOohHiNiceTo3
+	goto OI_Common_EventScript_PhoneCall_1
 
 OI_Common_EventScript_Clerk2:: @ 0x894761b
 	lock
@@ -887,6 +917,16 @@ OI_Common_Movement_Player_4:: @ 0x8a5783e
 	walk_in_place_slow_up
 	step_end
 
+OI_Common_Text_SelectedPhoneCall:: @ 0x81a5bc6
+	.string "Selected PHONE CALL…$"
+
+OI_Common_Text_WouldYouLikeToCall:: @ 0x81a5c03
+	.string "Would you like to call PROFESSOR\n"
+	.string "OAK?$"
+
+OI_Common_Text_EndedPhoneCall:: @ 0x81a5c2e
+	.string "Ended PHONE CALL.$"
+
 OI_Common_Text_WelcomeToRocketBlimpsIf:: @ 0x8847572
 	.string "Welcome to ROCKET BLIMPS.\p"
 	.string "If you want to travel with a\n"
@@ -921,6 +961,78 @@ OI_Common_Text_HiThereMayIHelp3:: @ 0x8944171
 
 OI_Common_Text_PleaseComeAgain3:: @ 0x894418e
 	.string "Please come again!$"
+
+OI_Common_Text_HelloOohHiNiceTo:: @ 0x8945eb5
+	.string "...\n"
+	.string "...\p"
+	.string "Hello?\p"
+	.string "Ooh hi, {PLAYER}!\n"
+	.string "Nice to hear from you.\p"
+	.string "So how it’s going?\n"
+	.string "...\p"
+	.string "Good, good, no complaints.\p"
+	.string "Any news on the GS BALL?\n"
+	.string "...\p"
+	.string "You’re working on it? Well that’s\n"
+	.string "good to hear.\p"
+	.string "I’m really looking forward to\n"
+	.string "examine that GS BALL.\p"
+	.string "Call me if anything comes up!\p"
+	.string "Cya!\p"
+	.string "Beep...\n"
+	.string "Beep...$"
+
+OI_Common_Text_HelloOohHiNiceTo2:: @ 0x8945fcf
+	.string "...\n"
+	.string "...\p"
+	.string "Hello?\p"
+	.string "Ooh hi, {PLAYER}!\n"
+	.string "Nice to hear from you.\p"
+	.string "So how it’s going?\n"
+	.string "...\p"
+	.string "Good, good, no complaints.\p"
+	.string "...\n"
+	.string "...\p"
+	.string "You want to compete in the ORANGE\n"
+	.string "LEAGUE you say?\p"
+	.string "...\n"
+	.string "...\p"
+	.string "Well I think it doesn’t matter\n"
+	.string "what I want you to do.\p"
+	.string "When something like that gets in\n"
+	.string "your head there’s nothing that can\l"
+	.string "stop you.\p"
+	.string "Well, if that is what you want you\n"
+	.string "can have my blessing.\p"
+	.string "But remember, I will really\n"
+	.string "appreciate it if you find some\l"
+	.string "time to bring me the GS BALL.\p"
+	.string "...\n"
+	.string "...\p"
+	.string "Well, it was nice talking to you\n"
+	.string "{PLAYER}.\p"
+	.string "Call me if anything comes up!\p"
+	.string "Cya!\p"
+	.string "Beep...\n"
+	.string "Beep...$"
+
+OI_Common_Text_HelloOohHiNiceTo3:: @ 0x89461ed
+	.string "...\n"
+	.string "...\p"
+	.string "Hello?\p"
+	.string "Ooh hi, {PLAYER}!\n"
+	.string "Nice to hear from you.\p"
+	.string "So how it’s going?\n"
+	.string "...\p"
+	.string "Good, good, no complaints.\p"
+	.string "...\n"
+	.string "...\p"
+	.string "Well, it was nice talking to you\n"
+	.string "again.\p"
+	.string "Call me if you need to.\p"
+	.string "Cya!\p"
+	.string "Beep...\n"
+	.string "Beep...$"
 
 OI_Common_Text_HiThereMayIHelp2:: @ 0x8947633
 	.string "Hi, there!\n"

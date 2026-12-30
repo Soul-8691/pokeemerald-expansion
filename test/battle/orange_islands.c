@@ -1,5 +1,6 @@
 #include "global.h"
 #include "event_data.h"
+#include "event_scripts.h"
 #include "heal_location.h"
 #include "item.h"
 #include "malloc.h"
@@ -12,11 +13,17 @@
 #include "wild_encounter.h"
 #include "script_pokemon_util.h"
 #include "test/battle.h"
+#include "test/overworld_script.h"
 #include "constants/heal_locations.h"
 #include "constants/region_map_sections.h"
 
 void OI_SetNextWildMonShiny(struct ScriptContext *ctx);
 void OI_ClearNextWildMonShiny(struct ScriptContext *ctx);
+extern const u8 OI_Common_Text_SelectedPhoneCall[];
+extern const u8 OI_Common_Text_WouldYouLikeToCall[];
+extern const u8 OI_Common_Text_HelloOohHiNiceTo[];
+extern const u8 OI_Common_Text_HelloOohHiNiceTo2[];
+extern const u8 OI_Common_Text_HelloOohHiNiceTo3[];
 
 ASSUMPTIONS
 {
@@ -182,4 +189,52 @@ TEST("Orange Islands: Fly spots are towns on the town map and land in that town"
     EXPECT_EQ(FilterFlyDestination(regionMap), HEAL_LOCATION_OI_PALLET_TOWN);
     FlagClear(FLAG_WORLD_MAP_OI_PALLET_TOWN);
     Free(regionMap);
+}
+
+TEST("Orange Islands: the gift Lapras knows Surf in its first slot")
+{
+    ZeroPlayerPartyMons();
+    RUN_OVERWORLD_SCRIPT(
+        givemon SPECIES_PIKACHU, 10;
+        givemon SPECIES_LAPRAS, 10;
+        setmonmove PARTY_SIZE+1, 0, MOVE_SURF;
+    );
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_SPECIES), SPECIES_LAPRAS);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_MOVE1), MOVE_SURF);
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][1], MON_DATA_PP1), GetMovePP(MOVE_SURF));
+    EXPECT_NE(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_MOVE1), MOVE_SURF);
+}
+
+TEST("Orange Islands: Oak's intro and phone call texts fit the text box")
+{
+    static const u8 *const sTexts[] =
+    {
+        gOakSpeech_Text_OI_WelcomeBack, gOakSpeech_Text_OI_Look, gOakSpeech_Text_OI_AtYourPikachu, gOakSpeech_Text_OI_TheDayYouLeft,
+        gOakSpeech_Text_OI_ComeToMyLab, gOakSpeech_Text_OI_FillInThisForm, gOakSpeech_Text_OI_ISeeYouFilledInPlayer,
+        gOakSpeech_Text_OI_FillInRivalsName, gOakSpeech_Text_OI_ISeeYouFilledInRival, gOakSpeech_Text_OI_Great,
+        gOakSpeech_Text_OI_SeeYouAtMyLab, OI_Common_Text_SelectedPhoneCall, OI_Common_Text_WouldYouLikeToCall,
+        OI_Common_Text_HelloOohHiNiceTo, OI_Common_Text_HelloOohHiNiceTo2, OI_Common_Text_HelloOohHiNiceTo3,
+        gPikachuIntro_Text_OI_Page2, gPikachuIntro_Text_OI_Page3,
+    };
+    u8 line[128];
+
+    for (u32 i = 0; i < ARRAY_COUNT(sTexts); i++)
+    {
+        u32 length = 0;
+
+        StringExpandPlaceholders(gStringVar4, sTexts[i]);
+        for (const u8 *text = gStringVar4; ; text++)
+        {
+            if (*text != CHAR_NEWLINE && *text != CHAR_PROMPT_SCROLL && *text != CHAR_PROMPT_CLEAR && *text != EOS)
+            {
+                line[length++] = *text;
+                continue;
+            }
+            line[length] = EOS;
+            EXPECT_LE(GetStringWidth(FONT_NORMAL, line, 0), 27 * 8);
+            length = 0;
+            if (*text == EOS)
+                break;
+        }
+    }
 }

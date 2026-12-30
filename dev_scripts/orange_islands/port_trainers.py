@@ -267,8 +267,14 @@ def main():
         ids.append(f"    TRAINER_PIC_OI_{name}, {note}")
         graphics.append(f'{note}\nconst u32 gTrainerFrontPic_OI_{ident}[] = INCGFX_U32("{file}", ".4bpp.smol");\n'
                         f'const u16 gTrainerPalette_OI_{ident}[] = INCGFX_U16("{file}", ".gbapal");\n')
+        back = ""
+        if name == "ASH":  # the player; port_intro.py writes the picture
+            back_file = "graphics/trainers/back_pics/oi_ash.png"
+            graphics.append(f'const u8 gTrainerBackPic_OI_Ash[] = INCGFX_U8("{back_file}", ".4bpp"); // Orange Islands ROM index 0\n'
+                            f'const u16 gTrainerBackPicPalette_OI_Ash[] = INCGFX_U16("{back_file}", ".gbapal");\n')
+            back = "\n        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_OI_Ash, gTrainerBackPicPalette_OI_Ash, sBackAnims_Kanto),"
         table.append(f"    [TRAINER_PIC_OI_{name}] = {note}\n    {{\n        .frontPic = "
-                     f"TRAINER_FRONT_PIC(gTrainerFrontPic_OI_{ident}, gTrainerPalette_OI_{ident}),\n    }},")
+                     f"TRAINER_FRONT_PIC(gTrainerFrontPic_OI_{ident}, gTrainerPalette_OI_{ident}),{back}\n    }},")
     header, source = "include/constants/trainers.h", "src/data/graphics/trainers.h"
     block(header, "trainer pics", "\n".join(ids), "    TRAINER_PIC_COUNT,")
     block(source, "trainer pics", "\n".join(graphics), "#define TRAINER_FRONT_PIC(")

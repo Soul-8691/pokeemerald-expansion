@@ -1361,6 +1361,7 @@ gStdScripts_End::
 	.include "data/scripts/pokemon_league.inc"
 	.include "data/scripts/route23.inc"
 	.include "data/text/new_game_intro_frlg.inc"
+	.include "data/text/new_game_intro_oi.inc"
 	.include "data/scripts/trainers_frlg.inc"
 	.include "data/text/trainers_frlg.inc"
 	.include "data/text/ingame_trade_frlg.inc"

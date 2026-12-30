@@ -418,6 +418,7 @@ const u8 gText_Master[] = _("[Master]");
 const u8 gText_SomeonesPC[] = _("[Someone's PC]");
 const u8 gText_LanettesPC[] = _("[Lanette's PC]");
 const u8 gText_BillsPc[] = _("[Bill's PC]");
+const u8 gText_PhoneCall[] = _("[Phone Call]");
 const u8 gText_PlayersPC[] = _("{PLAYER}'s PC");
 const u8 gText_HallOfFame[] = _("[Hall of Fame]");
 const u8 gText_LogOff[] = _("[Log Off]");

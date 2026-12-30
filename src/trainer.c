@@ -12,7 +12,7 @@ static enum TrainerPicID GetRSTrainerPic(enum TrainerGender gender)
 
 static enum TrainerPicID GetKantoTrainerPic(enum TrainerGender gender)
 {
-    return gender == TRAINER_GENDER_MALE ? TRAINER_PIC_RED : TRAINER_PIC_LEAF;
+    return gender == TRAINER_GENDER_MALE ? TRAINER_PIC_OI_ASH : TRAINER_PIC_LEAF;
 }
 
 enum TrainerPicID GetPlayerTrainerPic(enum TrainerGender gender, enum GameVersion version)

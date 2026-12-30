@@ -18,8 +18,14 @@ EventScript_AccessPC::
 	switch VAR_RESULT
 	case 0, EventScript_AccessPokemonStorage
 	case 1, EventScript_AccessPlayersPC
+#if IS_FRLG
+	case 2, OI_Common_EventScript_PhoneCall
+	case 3, EventScript_AccessHallOfFame
+	case 4, EventScript_TurnOffPC
+#else
 	case 2, EventScript_AccessHallOfFame
 	case 3, EventScript_TurnOffPC
+#endif
 	case MULTI_B_PRESSED, EventScript_TurnOffPC
 	end
 

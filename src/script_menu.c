@@ -749,23 +749,40 @@ static void CreatePCMultichoice(void)
         pixelWidth = DisplayTextAndGetWidth(gText_HallOfFame, pixelWidth);
     }
 
+    // The phone call to Prof. Oak takes the place of his PC. As in FireRed it comes before the
+    // Hall of Fame, and is there once the player has the Pokédex or is champion.
+    bool32 hasPhoneCall = IS_FRLG && (FlagGet(FLAG_SYS_POKEDEX_GET) || FlagGet(FLAG_SYS_GAME_CLEAR));
+    u32 y = 33;
+    if (hasPhoneCall)
+        pixelWidth = DisplayTextAndGetWidth(gText_PhoneCall, pixelWidth);
+
     width = ConvertPixelWidthToTileWidth(pixelWidth);
 
     // Include Hall of Fame option if player is champion
     if (FlagGet(FLAG_SYS_GAME_CLEAR))
     {
-        numChoices = 4;
-        windowId = CreateWindowFromRect(0, 0, width, 8);
+        numChoices = 4 + hasPhoneCall;
+        windowId = CreateWindowFromRect(0, 0, width, numChoices * 2);
         SetStandardWindowBorderStyle(windowId, FALSE);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_HallOfFame, x, 33, TEXT_SKIP_DRAW, NULL);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, x, 49, TEXT_SKIP_DRAW, NULL);
+        if (hasPhoneCall)
+        {
+            AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_PhoneCall, x, y, TEXT_SKIP_DRAW, NULL);
+            y += 16;
+        }
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_HallOfFame, x, y, TEXT_SKIP_DRAW, NULL);
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, x, y + 16, TEXT_SKIP_DRAW, NULL);
     }
     else
     {
-        numChoices = 3;
-        windowId = CreateWindowFromRect(0, 0, width, 6);
+        numChoices = 3 + hasPhoneCall;
+        windowId = CreateWindowFromRect(0, 0, width, numChoices * 2);
         SetStandardWindowBorderStyle(windowId, FALSE);
-        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, x, 33, TEXT_SKIP_DRAW, NULL);
+        if (hasPhoneCall)
+        {
+            AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_PhoneCall, x, y, TEXT_SKIP_DRAW, NULL);
+            y += 16;
+        }
+        AddTextPrinterParameterized(windowId, FONT_NORMAL, gText_LogOff, x, y, TEXT_SKIP_DRAW, NULL);
     }
 
     // Change PC name if player has met Lanette

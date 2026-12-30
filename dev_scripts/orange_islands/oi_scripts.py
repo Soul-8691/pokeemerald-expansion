@@ -347,6 +347,8 @@ class Scripts:
                 line = self.plain(n, g)
             if line:
                 out.append("\t" + line)
+            if n == "givemon" and c.species(g["species"]) == "SPECIES_LAPRAS":  # not in Orange Islands: so it can Surf right away
+                out.append("\tsetmonmove PARTY_SIZE+1, 0, MOVE_SURF")
             i += used
             if n in STOP:
                 break

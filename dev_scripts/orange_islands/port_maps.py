@@ -31,6 +31,7 @@ FACINGS = {0: "BG_EVENT_PLAYER_FACING_ANY", 1: "BG_EVENT_PLAYER_FACING_NORTH", 2
 # Scripts Orange Islands runs from metatile behaviours, buttons and from the Climb Kit
 EXTRA_SCRIPTS = [(0x89B055C, "Whirlpool"), (0x8951824, "ClimbableWall"), (0x895343C, "ClimbKit"), (0x8A39F0D, "LockedDoor"),
                  (0x8A2E9D6, "ChampionFootprints"), (0x8A2943B, "Prophecy"),
+                 (0x81A6A7A, "PhoneCall"),  # PROF. OAK's PC in FireRed, see pc.inc
                  (0x8966508, "ScubaDive"), (0x89667A6, "ScubaSurface")]  # the last two: A and B buttons, hook at 0x9665A8
 # Orange Islands map section -> FireRed section with the same name
 SHARED_SECTIONS = {88: "PALLET_TOWN", 89: "ROUTE_1", 165: "WATER_PATH", 166: "RUIN_VALLEY", 167: "TRAINER_TOWER",

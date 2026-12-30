@@ -646,6 +646,9 @@ const u16 gTrainerPalette_OI_TuberM[] = INCGFX_U16("graphics/trainers/front_pics
 const u32 gTrainerFrontPic_OI_Ash[] = INCGFX_U32("graphics/trainers/front_pics/orange_islands/ash.png", ".4bpp.smol");
 const u16 gTrainerPalette_OI_Ash[] = INCGFX_U16("graphics/trainers/front_pics/orange_islands/ash.png", ".gbapal");
 
+const u8 gTrainerBackPic_OI_Ash[] = INCGFX_U8("graphics/trainers/back_pics/oi_ash.png", ".4bpp"); // Orange Islands ROM index 0
+const u16 gTrainerBackPicPalette_OI_Ash[] = INCGFX_U16("graphics/trainers/back_pics/oi_ash.png", ".gbapal");
+
 // END Orange Islands trainer pics
 #define TRAINER_FRONT_PIC(picFile, paletteFile, ...)                           \
     (const struct TrainerFrontPicInfo[])                                       \
@@ -1388,6 +1391,7 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     [TRAINER_PIC_OI_ASH] = // Orange Islands ROM index 135
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_OI_Ash, gTrainerPalette_OI_Ash),
+        .backPic = TRAINER_BACK_PIC(5, gTrainerBackPic_OI_Ash, gTrainerBackPicPalette_OI_Ash, sBackAnims_Kanto),
     },
     // END Orange Islands trainer pic table
 };

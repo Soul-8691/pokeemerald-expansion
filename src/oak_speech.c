@@ -24,7 +24,11 @@
 
 #if IS_FRLG
 
-#define INTRO_SPECIES SPECIES_NIDORAN_F
+#define INTRO_SPECIES SPECIES_PIKACHU
+
+// Orange Islands skips these two parts of FireRed's intro; the player is always Ash
+#define INTRO_HAS_CONTROLS_GUIDE FALSE
+#define INTRO_ASKS_GENDER FALSE
 
 enum
 {
@@ -121,7 +125,7 @@ extern const struct OamData gOamData_AffineOff_ObjNormal_32x32;
 extern const struct OamData gOamData_AffineOff_ObjNormal_32x16;
 extern const struct OamData gOamData_AffineOff_ObjNormal_16x8;
 
-static const u16 sOakSpeech_Background_Pals[] = INCGFX_U16("graphics/oak_speech/bg_tiles.png", ".gbapal"); // Shared by the Controls Guide, Pikachu Intro and Oak Speech scenes
+static const u16 sOakSpeech_Background_Pals[] = INCGFX_U16("graphics/oak_speech/orange_islands/bg.pal", ".gbapal"); // Shared by the Controls Guide, Pikachu Intro and Oak Speech scenes
 static const u32 sControlsGuide_PikachuIntro_Background_Tiles[] = INCGFX_U32("graphics/oak_speech/bg_tiles.png", ".4bpp.smol");
 static const u32 sPikachuIntro_Background_Tilemap[] = INCGFX_U32("graphics/oak_speech/pikachu_intro/tilemap.bin", ".smolTM");
 static const u32 sOakSpeech_Background_Tiles[] = INCGFX_U32("graphics/oak_speech/oak_speech_bg.png", ".4bpp.smol");
@@ -130,14 +134,14 @@ static const u16 sControlsGuide_Tilemap_Page2[] = INCBIN_U16("graphics/oak_speec
 static const u16 sControlsGuide_Tilemap_Page3[] = INCBIN_U16("graphics/oak_speech/controls_guide_page_3.bin");
 static const u16 sOakSpeech_Leaf_Pal[] = INCGFX_U16("graphics/oak_speech/leaf/pal.pal", ".gbapal");
 static const u32 sOakSpeech_Leaf_Tiles[] = INCGFX_U32("graphics/oak_speech/leaf/pic.png", ".8bpp.smol");
-static const u16 sOakSpeech_Red_Pal[] = INCGFX_U16("graphics/oak_speech/red/pal.pal", ".gbapal");
-static const u32 sOakSpeech_Red_Tiles[] = INCGFX_U32("graphics/oak_speech/red/pic.png", ".8bpp.smol");
-static const u16 sOakSpeech_Oak_Pal[] = INCGFX_U16("graphics/oak_speech/oak/pal.pal", ".gbapal");
-static const u32 sOakSpeech_Oak_Tiles[] = INCGFX_U32("graphics/oak_speech/oak/pic.png", ".8bpp.smol");
-static const u16 sOakSpeech_Rival_Pal[] = INCGFX_U16("graphics/oak_speech/rival/pal.pal", ".gbapal");
-static const u32 sOakSpeech_Rival_Tiles[] = INCGFX_U32("graphics/oak_speech/rival/pic.png", ".8bpp.smol");
-static const u16 sOakSpeech_Platform_Pal[] = INCGFX_U16("graphics/oak_speech/platform.pal", ".gbapal");
-static const u16 sPikachuIntro_Pikachu_Pal[] = INCGFX_U16("graphics/oak_speech/pikachu_intro/pikachu.pal", ".gbapal");
+static const u16 sOakSpeech_Ash_Pal[] = INCGFX_U16("graphics/oak_speech/orange_islands/ash.pal", ".gbapal");
+static const u32 sOakSpeech_Ash_Tiles[] = INCGFX_U32("graphics/oak_speech/orange_islands/ash.png", ".8bpp.smol");
+static const u16 sOakSpeech_Oak_Pal[] = INCGFX_U16("graphics/oak_speech/orange_islands/oak.pal", ".gbapal");
+static const u32 sOakSpeech_Oak_Tiles[] = INCGFX_U32("graphics/oak_speech/orange_islands/oak.png", ".8bpp.smol");
+static const u16 sOakSpeech_Rival_Pal[] = INCGFX_U16("graphics/oak_speech/orange_islands/gary.pal", ".gbapal");
+static const u32 sOakSpeech_Rival_Tiles[] = INCGFX_U32("graphics/oak_speech/orange_islands/gary.png", ".8bpp.smol");
+static const u16 sOakSpeech_Platform_Pal[] = INCGFX_U16("graphics/oak_speech/orange_islands/platform.pal", ".gbapal");
+static const u16 sPikachuIntro_Pikachu_Pal[] = INCGFX_U16("graphics/oak_speech/orange_islands/pikachu.pal", ".gbapal");
 static const u32 sOakSpeech_Platform_Gfx[] = INCGFX_U32("graphics/oak_speech/platform.png", ".4bpp.smol");
 static const u32 sPikachuIntro_PikachuBody_Gfx[] = INCGFX_U32("graphics/oak_speech/pikachu_intro/body.png", ".4bpp.smol");
 static const u32 sPikachuIntro_PikachuEars_Gfx[] = INCGFX_U32("graphics/oak_speech/pikachu_intro/ears.png", ".4bpp.smol");
@@ -347,8 +351,8 @@ enum
 static const u8 *const sPikachuIntro_Strings[NUM_PIKACHU_INTRO_PAGES] =
 {
     [PIKACHU_INTRO_PAGE_1] = gPikachuIntro_Text_Page1,
-    [PIKACHU_INTRO_PAGE_2] = gPikachuIntro_Text_Page2,
-    [PIKACHU_INTRO_PAGE_3] = gPikachuIntro_Text_Page3
+    [PIKACHU_INTRO_PAGE_2] = gPikachuIntro_Text_OI_Page2,
+    [PIKACHU_INTRO_PAGE_3] = gPikachuIntro_Text_OI_Page3
 };
 
 #define GFX_TAG_PLATFORM     0x1000
@@ -652,8 +656,8 @@ static const u8 *const sFemaleNameChoices[] =
 static const u8 *const sRivalNameChoices[] =
 {
 #if defined(FIRERED)
+    gNameChoice_Gary, // The default name
     gNameChoice_Green,
-    gNameChoice_Gary,
     gNameChoice_Kaz,
     gNameChoice_Toru
 #else
@@ -778,19 +782,35 @@ static void Task_NewGameScene(u8 taskId)
         FillBgTilemapBufferRect_Palette0(1, 0xD00F, 0,  0, 30, 2);
         FillBgTilemapBufferRect_Palette0(1, 0xD002, 0,  2, 30, 1);
         FillBgTilemapBufferRect_Palette0(1, 0xD00E, 0, 19, 30, 1);
-        ControlsGuide_LoadPage1();
+        if (INTRO_HAS_CONTROLS_GUIDE)
+        {
+            ControlsGuide_LoadPage1();
+            gTasks[taskId].tTextCursorSpriteId = CreateTextCursorSprite(0, 230, 149, 0, 0);
+        }
+        else
+        {
+            CopyBgTilemapBufferToVram(1);
+            FillPalette(RGB_BLACK, BG_PLTT_ID(0), PLTT_SIZEOF(1));
+        }
         gPaletteFade.bufferTransferDisabled = FALSE;
-        gTasks[taskId].tTextCursorSpriteId = CreateTextCursorSprite(0, 230, 149, 0, 0);
         BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
         break;
     case 10:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        if (INTRO_HAS_CONTROLS_GUIDE)
+            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
         SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_MODE_0 | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON);
         ShowBg(0);
         ShowBg(1);
         SetVBlankCallback(VBlankCB_NewGameScene);
-        PlayBGM(MUS_RG_NEW_GAME_INSTRUCT);
-        gTasks[taskId].func = Task_ControlsGuide_HandleInput;
+        if (INTRO_HAS_CONTROLS_GUIDE)
+        {
+            PlayBGM(MUS_RG_NEW_GAME_INSTRUCT);
+            gTasks[taskId].func = Task_ControlsGuide_HandleInput;
+        }
+        else
+        {
+            gTasks[taskId].func = Task_PikachuIntro_LoadPage1; // fades in
+        }
         gMain.state = 0;
         return;
     }
@@ -1151,7 +1171,7 @@ static void Task_OakSpeech_WelcomeToTheWorld(u8 taskId)
         }
         else
         {
-            OakSpeechPrintMessage(gOakSpeech_Text_WelcomeToTheWorld, sOakSpeechResources->textSpeed, FALSE);
+            OakSpeechPrintMessage(gOakSpeech_Text_OI_WelcomeBack, sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_ThisWorld;
         }
     }
@@ -1161,7 +1181,7 @@ static void Task_OakSpeech_ThisWorld(u8 taskId)
 {
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
-        OakSpeechPrintMessage(gOakSpeech_Text_ThisWorld, sOakSpeechResources->textSpeed, FALSE);
+        OakSpeechPrintMessage(gOakSpeech_Text_OI_Look, sOakSpeechResources->textSpeed, FALSE);
         gTasks[taskId].tTimer = 30;
         gTasks[taskId].func = Task_OakSpeech_ReleaseNidoranFFromPokeBall;
     }
@@ -1197,7 +1217,7 @@ static void Task_OakSpeech_IsInhabitedFarAndWide(u8 taskId)
         gTasks[taskId].tTimer++;
         if (gTasks[taskId].tTimer == 32)
         {
-            OakSpeechPrintMessage(gOakSpeech_Text_IsInhabitedFarAndWide, sOakSpeechResources->textSpeed, FALSE);
+            OakSpeechPrintMessage(gOakSpeech_Text_OI_AtYourPikachu, sOakSpeechResources->textSpeed, FALSE);
             PlayCry_Normal(INTRO_SPECIES, 0);
         }
     }
@@ -1207,7 +1227,7 @@ static void Task_OakSpeech_IStudyPokemon(u8 taskId)
 {
     if (!IsTextPrinterActiveOnWindow(WIN_INTRO_TEXTBOX))
     {
-        OakSpeechPrintMessage(gOakSpeech_Text_IStudyPokemon, sOakSpeechResources->textSpeed, FALSE);
+        OakSpeechPrintMessage(gOakSpeech_Text_OI_TheDayYouLeft, sOakSpeechResources->textSpeed, FALSE);
         gTasks[taskId].func = Task_OakSpeech_ReturnNidoranFToPokeBall;
     }
 }
@@ -1250,7 +1270,7 @@ static void Task_OakSpeech_TellMeALittleAboutYourself(u8 taskId)
         }
         else
         {
-            OakSpeechPrintMessage(gOakSpeech_Text_TellMeALittleAboutYourself, sOakSpeechResources->textSpeed, FALSE);
+            OakSpeechPrintMessage(gOakSpeech_Text_OI_ComeToMyLab, sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_FadeOutOak;
         }
     }
@@ -1264,7 +1284,7 @@ static void Task_OakSpeech_FadeOutOak(u8 taskId)
     {
         ClearDialogWindowAndFrame(WIN_INTRO_TEXTBOX, 1);
         CreateFadeInTask(taskId, 2);
-        tTimer = 48;
+        tTimer = INTRO_ASKS_GENDER ? 48 : 0;
         gTasks[taskId].func = Task_OakSpeech_AskPlayerGender;
     }
 }
@@ -1283,8 +1303,16 @@ static void Task_OakSpeech_AskPlayerGender(u8 taskId)
         {
             tTrainerPicPosX = -60;
             ClearTrainerPic();
-            OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerGender, sOakSpeechResources->textSpeed, FALSE);
-            gTasks[taskId].func = Task_OakSpeech_ShowGenderOptions;
+            if (INTRO_ASKS_GENDER)
+            {
+                OakSpeechPrintMessage(gOakSpeech_Text_AskPlayerGender, sOakSpeechResources->textSpeed, FALSE);
+                gTasks[taskId].func = Task_OakSpeech_ShowGenderOptions;
+            }
+            else
+            {
+                gSaveBlock2Ptr->playerGender = TRAINER_GENDER_MALE;
+                gTasks[taskId].func = Task_OakSpeech_LoadPlayerPic;
+            }
         }
     }
 }
@@ -1366,7 +1394,7 @@ static void Task_OakSpeech_YourNameWhatIsIt(u8 taskId)
         else
         {
             tTrainerPicPosX = 0;
-            OakSpeechPrintMessage(gOakSpeech_Text_YourNameWhatIsIt, sOakSpeechResources->textSpeed, FALSE);
+            OakSpeechPrintMessage(gOakSpeech_Text_OI_FillInThisForm, sOakSpeechResources->textSpeed, FALSE);
             gTasks[taskId].func = Task_OakSpeech_FadeOutForPlayerNamingScreen;
         }
     }
@@ -1407,7 +1435,7 @@ static void Task_OakSpeech_RepeatNameQuestion(u8 taskId)
 {
     PrintNameChoiceOptions(taskId, sOakSpeechResources->hasPlayerBeenNamed);
     if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
-        OakSpeechPrintMessage(gOakSpeech_Text_YourNameWhatIsIt, 0, FALSE);
+        OakSpeechPrintMessage(gOakSpeech_Text_OI_FillInThisForm, 0, FALSE);
     else
         OakSpeechPrintMessage(gOakSpeech_Text_YourRivalsNameWhatWasIt, 0, FALSE);
     gTasks[taskId].func = Task_OakSpeech_HandleRivalNameInput;
@@ -1470,9 +1498,9 @@ static void Task_OakSpeech_ConfirmName(u8 taskId)
         if (tNameNotConfirmed == TRUE)
         {
             if (sOakSpeechResources->hasPlayerBeenNamed == FALSE)
-                StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_SoYourNameIsPlayer);
+                StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_OI_ISeeYouFilledInPlayer);
             else
-                StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_ConfirmRivalName);
+                StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_OI_ISeeYouFilledInRival);
             OakSpeechPrintMessage(gStringVar4, sOakSpeechResources->textSpeed, TRUE);
             tNameNotConfirmed = FALSE;
             tTimer = 25;
@@ -1508,7 +1536,7 @@ static void Task_OakSpeech_HandleConfirmNameInput(u8 taskId)
         }
         else
         {
-            StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_RememberRivalsName);
+            StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_OI_Great);
             OakSpeechPrintMessage(gStringVar4, sOakSpeechResources->textSpeed, TRUE);
             gTasks[taskId].func = Task_OakSpeech_FadeOutRivalPic;
         }
@@ -1564,7 +1592,7 @@ static void Task_OakSpeech_AskRivalsName(u8 taskId)
 
     if (tTrainerPicFadeState != 0)
     {
-        OakSpeechPrintMessage(gOakSpeech_Text_WhatWasHisName, sOakSpeechResources->textSpeed, FALSE);
+        OakSpeechPrintMessage(gOakSpeech_Text_OI_FillInRivalsName, sOakSpeechResources->textSpeed, FALSE);
         sOakSpeechResources->hasPlayerBeenNamed = TRUE;
         gTasks[taskId].func = Task_OakSpeech_MoveRivalDisplayNameOptions;
     }
@@ -1600,7 +1628,7 @@ static void Task_OakSpeech_LetsGo(u8 taskId)
 {
     if (gTasks[taskId].tTrainerPicFadeState != 0)
     {
-        StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_LetsGo);
+        StringExpandPlaceholders(gStringVar4, gOakSpeech_Text_OI_SeeYouAtMyLab);
         OakSpeechPrintMessage(gStringVar4, sOakSpeechResources->textSpeed, TRUE);
         gTasks[taskId].tTimer = 30;
         gTasks[taskId].func = Task_OakSpeech_FadeOutBGM;
@@ -1975,8 +2003,8 @@ static void LoadTrainerPic(u16 whichPic, u16 tileOffset)
     switch (whichPic)
     {
     case MALE_PLAYER_PIC:
-        LoadPalette(sOakSpeech_Red_Pal, BG_PLTT_ID(4), sizeof(sOakSpeech_Red_Pal));
-        DecompressDataWithHeaderVram(sOakSpeech_Red_Tiles, (void *)VRAM + 0x600 + tileOffset);
+        LoadPalette(sOakSpeech_Ash_Pal, BG_PLTT_ID(4), sizeof(sOakSpeech_Ash_Pal));
+        DecompressDataWithHeaderVram(sOakSpeech_Ash_Tiles, (void *)VRAM + 0x600 + tileOffset);
         break;
     case FEMALE_PLAYER_PIC:
         LoadPalette(sOakSpeech_Leaf_Pal, BG_PLTT_ID(4), sizeof(sOakSpeech_Leaf_Pal));
