@@ -72,6 +72,9 @@ static const u16 sKantoSubregionMapsecs[KANTO_SUBREGION_COUNT][30] = {
 
 enum KantoSubRegion GetKantoSubregion(u32 mapSecId)
 {
+    if (IsOrangeIslandsSectionId(mapSecId))
+        return KANTO_SUBREGION_ORANGE_ISLANDS;
+
     for (u32 i = KANTO_SUBREGION_KANTO; i <= KANTO_SUBREGION_SEVII67; i++)
     {
         for (u32 j = 0; sKantoSubregionMapsecs[i][j] != MAPSEC_NONE; j++)

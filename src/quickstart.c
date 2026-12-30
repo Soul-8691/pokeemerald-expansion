@@ -75,7 +75,7 @@ static inline enum TrainerGender SetQuickstartPlayerGender()
 static void CB2_SkipToNewGame(void)
 {
 #if IS_FRLG
-    static const u8 sText_PlayerMale[] = _("[Red]");
+    static const u8 sText_PlayerMale[] = _("[Ash]");
     static const u8 sText_PlayerFemale[] = _("[Leaf]");
     static const u8 sText_Rival[] = _("[Blue]");
 #else

@@ -1333,279 +1333,571 @@
     },
     {
       "id": "MAPSEC_OI_TANGELO_ISLAND",
-      "name": "[Tangelo Island]"
+      "name": "[Tangelo Island]",
+      "x": 1,
+      "y": 10,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_MIKAN_ISLAND",
-      "name": "[Mikan Island]"
+      "name": "[Mikan Island]",
+      "x": 1,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_MANDARIN_NORTH",
-      "name": "[Mandarin North]"
+      "name": "[Mandarin North]",
+      "x": 4,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_SUNBURST_ISLAND",
-      "name": "[Sunburst Island]"
+      "name": "[Sunburst Island]",
+      "x": 4,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_TROVITOPOLIS",
-      "name": "[Trovitopolis]"
+      "name": "[Trovitopolis]",
+      "x": 10,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_NAVEL_ISLAND",
-      "name": "[Navel Island]"
+      "name": "[Navel Island]",
+      "x": 20,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_MORO_ISLAND",
-      "name": "[Moro Island]"
+      "name": "[Moro Island]",
+      "x": 19,
+      "y": 11,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_MURCOTT_ISLAND",
-      "name": "[Murcott Island]"
+      "name": "[Murcott Island]",
+      "x": 17,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_MANDARIN_SOUTH",
-      "name": "[Mandarin South]"
+      "name": "[Mandarin South]",
+      "x": 12,
+      "y": 14,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_YAMBERA",
-      "name": "[Yambera]"
+      "name": "[Yambera]",
+      "x": 12,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_KINNOW_ISLAND",
-      "name": "[Kinnow Island]"
+      "name": "[Kinnow Island]",
+      "x": 14,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_VALENCIA_ISLAND",
-      "name": "[Valencia Island]"
+      "name": "[Valencia Island]",
+      "x": 4,
+      "y": 11,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_A",
-      "name": "[Route A]"
+      "name": "[Route A]",
+      "x": 1,
+      "y": 11,
+      "width": 3,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_B",
-      "name": "[Route B]"
+      "name": "[Route B]",
+      "x": 1,
+      "y": 8,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_OI_ROUTE_C",
-      "name": "[Route C]"
+      "name": "[Route C]",
+      "x": 1,
+      "y": 6,
+      "width": 3,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_D",
-      "name": "[Route D]"
+      "name": "[Route D]",
+      "x": 4,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_E",
-      "name": "[Route E]"
+      "name": "[Route E]",
+      "x": 4,
+      "y": 9,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_OI_PINKAN_ISLAND",
-      "name": "[Pinkan Island]"
+      "name": "[Pinkan Island]",
+      "x": 7,
+      "y": 9,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_F",
-      "name": "[Route F]"
+      "name": "[Route F]",
+      "x": 9,
+      "y": 7,
+      "width": 1,
+      "height": 5
     },
     {
       "id": "MAPSEC_OI_FUKUHARA_ISLAND",
-      "name": "[Fukuhara Island]"
+      "name": "[Fukuhara Island]",
+      "x": 12,
+      "y": 9,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_G",
-      "name": "[Route G]"
+      "name": "[Route G]",
+      "x": 13,
+      "y": 9,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_H",
-      "name": "[Route H]"
+      "name": "[Route H]",
+      "x": 14,
+      "y": 7,
+      "width": 6,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_I",
-      "name": "[Route I]"
+      "name": "[Route I]",
+      "x": 20,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_GRAPEFRUIT_ISLANDS",
-      "name": "[Grapefruit Islands]"
+      "name": "[Grapefruit Islands]",
+      "x": 19,
+      "y": 9,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_J",
-      "name": "[Route J]"
+      "name": "[Route J]",
+      "x": 15,
+      "y": 11,
+      "width": 4,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_GOLDEN_ISLAND",
-      "name": "[Golden Island]"
+      "name": "[Golden Island]",
+      "x": 15,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_K",
-      "name": "[Route K]"
+      "name": "[Route K]",
+      "x": 15,
+      "y": 13,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_L",
-      "name": "[Route L]"
+      "name": "[Route L]",
+      "x": 13,
+      "y": 14,
+      "width": 5,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_M",
-      "name": "[Route M]"
+      "name": "[Route M]",
+      "x": 12,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_N",
-      "name": "[Route N]"
+      "name": "[Route N]",
+      "x": 10,
+      "y": 12,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_O",
-      "name": "[Route O]"
+      "name": "[Route O]",
+      "x": 9,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_P",
-      "name": "[Route P]"
+      "name": "[Route P]",
+      "x": 8,
+      "y": 11,
+      "width": 1,
+      "height": 2
     },
     {
       "id": "MAPSEC_OI_ROUTE_Q",
-      "name": "[Route Q]"
+      "name": "[Route Q]",
+      "x": 9,
+      "y": 6,
+      "width": 4,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_VALENCIA_PARK",
-      "name": "[Valencia Park]"
+      "name": "[Valencia Park]",
+      "x": 4,
+      "y": 11,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_POKEMON_PARK",
-      "name": "[Pokémon Park]"
+      "name": "[Pokémon Park]",
+      "x": 1,
+      "y": 10,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_POKEMON_SHOWBOAT",
-      "name": "[Pokémon Showboat]"
+      "name": "[Pokémon Showboat]",
+      "x": 14,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_SEWERS",
-      "name": "[Sewers]"
+      "name": "[Sewers]",
+      "x": 10,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_NAVEL_MOUNTAIN",
-      "name": "[Navel Mountain]"
+      "name": "[Navel Mountain]",
+      "x": 20,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_CRYSTAL_CAVE",
-      "name": "[Crystal Cave]"
+      "name": "[Crystal Cave]",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_BAY_CAVE",
-      "name": "[Bay Cave]"
+      "name": "[Bay Cave]",
+      "x": 0,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_FAIRCHILD_ISLAND",
-      "name": "[Fairchild Island]"
+      "name": "[Fairchild Island]",
+      "x": 9,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_LIGHTNING_ISLAND",
-      "name": "[Lightning Island]"
+      "name": "[Lightning Island]",
+      "x": 11,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ORANGE_LEAGUE",
-      "name": "[Orange League]"
+      "name": "[Orange League]",
+      "x": 6,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_CLEOPATRA_ISLAND",
-      "name": "[Cleopatra Island]"
+      "name": "[Cleopatra Island]",
+      "x": 15,
+      "y": 4,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ASCORBIA_FOREST",
-      "name": "[Ascorbia Forest]"
+      "name": "[Ascorbia Forest]",
+      "x": 18,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_BUTWAL_ISLAND",
-      "name": "[Butwal Island]"
+      "name": "[Butwal Island]",
+      "x": 16,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ICE_ISLAND",
-      "name": "[Ice Island]"
+      "name": "[Ice Island]",
+      "x": 11,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_RIND_ISLAND",
-      "name": "[Rind Island]"
+      "name": "[Rind Island]",
+      "x": 6,
+      "y": 3,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_TROVITA_ISLAND",
-      "name": "[Trovita Island]"
+      "name": "[Trovita Island]",
+      "x": 8,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_SHAMOUTI_ISLAND",
-      "name": "[Shamouti Island]"
+      "name": "[Shamouti Island]",
+      "x": 11,
+      "y": 4,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ASCORBIA_ISLAND",
-      "name": "[Ascorbia Island]"
+      "name": "[Ascorbia Island]",
+      "x": 18,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_KUMQUAT_ISLAND",
-      "name": "[Kumquat Island]"
+      "name": "[Kumquat Island]",
+      "x": 11,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_PUMMELO_ISLAND",
-      "name": "[Pummelo Island]"
+      "name": "[Pummelo Island]",
+      "x": 6,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_TARROCO_ISLAND",
-      "name": "[Tarroco Island]"
+      "name": "[Tarroco Island]",
+      "x": 8,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_HAMLIN_ISLAND",
-      "name": "[Hamlin Island]"
+      "name": "[Hamlin Island]",
+      "x": 10,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_R",
-      "name": "[Route R]"
+      "name": "[Route R]",
+      "x": 13,
+      "y": 4,
+      "width": 5,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_S",
-      "name": "[Route S]"
+      "name": "[Route S]",
+      "x": 12,
+      "y": 2,
+      "width": 6,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_T",
-      "name": "[Route T]"
+      "name": "[Route T]",
+      "x": 9,
+      "y": 2,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_U",
-      "name": "[Route U]"
+      "name": "[Route U]",
+      "x": 6,
+      "y": 3,
+      "width": 4,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_V",
-      "name": "[Route V]"
+      "name": "[Route V]",
+      "x": 4,
+      "y": 1,
+      "width": 2,
+      "height": 3
     },
     {
       "id": "MAPSEC_OI_ROUTE_W",
-      "name": "[Route W]"
+      "name": "[Route W]",
+      "x": 6,
+      "y": 0,
+      "width": 2,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_ROUTE_X",
-      "name": "[Route X]"
+      "name": "[Route X]",
+      "x": 9,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_UNDERWATER",
-      "name": "[Underwater]"
+      "name": "[Underwater]",
+      "x": 14,
+      "y": 7,
+      "width": 6,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_HAMLIN_FIELDS",
-      "name": "[Hamlin Fields]"
+      "name": "[Hamlin Fields]",
+      "x": 10,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_NEW_ISLAND",
-      "name": "[New Island]"
+      "name": "[New Island]",
+      "x": 14,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_SALVEYO_ISLAND",
-      "name": "[Salveyo Island]"
+      "name": "[Salveyo Island]",
+      "x": 4,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_FIRE_ISLAND",
-      "name": "[Fire Island]"
+      "name": "[Fire Island]",
+      "x": 11,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_MURCOTT_MEADOWS",
-      "name": "[Murcott Meadows]"
+      "name": "[Murcott Meadows]",
+      "x": 17,
+      "y": 13,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_OI_KANTO",
-      "name": "[Kanto]"
+      "name": "[Kanto]",
+      "x": 5,
+      "y": 11,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_OI_ROCKET_HIDEOUT",
+      "name": "[Rocket Hideout]",
+      "x": 4,
+      "y": 6,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_OI_ROCKET_WAREHOUSE",
+      "name": "[Rocket Warehouse]",
+      "x": 18,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_SPECIAL_AREA",
@@ -1624,14 +1916,6 @@
       "name": "[Magma Hideout]",
       "x": 6,
       "y": 3,
-      "width": 1,
-      "height": 1
-    },
-    {
-      "id": "MAPSEC_MIRAGE_TOWER",
-      "name": "[Mirage Tower]",
-      "x": 8,
-      "y": 2,
       "width": 1,
       "height": 1
     },
@@ -1662,14 +1946,6 @@
     {
       "id": "MAPSEC_TERRA_CAVE",
       "name": "[Terra Cave]"
-    },
-    {
-      "id": "MAPSEC_DESERT_UNDERPASS",
-      "name": "[Desert Underpass]",
-      "x": 2,
-      "y": 0,
-      "width": 1,
-      "height": 1
     },
     {
       "id": "MAPSEC_ALTERING_CAVE",

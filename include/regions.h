@@ -6,6 +6,11 @@
 
 enum KantoSubRegion GetKantoSubregion(u32 mapSecId);
 
+static inline bool32 IsOrangeIslandsSectionId(u32 sectionId)
+{
+    return sectionId >= MAPSEC_OI_TANGELO_ISLAND && sectionId < MAPSEC_SPECIAL_AREA;
+}
+
 static inline enum Region GetRegionForSectionId(u32 sectionId)
 {
     if (sectionId >= KANTO_MAPSEC_START && sectionId < MAPSEC_SPECIAL_AREA)

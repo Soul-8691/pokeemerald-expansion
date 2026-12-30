@@ -10,6 +10,7 @@
 #include "overworld.h"
 #include "palette.h"
 #include "region_map.h"
+#include "regions.h"
 #include "sound.h"
 #include "strings.h"
 #include "text.h"
@@ -217,8 +218,9 @@ static void PrintRegionMapSecName(void)
 {
     if (sFieldRegionMapHandler->regionMap.mapSecType != MAPSECTYPE_NONE)
     {
+        u32 fontId = GetFontIdToFit(sFieldRegionMapHandler->regionMap.mapSecName, FONT_NORMAL, 0, WindowWidthPx(WIN_MAPSEC_NAME));
         FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
-        AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFieldRegionMapHandler->regionMap.mapSecName, 0, 1, 0, NULL);
+        AddTextPrinterParameterized(WIN_MAPSEC_NAME, fontId, sFieldRegionMapHandler->regionMap.mapSecName, 0, 1, 0, NULL);
         ScheduleBgCopyTilemapToVram(WIN_MAPSEC_NAME);
     }
     else
@@ -230,9 +232,12 @@ static void PrintRegionMapSecName(void)
 
 static void PrintTitleWindowText(void)
 {
+    static const u8 sText_OrangeIslands[] = _("[Orange Is.]");
     static const u8 FlyPromptText[] = _("{R_BUTTON} [Fly]");
     const u8 *region;
-    if (IS_FRLG)
+    if (IsOrangeIslandsSectionId(gMapHeader.regionMapSectionId))
+        region = sText_OrangeIslands;
+    else if (IS_FRLG)
         region = gText_Kanto;
     else
         region = gText_Hoenn;

@@ -1,9 +1,19 @@
 #include "global.h"
 #include "event_data.h"
+#include "heal_location.h"
+#include "item.h"
+#include "malloc.h"
+#include "menu.h"
+#include "overworld.h"
 #include "pokemon.h"
+#include "region_map.h"
+#include "string_util.h"
+#include "text.h"
 #include "wild_encounter.h"
 #include "script_pokemon_util.h"
 #include "test/battle.h"
+#include "constants/heal_locations.h"
+#include "constants/region_map_sections.h"
 
 void OI_SetNextWildMonShiny(struct ScriptContext *ctx);
 void OI_ClearNextWildMonShiny(struct ScriptContext *ctx);
@@ -109,4 +119,67 @@ TEST("Orange Islands: Crystal Onix learns Crystal Throw and Crystal Slide")
     }
     EXPECT(crystalThrow);
     EXPECT(crystalSlide);
+}
+
+TEST("Orange Islands: item descriptions fit the bag's description window")
+{
+    u32 lines = 1, length = 0;
+    u8 line[64];
+
+    for (u32 item = ITEM_OI_SHOWBOAT_PASS; item <= ITEM_OI_WINNER_TROPHY; item++)
+    {
+        lines = 1;
+        length = 0;
+        for (const u8 *text = GetItemDescription(item); ; text++)
+        {
+            if (*text != CHAR_NEWLINE && *text != EOS)
+            {
+                line[length++] = *text;
+                continue;
+            }
+            line[length] = EOS;
+            EXPECT_LE(GetStringWidth(FONT_NORMAL, line, 0), 14 * 8 - 3);
+            length = 0;
+            if (*text == EOS)
+                break;
+            lines++;
+        }
+        EXPECT_LE(lines, 3);
+    }
+}
+
+TEST("Orange Islands: Fly spots are towns on the town map and land in that town")
+{
+    static const mapsec_u8_t sTowns[] =
+    {
+        MAPSEC_OI_TANGELO_ISLAND, MAPSEC_OI_MIKAN_ISLAND, MAPSEC_OI_MANDARIN_NORTH, MAPSEC_OI_SUNBURST_ISLAND, MAPSEC_OI_TROVITOPOLIS,
+        MAPSEC_OI_NAVEL_ISLAND, MAPSEC_OI_MORO_ISLAND, MAPSEC_OI_MURCOTT_ISLAND, MAPSEC_OI_MANDARIN_SOUTH, MAPSEC_OI_YAMBERA,
+        MAPSEC_OI_KINNOW_ISLAND, MAPSEC_OI_VALENCIA_ISLAND, MAPSEC_OI_TROVITA_ISLAND, MAPSEC_OI_SHAMOUTI_ISLAND,
+        MAPSEC_OI_ASCORBIA_ISLAND, MAPSEC_OI_KUMQUAT_ISLAND, MAPSEC_OI_PUMMELO_ISLAND, MAPSEC_OI_TARROCO_ISLAND, MAPSEC_OI_HAMLIN_ISLAND,
+    };
+    struct RegionMap *regionMap = AllocZeroed(sizeof(*regionMap));
+    u32 section = gMapHeader.regionMapSectionId;
+
+    gMapHeader.regionMapSectionId = MAPSEC_OI_VALENCIA_ISLAND;
+    for (u32 i = 0; i < ARRAY_COUNT(sTowns); i++)
+    {
+        const struct HealLocation *heal;
+
+        EXPECT_EQ(GetRegionMapType(sTowns[i]), REGION_MAP_ORANGE_ISLANDS);
+        // The map starts at tile (1, 1)
+        EXPECT_EQ(GetRegionMapSecIdAt(gRegionMapEntries[sTowns[i]].x + 1, gRegionMapEntries[sTowns[i]].y + 1), sTowns[i]);
+        regionMap->mapSecId = sTowns[i];
+        heal = GetHealLocation(FilterFlyDestination(regionMap));
+        EXPECT(heal != NULL);
+        EXPECT_EQ(Overworld_GetMapHeaderByGroupAndId(heal->mapGroup, heal->mapNum)->regionMapSectionId, sTowns[i]);
+    }
+    gMapHeader.regionMapSectionId = section;
+
+    regionMap->mapSecId = MAPSEC_PALLET_TOWN;
+    FlagClear(FLAG_WORLD_MAP_OI_PALLET_TOWN);
+    EXPECT_EQ(FilterFlyDestination(regionMap), HEAL_LOCATION_PALLET_TOWN);
+    FlagSet(FLAG_WORLD_MAP_OI_PALLET_TOWN);
+    EXPECT_EQ(FilterFlyDestination(regionMap), HEAL_LOCATION_OI_PALLET_TOWN);
+    FlagClear(FLAG_WORLD_MAP_OI_PALLET_TOWN);
+    Free(regionMap);
 }

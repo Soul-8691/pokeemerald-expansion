@@ -593,9 +593,9 @@ static const u8 *const sControlsGuide_Pages2And3_Strings[CONTROLS_GUIDE_STRINGS_
 static const u8 *const sMaleNameChoices[] =
 {
 #if defined(FIRERED)
+    gNameChoice_Ash, // The default name
     gNameChoice_Red,
     gNameChoice_Fire,
-    gNameChoice_Ash,
     gNameChoice_Kene,
     gNameChoice_Geki,
 #else
@@ -2148,7 +2148,7 @@ static void GetDefaultName(u8 hasPlayerBeenNamed, u8 nameChoice)
     if (hasPlayerBeenNamed == FALSE)
     {
         if (gSaveBlock2Ptr->playerGender == TRAINER_GENDER_MALE)
-            src = sMaleNameChoices[Random() % ARRAY_COUNT(sMaleNameChoices)];
+            src = sMaleNameChoices[nameChoice];
         else
             src = sFemaleNameChoices[Random() % ARRAY_COUNT(sFemaleNameChoices)];
         dest = gSaveBlock2Ptr->playerName;

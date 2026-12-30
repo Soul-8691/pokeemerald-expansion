@@ -10,6 +10,7 @@
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
+#include "orange_islands.h"
 #include "pokedex.h"
 #include "pokedex_area_screen.h"
 #include "regions.h"
@@ -36,6 +37,9 @@
 // - Area markers, which highlight any of the maps in MAP_GROUP_DUNGEONS or MAP_GROUP_SPECIAL_AREA that
 //   have the species. These are circular sprites that flash twice. The positions of the sprites is
 //   determined by the data for the corresponding MAPSEC in gRegionMapEntries.
+
+// The Orange Islands map is different: it is small, and all of its areas are markers with one of 7 shapes. Which area
+// a map has is in sOrangeIslandsCatchMapMaps, and their places are in sOrangeIslandsCatchMapAreas.
 
 // Only maps in the following map groups have their encounters considered for the area screen
 #define MAP_GROUP_TOWNS_AND_ROUTES MAP_GROUP(MAP_PETALBURG_CITY)
@@ -173,6 +177,7 @@ static const mapsec_u16_t sLandmarkData[][2] =
 };
 
 #include "data/pokedex_area_glow.h"
+#include "data/pokedex_oi_catch_map.h"
 
 static const u8 sAreaMarkerTiles[];
 static const struct SpriteSheet sAreaMarkerSpriteSheet =
@@ -202,6 +207,50 @@ static const struct SpriteTemplate sAreaMarkerSpriteTemplate =
 
 static const u16 sAreaMarkerPalette[] = INCGFX_U16("graphics/pokedex/area_marker.png", ".gbapal");
 static const u8 sAreaMarkerTiles[] = INCGFX_U8("graphics/pokedex/area_marker.png", ".4bpp");
+
+static const u16 sOrangeIslandsMarkerPalette[] = INCGFX_U16("graphics/pokedex/oi_area_markers.png", ".gbapal");
+static const u8 sOrangeIslandsMarkerTiles[] = INCGFX_U8("graphics/pokedex/oi_area_markers.png", ".4bpp");
+
+static const struct SpriteSheet sOrangeIslandsMarkerSpriteSheet =
+{
+    .data = sOrangeIslandsMarkerTiles, .size = sizeof(sOrangeIslandsMarkerTiles), .tag = TAG_AREA_MARKER
+};
+
+static const struct SpritePalette sOrangeIslandsMarkerSpritePalette =
+{
+    .data = sOrangeIslandsMarkerPalette, .tag = TAG_AREA_MARKER
+};
+
+static const struct OamData sOrangeIslandsMarkerOamData =
+{
+    .shape = SPRITE_SHAPE(8x8),
+    .size = SPRITE_SIZE(8x8),
+    .objMode = ST_OAM_OBJ_BLEND,
+    .priority = 1
+};
+
+static const struct SpriteTemplate sOrangeIslandsMarkerSpriteTemplate =
+{
+    .tileTag = TAG_AREA_MARKER,
+    .paletteTag = TAG_AREA_MARKER,
+    .oam = &sOrangeIslandsMarkerOamData,
+};
+
+static const struct
+{
+    u8 shape;
+    u8 size;
+    u8 tileOffset;
+} sOrangeIslandsMarkerShapes[] =
+{
+    {SPRITE_SHAPE(8x8),   SPRITE_SIZE(8x8),    0},
+    {SPRITE_SHAPE(16x8),  SPRITE_SIZE(16x8),   1},
+    {SPRITE_SHAPE(8x16),  SPRITE_SIZE(8x16),   3},
+    {SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16),  5},
+    {SPRITE_SHAPE(16x32), SPRITE_SIZE(16x32), 13},
+    {SPRITE_SHAPE(32x16), SPRITE_SIZE(32x16), 21},
+    {SPRITE_SHAPE(16x32), SPRITE_SIZE(16x32), 29},
+};
 
 static const struct SpritePalette sAreaUnknownSpritePalette =
 {
@@ -285,6 +334,52 @@ static bool8 DrawAreaGlow(void)
     return TRUE;
 }
 
+static void AddOrangeIslandsArea(u32 mapGroup, u32 mapNum)
+{
+    u32 i, area = 0;
+
+    for (i = 0; i < ARRAY_COUNT(sOrangeIslandsCatchMapMaps); i++)
+    {
+        if (sOrangeIslandsCatchMapMaps[i].mapGroup == mapGroup && sOrangeIslandsCatchMapMaps[i].mapNum == mapNum)
+        {
+            area = sOrangeIslandsCatchMapMaps[i].area;
+            break;
+        }
+    }
+    if (area == 0 || sPokedexAreaScreen->numSpecialAreas >= MAX_AREA_MARKERS)
+        return;
+
+    for (i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
+    {
+        if (sPokedexAreaScreen->specialAreaRegionMapSectionIds[i] == area)
+            return;
+    }
+    // Here these are areas of the catch map instead of map sections
+    sPokedexAreaScreen->specialAreaRegionMapSectionIds[sPokedexAreaScreen->numSpecialAreas++] = area;
+}
+
+static void FindOrangeIslandsMapsWithMon(enum Species species)
+{
+    u32 i;
+
+    for (i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        if (gWildMonHeaders[i].mapGroup >= OI_FIRST_MAP_GROUP
+         && MapHasSpecies(&gWildMonHeaders[i].encounterTypes[gAreaTimeOfDay], MAPSEC_NONE, species))
+            AddOrangeIslandsArea(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum);
+    }
+
+    for (i = 0; i < ROAMER_COUNT; i++)
+    {
+        if (species == gSaveBlock1Ptr->roamer[i].species && gSaveBlock1Ptr->roamer[i].active)
+        {
+            u8 mapGroup, mapNum;
+            GetRoamerLocation(i, &mapGroup, &mapNum);
+            AddOrangeIslandsArea(mapGroup, mapNum);
+        }
+    }
+}
+
 static void FindMapsWithMon(enum Species species)
 {
     enum RegionMapType currentRegionMapType;
@@ -298,6 +393,12 @@ static void FindMapsWithMon(enum Species species)
 
     sPokedexAreaScreen->numOverworldAreas = 0;
     sPokedexAreaScreen->numSpecialAreas = 0;
+
+    if (GetPokedexAreaMapType() == REGION_MAP_ORANGE_ISLANDS)
+    {
+        FindOrangeIslandsMapsWithMon(species);
+        return;
+    }
 
     // Check if this species should be hidden from the area map.
     // This only applies to Wynaut, to hide the encounters on Mirage Island.
@@ -572,7 +673,10 @@ static void StartAreaGlow(void)
     sPokedexAreaScreen->areaShadeBldArgHi = 64;
     sPokedexAreaScreen->markerFlashCounter = 1;
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL);
-    SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
+    if (GetPokedexAreaMapType() == REGION_MAP_ORANGE_ISLANDS)
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(12, 8)); // For the markers
+    else
+        SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(0, 16));
     DoAreaGlow();
 }
 
@@ -757,7 +861,8 @@ static void Task_ShowPokedexAreaScreen(u8 taskId)
         break;
     case 5:
         ShowRegionMapForPokedexAreaScreen(&sPokedexAreaScreen->regionMap);
-        CreateRegionMapPlayerIcon(1, 1);
+        if (GetPokedexAreaMapType() != REGION_MAP_ORANGE_ISLANDS)
+            CreateRegionMapPlayerIcon(1, 1);
         PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
         break;
     case 6:
@@ -829,7 +934,8 @@ static void Task_UpdatePokedexAreaScreen(u8 taskId)
         break;
     case 4:
         ShowRegionMapForPokedexAreaScreen(&sPokedexAreaScreen->regionMap);
-        CreateRegionMapPlayerIcon(1, 1);
+        if (GetPokedexAreaMapType() != REGION_MAP_ORANGE_ISLANDS)
+            CreateRegionMapPlayerIcon(1, 1);
         PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(0, -8);
         CreateAreaMarkerSprites();
         break;
@@ -937,6 +1043,32 @@ static void ResetPokedexAreaMapBg(void)
     SetBgAttribute(3, BG_ATTR_PALETTEMODE, 0);
 }
 
+static void CreateOrangeIslandsMarkerSprites(void)
+{
+    LoadSpriteSheet(&sOrangeIslandsMarkerSpriteSheet);
+    LoadSpritePalette(&sOrangeIslandsMarkerSpritePalette);
+    sPokedexAreaScreen->numAreaMarkerSprites = 0;
+    for (u32 i = 0; i < sPokedexAreaScreen->numSpecialAreas; i++)
+    {
+        u32 area = sPokedexAreaScreen->specialAreaRegionMapSectionIds[i];
+        u32 shape = sOrangeIslandsCatchMapAreas[area].shape;
+        u32 spriteId = CreateSpriteUnchecked(&sOrangeIslandsMarkerSpriteTemplate,
+                                             OI_CATCH_MAP_LEFT + sOrangeIslandsCatchMapAreas[area].x,
+                                             OI_CATCH_MAP_TOP + sOrangeIslandsCatchMapAreas[area].y, 0);
+        if (spriteId != MAX_SPRITES)
+        {
+            struct Sprite *sprite = &gSprites[spriteId];
+            sprite->oam.shape = sOrangeIslandsMarkerShapes[shape].shape;
+            sprite->oam.size = sOrangeIslandsMarkerShapes[shape].size;
+            sprite->oam.tileNum += sOrangeIslandsMarkerShapes[shape].tileOffset;
+            sprite->centerToCornerVecX = 0; // The places are those of the top left corner
+            sprite->centerToCornerVecY = 0;
+            sprite->invisible = TRUE;
+            sPokedexAreaScreen->areaMarkerSprites[sPokedexAreaScreen->numAreaMarkerSprites++] = sprite;
+        }
+    }
+}
+
 // Creates the circular sprites to highlight special areas (like caves) where a Pokémon can be found
 static void CreateAreaMarkerSprites(void)
 {
@@ -946,6 +1078,12 @@ static void CreateAreaMarkerSprites(void)
     s16 i;
     mapsec_u16_t mapSecId;
     s16 numSprites;
+
+    if (GetPokedexAreaMapType() == REGION_MAP_ORANGE_ISLANDS)
+    {
+        CreateOrangeIslandsMarkerSprites();
+        return;
+    }
 
     LoadSpriteSheet(&sAreaMarkerSpriteSheet);
     LoadSpritePalette(&sAreaMarkerSpritePalette);
@@ -1016,9 +1154,10 @@ static void CreateAreaUnknownSprites(void)
     else
     {
         // The current species is absent on the map, try to create "Area Unknown" sprites
+        bool32 centered = GetPokedexAreaMapType() == REGION_MAP_ORANGE_ISLANDS;
         for (i = 0; i < ARRAY_COUNT(sPokedexAreaScreen->areaUnknownSprites); i++)
         {
-            u8 spriteId = CreateSpriteUnchecked(&sAreaUnknownSpriteTemplate, i * 32 + 160, 140, 0);
+            u8 spriteId = CreateSpriteUnchecked(&sAreaUnknownSpriteTemplate, i * 32 + (centered ? 88 : 160), centered ? 84 : 140, 0);
             if (spriteId != MAX_SPRITES)
             {
                 gSprites[spriteId].oam.tileNum += i * 16;

@@ -16105,9 +16105,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Showboat Pass]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A pass required for entering the\n"
-            "POKéMON SHOWBOAT.\n"
-            "It has a drawing of a ship on it."),
+            "A pass needed to\n"
+            "board the [Pokémon]\n"
+            "[Showboat]."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16121,9 +16121,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Orange Pass]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A pass required to travel between\n"
-            "KANTO and VALENCIA ISLAND.\n"
-            "It has a drawing of a blimp on it."),
+            "A pass for travel\n"
+            "between [Kanto] and\n"
+            "[Valencia Island]."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16137,9 +16137,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Pickaxe]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A sturdy metal pickaxe.\n"
-            "Can be used to smash dense\n"
-            "material."),
+            "A sturdy metal\n"
+            "pickaxe that can\n"
+            "smash rocks."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16153,9 +16153,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Climb Kit]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A rock climbing kit.\n"
-            "Can be used to scale rocky\n"
-            "surfaces on mountains."),
+            "A kit for scaling\n"
+            "rocky surfaces on\n"
+            "mountains."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_FIELD,
@@ -16169,9 +16169,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[GS Ball]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A mysterious POKé BALL with gold\n"
-            "and silver colors.\n"
-            "Until now it could not be opened."),
+            "A mysterious gold\n"
+            "and silver [Ball].\n"
+            "It won't open."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16185,9 +16185,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Whirlpuller]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A device that allows the user to\n"
-            "cross over whirpools while surfing\n"
-            "on a POKéMON."),
+            "A device used to\n"
+            "cross whirlpools\n"
+            "while surfing."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16201,8 +16201,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Salveyo Weed]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A weed that only grows on lake\n"
-            "bottoms. Cures severe paralysis."),
+            "A weed from lake\n"
+            "bottoms. It cures\n"
+            "severe paralysis."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16216,9 +16217,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Scuba Gear]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "A nice set of scuba gear.\n"
-            "Can be used to dive underwater\n"
-            "in deep sea."),
+            "Scuba gear used\n"
+            "to dive underwater\n"
+            "in the deep sea."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
@@ -16232,9 +16233,9 @@ const struct ItemInfo gItemsInfo[] =
         .name = ITEM_NAME("[Winner Trophy]"),
         .price = 0,
         .description = COMPOUND_STRING(
-            "The award for championing the\n"
-            "ORANGE LEAGUE.\n"
-            "It’s gold-colored with silver wings."),
+            "An award for the\n"
+            "[Champion] of the\n"
+            "[Orange League]."),
         .importance = 1,
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,

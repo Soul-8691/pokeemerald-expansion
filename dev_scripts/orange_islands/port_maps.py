@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oi_tilesets  # noqa: E402
 from map_names import camel_section, map_names, section_words  # noqa: E402
 from oi_constants import NEW_ITEMS, Constants, heal_locations, upper  # noqa: E402
-from oi_rom import ROM, MapRom, new_maps, read_text  # noqa: E402
+from oi_rom import ROM, SINGLE, MapRom, new_maps  # noqa: E402
 from oi_scripts import COMMON, Scripts  # noqa: E402
 from port_overworlds import ROOT, camel, put_block  # noqa: E402
 
@@ -33,9 +33,10 @@ EXTRA_SCRIPTS = [(0x89B055C, "Whirlpool"), (0x8951824, "ClimbableWall"), (0x8953
                  (0x8A2E9D6, "ChampionFootprints"), (0x8A2943B, "Prophecy"),
                  (0x8966508, "ScubaDive"), (0x89667A6, "ScubaSurface")]  # the last two: A and B buttons, hook at 0x9665A8
 # Orange Islands map section -> FireRed section with the same name
-SHARED_SECTIONS = {88: "PALLET_TOWN", 89: "ROUTE_1", 133: "ROCKET_HIDEOUT", 165: "WATER_PATH", 166: "RUIN_VALLEY", 167: "TRAINER_TOWER",
-                   169: "SEVAULT_CANYON", 174: "NAVEL_ROCK_FRLG", 178: "ROCKET_WAREHOUSE", 179: "TRAINER_TOWER_2", 180: "DOTTED_HOLE",
+SHARED_SECTIONS = {88: "PALLET_TOWN", 89: "ROUTE_1", 165: "WATER_PATH", 166: "RUIN_VALLEY", 167: "TRAINER_TOWER",
+                   169: "SEVAULT_CANYON", 174: "NAVEL_ROCK_FRLG", 179: "TRAINER_TOWER_2", 180: "DOTTED_HOLE",
                    187: "BIRTH_ISLAND_FRLG"}
+LATE_SECTIONS = 133, 178  # Rocket Hideout and Rocket Warehouse: added last, so the sections before them keep their number
 # Hoenn sections that make room (map sections have to fit in a byte), and the one that stands in for them
 RETIRED = {
     "UNDERWATER_124": "ROUTE_124", "UNDERWATER_127": "ROUTE_127", "UNDERWATER_128": "ROUTE_128", "UNDERWATER_105": "ROUTE_105",
@@ -47,7 +48,30 @@ RETIRED = {
     "RUSTURF_TUNNEL": "ROUTE_116", "SHOAL_CAVE": "ROUTE_125", "MIRAGE_ISLAND": "ROUTE_130", "CAVE_OF_ORIGIN": "SOOTOPOLIS_CITY",
     "ABANDONED_SHIP": "ROUTE_108", "MIRAGE_TOWER": "ROUTE_111", "DESERT_UNDERPASS": "ROUTE_114",
 }
+SECTION_CORNERS, SECTION_SIZES = 0x3F1E60, 0x3F2178  # position on the town map, from section 88 on
 MAX_SECTIONS = 251  # MAPSEC_NONE has to stay below METLOC_SPECIAL_EGG
+# Orange Islands made room for long descriptions; here the window holds three lines of 109 pixels
+DESCRIPTIONS = {
+    "SHOWBOAT_PASS": ("A pass needed to", "board the [Pokémon]", "[Showboat]."),
+    "ORANGE_PASS": ("A pass for travel", "between [Kanto] and", "[Valencia Island]."),
+    "PICKAXE": ("A sturdy metal", "pickaxe that can", "smash rocks."),
+    "CLIMB_KIT": ("A kit for scaling", "rocky surfaces on", "mountains."),
+    "GS_BALL": ("A mysterious gold", "and silver [Ball].", "It won't open."),
+    "WHIRLPULLER": ("A device used to", "cross whirlpools", "while surfing."),
+    "SALVEYO_WEED": ("A weed from lake", "bottoms. It cures", "severe paralysis."),
+    "SCUBA_GEAR": ("Scuba gear used", "to dive underwater", "in the deep sea."),
+    "WINNER_TROPHY": ("An award for the", "[Champion] of the", "[Orange League]."),
+}
+DESCRIPTION_WIDTH = 109
+
+
+def text_width(text):
+    """Pixels in the normal font"""
+    table = re.search(r"gFontNormalLatinGlyphWidths\[\] = \{(.*?)\}", (ROOT / "src/fonts.c").read_text(encoding="utf-8"), re.S)[1]
+    widths = [int(x) for x in re.findall(r"\d+", table)]
+    codes = {char: code for code, char in SINGLE.items()}
+    text = re.sub(r"\[(.*?)\]", lambda m: m[1].upper(), text).replace("'", "’")  # [names] are shown in capitals
+    return sum(widths[codes[c]] for c in text)
 
 
 def write(path, text):
@@ -237,11 +261,13 @@ class Port:
         j = read_json(path)
         sections = [s for s in j["map_sections"] if not s["id"].startswith("MAPSEC_OI_")]
         new = {}
-        for s in sorted({m["sect"] for m in self.maps.values()}):
+        for s in sorted({m["sect"] for m in self.maps.values()}, key=lambda s: (s in LATE_SECTIONS, s)):
             if s not in SHARED_SECTIONS:
                 name = self.orange.section_name(s)
                 title = " ".join(w if len(w) == 1 else w.capitalize() for w in name.split())
-                new.setdefault("MAPSEC_OI_" + upper(camel_section(name)), title)
+                x, y = struct.unpack_from("<2H", self.orange.data, SECTION_CORNERS + 4 * (s - 88))
+                w, h = struct.unpack_from("<2H", self.orange.data, SECTION_SIZES + 4 * (s - 88))
+                new.setdefault("MAPSEC_OI_" + upper(camel_section(name)), (title, x, y, w, h))
         assert {self.section(k) for k in self.maps} <= set(new) | {s["id"] for s in sections}
         ids = [s["id"] for s in sections]
         surplus = len(ids) + len(new) - MAX_SECTIONS
@@ -250,7 +276,7 @@ class Port:
         assert len(ids) - (len(retire) - len(gone)) + len(new) <= MAX_SECTIONS, surplus
         sections = [s for s in sections if s["id"][7:] not in retire]
         at = [s["id"] for s in sections].index("MAPSEC_SPECIAL_AREA")
-        sections[at:at] = [{"id": i, "name": f"[{title}]"} for i, title in new.items()]
+        sections[at:at] = [{"id": i, "name": f"[{title}]", "x": x, "y": y, "width": w, "height": h} for i, (title, x, y, w, h) in new.items()]
         j["map_sections"] = sections
         write_json(path, j)
         put_block("src/data/region_map/region_map_sections.constants.json.txt", "map sections", "\n".join(
@@ -295,8 +321,9 @@ class Port:
         entries, art, externs, enum = [], [], [], []
         for i, suffix in NEW_ITEMS.items():
             a, symbol = stats + 44 * i, "OI" + camel(suffix).replace("_", "")
-            text = re.sub(r" +(?=\\|$)", "", read_text(o.data, o.u32(a + 20) - ROM)[0]).strip().replace(r"\l", r"\n")
-            description = "\n".join(f'            "{line}"' for line in re.split(r"(?<=\\n)", text))
+            lines = DESCRIPTIONS[suffix]
+            assert len(lines) <= 3 and max(map(text_width, lines)) <= DESCRIPTION_WIDTH, (suffix, [text_width(x) for x in lines])
+            description = "\n".join(f'            "{line}"' for line in (*(x + r"\n" for x in lines[:-1]), lines[-1]))
             name = " ".join(w if w in ("GS",) else w.capitalize() for w in suffix.split("_"))
             enum.append(f"    ITEM_OI_{suffix}, // Orange Islands ROM item {i}")
             use = "ItemUseOutOfBattle_OIClimbKit" if suffix == "CLIMB_KIT" else "ItemUseOutOfBattle_CannotUse"
