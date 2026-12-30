@@ -1,0 +1,112 @@
+OI_Trovitopolis_DepartmentStore_Elevator_MapScripts::
+	.byte 0
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign:: @ 0x8983233
+	lockall
+	setvar VAR_0x8004, 3
+	call_if_unset FLAG_TEMP_2, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_1
+	copyvar VAR_0x8005, VAR_ELEVATOR_FLOOR
+	special DrawElevatorCurrentFloorWindow
+	message OI_Trovitopolis_DepartmentStore_Elevator_Text_WhichFloorDoYouWant
+	waitmessage
+	setvar VAR_0x8004, 3
+	specialvar VAR_RESULT, InitElevatorFloorSelectMenuPos
+	switch VAR_RESULT
+	case 0, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_2
+	case 1, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_3
+	case 2, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_4
+	case 3, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_5
+	case 4, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_6
+	end
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_1:: @ 0x8983298
+	special GetElevatorFloor
+	return
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_2:: @ 0x898329d
+	multichoicedefault 0, 0, MULTI_DEPT_STORE_ELEVATOR, 0, FALSE
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_7
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_3:: @ 0x89832a9
+	multichoicedefault 0, 0, MULTI_DEPT_STORE_ELEVATOR, 1, FALSE
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_7
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_4:: @ 0x89832b5
+	multichoicedefault 0, 0, MULTI_DEPT_STORE_ELEVATOR, 2, FALSE
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_7
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_5:: @ 0x89832c1
+	multichoicedefault 0, 0, MULTI_DEPT_STORE_ELEVATOR, 3, FALSE
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_7
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_6:: @ 0x89832cd
+	multichoicedefault 0, 0, MULTI_DEPT_STORE_ELEVATOR, 4, FALSE
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_7
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_7:: @ 0x89832d9
+	switch VAR_RESULT
+	case 0, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_8
+	case 1, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_9
+	case 2, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_10
+	case 3, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_11
+	case 4, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_12
+	case 5, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+	case MULTI_B_PRESSED, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+	end
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_8:: @ 0x898332d
+	setvar VAR_0x8006, 8
+	setdynamicwarp MAP_OI_TROVITOPOLIS_DEPARTMENT_STORE_5F, 6, 1
+	goto_if_eq VAR_ELEVATOR_FLOOR, 8, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+	call OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_14
+	setvar VAR_ELEVATOR_FLOOR, 8
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_9:: @ 0x8983355
+	setvar VAR_0x8006, 7
+	setdynamicwarp MAP_OI_TROVITOPOLIS_DEPARTMENT_STORE_4F, 6, 1
+	goto_if_eq VAR_ELEVATOR_FLOOR, 7, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+	call OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_14
+	setvar VAR_ELEVATOR_FLOOR, 7
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_10:: @ 0x898337d
+	setvar VAR_0x8006, 6
+	setdynamicwarp MAP_OI_TROVITOPOLIS_DEPARTMENT_STORE_3F, 6, 1
+	goto_if_eq VAR_ELEVATOR_FLOOR, 6, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+	call OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_14
+	setvar VAR_ELEVATOR_FLOOR, 6
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_11:: @ 0x89833a5
+	setvar VAR_0x8006, 5
+	setdynamicwarp MAP_OI_TROVITOPOLIS_DEPARTMENT_STORE_2F, 6, 1
+	goto_if_eq VAR_ELEVATOR_FLOOR, 5, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+	call OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_14
+	setvar VAR_ELEVATOR_FLOOR, 5
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_12:: @ 0x89833cd
+	setvar VAR_0x8006, 4
+	setdynamicwarp MAP_OI_TROVITOPOLIS_DEPARTMENT_STORE_1F, 6, 1
+	goto_if_eq VAR_ELEVATOR_FLOOR, 4, OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+	call OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_14
+	setvar VAR_ELEVATOR_FLOOR, 4
+	goto OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_13:: @ 0x89833f5
+	special CloseElevatorCurrentFloorWindow
+	releaseall
+	end
+
+OI_Trovitopolis_DepartmentStore_Elevator_EventScript_Sign_14:: @ 0x89833fb
+	special CloseElevatorCurrentFloorWindow
+	closemessage
+	waitse
+	special AnimateElevator
+	waitstate
+	setflag FLAG_TEMP_2
+	return
+
+OI_Trovitopolis_DepartmentStore_Elevator_Text_WhichFloorDoYouWant:: @ 0x8983409
+	.string "Which floor do you want?$"

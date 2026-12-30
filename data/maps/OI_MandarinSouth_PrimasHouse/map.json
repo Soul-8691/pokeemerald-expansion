@@ -1,0 +1,67 @@
+{
+  "id": "MAP_OI_MANDARIN_SOUTH_PRIMAS_HOUSE",
+  "name": "OI_MandarinSouth_PrimasHouse",
+  "oi_map": "14.0",
+  "layout": "LAYOUT_OI_MANDARIN_SOUTH_PRIMAS_HOUSE",
+  "music": "MUS_RG_PEWTER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_MANDARIN_SOUTH",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_PRIMA",
+      "x": 5,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_MandarinSouth_PrimasHouse_EventScript_Prima",
+      "flag": "FLAG_OI_PROFESSOR_IVY_BROCK"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 5,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_OI_MANDARIN_SOUTH",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 6,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_OI_MANDARIN_SOUTH",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_OI_MANDARIN_SOUTH",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 7,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_OI_MANDARIN_SOUTH",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

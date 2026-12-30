@@ -74,7 +74,49 @@
     "gMapGroup_IndoorFiveIslandRoute_Frlg",
     "gMapGroup_IndoorTwoIslandRoute_Frlg",
     "gMapGroup_IndoorSixIslandRoute_Frlg",
-    "gMapGroup_IndoorSevenIslandRoute_Frlg"
+    "gMapGroup_IndoorSevenIslandRoute_Frlg",
+    "gMapGroup_OI_Dungeons",
+    "gMapGroup_OI_SpecialArea",
+    "gMapGroup_OI_TownsAndRoutes",
+    "gMapGroup_OI_IndoorPalletTown",
+    "gMapGroup_OI_IndoorValenciaIsland",
+    "gMapGroup_OI_IndoorTangeloIsland",
+    "gMapGroup_OI_IndoorMikanIsland",
+    "gMapGroup_OI_IndoorMandarinNorth",
+    "gMapGroup_OI_IndoorSunburstIsland",
+    "gMapGroup_OI_IndoorTrovitopolis",
+    "gMapGroup_OI_IndoorNavelIsland",
+    "gMapGroup_OI_IndoorMoroIsland",
+    "gMapGroup_OI_IndoorMurcottIsland",
+    "gMapGroup_OI_IndoorMandarinSouth",
+    "gMapGroup_OI_IndoorGoldenIsland",
+    "gMapGroup_OI_IndoorButwalIsland",
+    "gMapGroup_OI_IndoorButwalIsland_17",
+    "gMapGroup_OI_IndoorRouteE",
+    "gMapGroup_OI_IndoorRouteE_19",
+    "gMapGroup_OI_IndoorHamlinIsland",
+    "gMapGroup_OI_IndoorHamlinIsland_21",
+    "gMapGroup_OI_IndoorHamlinIsland_22",
+    "gMapGroup_OI_IndoorRouteG",
+    "gMapGroup_OI_IndoorKanto",
+    "gMapGroup_OI_IndoorKanto_25",
+    "gMapGroup_OI_IndoorSalveyoIsland",
+    "gMapGroup_OI_IndoorRouteK",
+    "gMapGroup_OI_IndoorKumquatIsland",
+    "gMapGroup_OI_IndoorKanto_29",
+    "gMapGroup_OI_IndoorTrovitopolis_30",
+    "gMapGroup_OI_IndoorTrovitaIsland",
+    "gMapGroup_OI_IndoorTrovitopolis_32",
+    "gMapGroup_OI_IndoorShamoutiIsland",
+    "gMapGroup_OI_IndoorAscorbiaIsland",
+    "gMapGroup_OI_IndoorKumquatIsland_35",
+    "gMapGroup_OI_IndoorPummeloIsland",
+    "gMapGroup_OI_IndoorTarrocoIsland",
+    "gMapGroup_OI_IndoorPummeloIsland_38",
+    "gMapGroup_OI_IndoorKumquatIsland_39",
+    "gMapGroup_OI_IndoorRouteR",
+    "gMapGroup_OI_IndoorKumquatIsland_41",
+    "gMapGroup_OI_IndoorSevaultCanyon"
   ],
   "gMapGroup_TownsAndRoutes": [
     "PetalburgCity",
@@ -1160,5 +1202,402 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute_Frlg": [
     "SevenIsland_SevaultCanyon_House_Frlg"
+  ],
+  "gMapGroup_OI_Dungeons": [
+    "OI_ValenciaPark",
+    "OI_PokemonPark",
+    "OI_CrystalCave",
+    "OI_BayCave",
+    "OI_MurcottMeadows",
+    "OI_PokemonShowboat_1F",
+    "OI_PokemonShowboat_B1F",
+    "OI_PokemonShowboat_Deck",
+    "OI_PokemonShowboat_DressingRoom",
+    "OI_PokemonShowboat_1F_Room1",
+    "OI_PokemonShowboat_1F_Room2",
+    "OI_PokemonShowboat_1F_Room3",
+    "OI_PokemonShowboat_1F_Room4",
+    "OI_PokemonShowboat_1F_Room5",
+    "OI_PokemonShowboat_Deck_Room1",
+    "OI_PokemonShowboat_Deck_Room2",
+    "OI_PokemonShowboat_Deck_Room3",
+    "OI_PokemonShowboat_Deck_Room4",
+    "OI_Sewers_Entrance1",
+    "OI_Sewers",
+    "OI_Sewers_Entrance2",
+    "OI_Sewers_Room1",
+    "OI_Sewers_Room2",
+    "OI_Sewers_Room3",
+    "OI_FairchildIsland",
+    "OI_CleopatraIsland",
+    "OI_AscorbiaForest",
+    "OI_ButwalIsland",
+    "OI_RindIsland",
+    "OI_SalveyoIsland",
+    "OI_RocketHideout_B1F",
+    "OI_RocketHideout_B2F",
+    "OI_RocketHideout_B3F",
+    "OI_RocketHideout_B4F",
+    "OI_RocketHideout_Elevator",
+    "OI_ShamoutiIsland_Shrine",
+    "OI_NewIsland_Mansion_1F",
+    "OI_NewIsland_Mansion_2F",
+    "OI_NewIsland_Mansion_3F",
+    "OI_NewIsland_Garden",
+    "OI_LightningIsland_SafariCenter",
+    "OI_LightningIsland_SafariEast",
+    "OI_LightningIsland_SafariNorth",
+    "OI_LightningIsland_SafariWest",
+    "OI_LightningIsland_SafariCenter_RestHouse",
+    "OI_LightningIsland_SafariEast_RestHouse",
+    "OI_LightningIsland_SafariNorth_RestHouse",
+    "OI_LightningIsland_SafariWest_RestHouse",
+    "OI_LightningIsland_SafariSecretHouse",
+    "OI_LightningIsland_1F",
+    "OI_LightningIsland_B1F",
+    "OI_FireIsland_Unused",
+    "OI_FireIsland",
+    "OI_FireIsland_Altar",
+    "OI_IceIsland",
+    "OI_IceIsland_Altar",
+    "OI_RocketWarehouse",
+    "OI_DottedHole_1F",
+    "OI_DottedHole_B1F",
+    "OI_DottedHole_B2F",
+    "OI_DottedHole_B3F",
+    "OI_DottedHole_B4F",
+    "OI_DottedHole_SapphireRoom"
+  ],
+  "gMapGroup_OI_SpecialArea": [
+    "OI_ValenciaIsland_Airport",
+    "OI_OrangeLeague_Arena1",
+    "OI_OrangeLeague_Arena2",
+    "OI_OrangeLeague_Arena3",
+    "OI_TrainerTower_Lobby",
+    "OI_TrainerTower_Elevator",
+    "OI_BirthIsland_Exterior",
+    "OI_BirthIsland_Harbor",
+    "OI_NavelRock_Harbor"
+  ],
+  "gMapGroup_OI_TownsAndRoutes": [
+    "OI_PalletTown",
+    "OI_ValenciaIsland",
+    "OI_TangeloIsland",
+    "OI_MikanIsland",
+    "OI_MandarinNorth",
+    "OI_SunburstIsland",
+    "OI_KinnowIsland",
+    "OI_NavelIsland",
+    "OI_MoroIsland",
+    "OI_MurcottIsland",
+    "OI_MandarinSouth",
+    "OI_Yambera",
+    "OI_Trovitopolis",
+    "OI_TrovitaIsland",
+    "OI_ShamoutiIsland",
+    "OI_AscorbiaIsland",
+    "OI_KumquatIsland",
+    "OI_PummeloIsland",
+    "OI_TarrocoIsland",
+    "OI_HamlinIsland",
+    "OI_Route1",
+    "OI_RouteA",
+    "OI_RouteB",
+    "OI_RouteC",
+    "OI_RouteD",
+    "OI_RouteE_1",
+    "OI_RouteE_2",
+    "OI_PinkanIsland",
+    "OI_RouteF_1",
+    "OI_RouteF_2",
+    "OI_FukuharaIsland",
+    "OI_RouteG",
+    "OI_RouteH",
+    "OI_RouteI_1",
+    "OI_GrapefruitIslands",
+    "OI_RouteI_2",
+    "OI_RouteJ",
+    "OI_GoldenIsland",
+    "OI_RouteK",
+    "OI_RouteL",
+    "OI_RouteM",
+    "OI_RouteN",
+    "OI_RouteO",
+    "OI_RouteP",
+    "OI_RouteQ_1",
+    "OI_RouteQ_2",
+    "OI_RouteR_1",
+    "OI_RouteR_2",
+    "OI_RouteS",
+    "OI_RouteT",
+    "OI_RouteU",
+    "OI_RouteV",
+    "OI_RouteW",
+    "OI_RouteX",
+    "OI_Underwater_1",
+    "OI_Underwater_2",
+    "OI_NavelMountain",
+    "OI_HamlinFields",
+    "OI_OrangeLeague",
+    "OI_NewIsland",
+    "OI_ShamoutiIsland_Shrine_Exterior",
+    "OI_RuinValley",
+    "OI_TrainerTower",
+    "OI_Kanto_1",
+    "OI_Kanto_2",
+    "OI_Kanto_3"
+  ],
+  "gMapGroup_OI_IndoorPalletTown": [
+    "OI_PalletTown_PlayersHouse_1F",
+    "OI_PalletTown_PlayersHouse_2F",
+    "OI_PalletTown_RivalsHouse",
+    "OI_PalletTown_ProfessorOaksLab",
+    "OI_PalletTown_ProfessorOaksLab_BackRoom",
+    "OI_PalletTown_House"
+  ],
+  "gMapGroup_OI_IndoorValenciaIsland": [
+    "OI_ValenciaIsland_House1",
+    "OI_Route1_BlimpHangar",
+    "OI_ValenciaIsland_School",
+    "OI_Route1_Mart",
+    "OI_ValenciaIsland_PokemonCenter_1F",
+    "OI_ValenciaIsland_PokemonCenter_2F",
+    "OI_ValenciaIsland_House2",
+    "OI_ValenciaIsland_ProfessorIvysLab",
+    "OI_ValenciaIsland_Airport_Hangar"
+  ],
+  "gMapGroup_OI_IndoorTangeloIsland": [
+    "OI_Underwater_Cave",
+    "OI_TangeloIsland_House1",
+    "OI_TangeloIsland_House2",
+    "OI_TangeloIsland_Mart",
+    "OI_TangeloIsland_House3",
+    "OI_TangeloIsland_PokemonCenter_1F",
+    "OI_TangeloIsland_PokemonCenter_2F",
+    "OI_TangeloIsland_House4"
+  ],
+  "gMapGroup_OI_IndoorMikanIsland": [
+    "OI_MikanIsland_House1",
+    "OI_MikanIsland_House2",
+    "OI_MurcottIsland_House1",
+    "OI_MikanIsland_PokemonCenter_1F",
+    "OI_MikanIsland_PokemonCenter_2F",
+    "OI_MikanIsland_Gym",
+    "OI_MikanIsland_Mart",
+    "OI_MurcottIsland_House2",
+    "OI_SalveyoIsland_Cabin"
+  ],
+  "gMapGroup_OI_IndoorMandarinNorth": [
+    "OI_MandarinNorth_PokemonCenter_1F",
+    "OI_MandarinNorth_PokemonCenter_2F",
+    "OI_MandarinNorth_PoliceStation",
+    "OI_MandarinNorth_House1",
+    "OI_MandarinNorth_House2",
+    "OI_MandarinNorth_Mart"
+  ],
+  "gMapGroup_OI_IndoorSunburstIsland": [
+    "OI_SunburstIsland_NameRatersHouse",
+    "OI_SunburstIsland_PokemonCenter_1F",
+    "OI_SunburstIsland_PokemonCenter_2F",
+    "OI_SunburstIsland_GlassWorkshop",
+    "OI_SunburstIsland_House1",
+    "OI_KinnowIsland_Mart",
+    "OI_PinkanIsland_PokemonReserve",
+    "OI_SunburstIsland_House2"
+  ],
+  "gMapGroup_OI_IndoorTrovitopolis": [
+    "OI_Trovitopolis_DepartmentStore_1F",
+    "OI_Trovitopolis_DepartmentStore_2F",
+    "OI_Trovitopolis_DepartmentStore_3F",
+    "OI_Trovitopolis_DepartmentStore_4F",
+    "OI_Trovitopolis_DepartmentStore_5F",
+    "OI_Trovitopolis_DepartmentStore_Roof",
+    "OI_Trovitopolis_DepartmentStore_Elevator",
+    "OI_RouteN_PokemonCenter",
+    "OI_TrovitaIsland_Gym",
+    "OI_Kanto_Condominiums_3F",
+    "OI_Kanto_Condominiums_Roof",
+    "OI_KinnowIsland_House1",
+    "OI_KinnowIsland_PokemonCenter_1F",
+    "OI_KinnowIsland_PokemonCenter_2F",
+    "OI_RouteH_PokemonCenter",
+    "OI_RouteN_House1",
+    "OI_Yambera_House1",
+    "OI_Yambera_House2",
+    "OI_KinnowIsland_House2",
+    "OI_KinnowIsland_Hotel"
+  ],
+  "gMapGroup_OI_IndoorNavelIsland": [
+    "OI_NavelIsland_SafariEntrance",
+    "OI_PummeloIsland_Mart",
+    "OI_NavelMountain_CableCarStation_Foot",
+    "OI_GrapefruitIslands_Headquarters",
+    "OI_NavelIsland_House1",
+    "OI_NavelIsland_PokemonCenter_1F",
+    "OI_NavelIsland_PokemonCenter_2F",
+    "OI_NavelMountain_CableCarStation_Top",
+    "OI_NavelIsland_House2",
+    "OI_NavelIsland_House3"
+  ],
+  "gMapGroup_OI_IndoorMoroIsland": [
+    "OI_MoroIsland_Museum_1F",
+    "OI_MoroIsland_Museum_2F",
+    "OI_MoroIsland_House1",
+    "OI_MoroIsland_MoveDeletersHouse",
+    "OI_MoroIsland_House2",
+    "OI_MoroIsland_PokemonCenter_1F",
+    "OI_MoroIsland_PokemonCenter_2F",
+    "OI_MoroIsland_Mart"
+  ],
+  "gMapGroup_OI_IndoorMurcottIsland": [
+    "OI_MurcottIsland_PokemonCenter_1F",
+    "OI_MurcottIsland_PokemonCenter_2F"
+  ],
+  "gMapGroup_OI_IndoorMandarinSouth": [
+    "OI_MandarinSouth_PrimasHouse",
+    "OI_MandarinSouth_Restaurant",
+    "OI_Yambera_PokemonCenter_1F",
+    "OI_Yambera_PokemonCenter_2F",
+    "OI_MandarinSouth_House1",
+    "OI_MandarinSouth_Mart",
+    "OI_MandarinSouth_PokemonCenter_1F",
+    "OI_MandarinSouth_PokemonCenter_2F",
+    "OI_MandarinSouth_House2",
+    "OI_Yambera_House3"
+  ],
+  "gMapGroup_OI_IndoorGoldenIsland": [
+    "OI_GoldenIsland_House1",
+    "OI_RouteN_House2",
+    "OI_GoldenIsland_House2",
+    "OI_ButwalIsland_House1"
+  ],
+  "gMapGroup_OI_IndoorButwalIsland": [
+    "OI_ButwalIsland_PokemonCenter_1F",
+    "OI_ButwalIsland_PokemonCenter_2F"
+  ],
+  "gMapGroup_OI_IndoorButwalIsland_17": [
+    "OI_ButwalIsland_House2",
+    "OI_PummeloIsland_PalaceOfVictory"
+  ],
+  "gMapGroup_OI_IndoorRouteE": [
+    "OI_RouteE_Gatehouse1",
+    "OI_RouteE_House"
+  ],
+  "gMapGroup_OI_IndoorRouteE_19": [
+    "OI_RouteE_Gatehouse2"
+  ],
+  "gMapGroup_OI_IndoorHamlinIsland": [
+    "OI_HamlinIsland_Mart"
+  ],
+  "gMapGroup_OI_IndoorHamlinIsland_21": [
+    "OI_HamlinIsland_PokemonCenter_1F",
+    "OI_HamlinIsland_PokemonCenter_2F"
+  ],
+  "gMapGroup_OI_IndoorHamlinIsland_22": [
+    "OI_HamlinIsland_Harbor",
+    "OI_FukuharaIsland_Gatehouse_2F"
+  ],
+  "gMapGroup_OI_IndoorRouteG": [
+    "OI_RouteG_Gatehouse_1F",
+    "OI_RouteG_Gatehouse_2F",
+    "OI_RouteG_House"
+  ],
+  "gMapGroup_OI_IndoorKanto": [
+    "OI_Kanto_Gatehouse1_1F",
+    "OI_Kanto_Gatehouse1_2F"
+  ],
+  "gMapGroup_OI_IndoorKanto_25": [
+    "OI_Kanto_House1",
+    "OI_PummeloStadium_Lobby",
+    "OI_Kanto_Gatehouse2_2F"
+  ],
+  "gMapGroup_OI_IndoorSalveyoIsland": [
+    "OI_SalveyoIsland_Gatehouse_1F",
+    "OI_SalveyoIsland_Gatehouse_2F"
+  ],
+  "gMapGroup_OI_IndoorRouteK": [
+    "OI_RouteK_House"
+  ],
+  "gMapGroup_OI_IndoorKumquatIsland": [
+    "OI_KumquatIsland_Gym"
+  ],
+  "gMapGroup_OI_IndoorKanto_29": [
+    "OI_Kanto_House2"
+  ],
+  "gMapGroup_OI_IndoorTrovitopolis_30": [
+    "OI_Trovitopolis_MayorsHouse"
+  ],
+  "gMapGroup_OI_IndoorTrovitaIsland": [
+    "OI_TrovitaIsland_House",
+    "OI_TrovitaIsland_MoveTutorsHouse",
+    "OI_ShamoutiIsland_Mart_1",
+    "OI_TrovitaIsland_PokemonCenter_1F",
+    "OI_TrovitaIsland_PokemonCenter_2F",
+    "OI_Kanto_House3",
+    "OI_Kanto_Harbor1"
+  ],
+  "gMapGroup_OI_IndoorTrovitopolis_32": [
+    "OI_Trovitopolis_PokemonCenter_1F",
+    "OI_Trovitopolis_PokemonCenter_2F",
+    "OI_Trovitopolis_House1",
+    "OI_Trovitopolis_House2",
+    "OI_Kanto_Harbor2"
+  ],
+  "gMapGroup_OI_IndoorShamoutiIsland": [
+    "OI_ShamoutiIsland_House1",
+    "OI_ShamoutiIsland_House2",
+    "OI_ShamoutiIsland_PokemonCenter_1F",
+    "OI_ShamoutiIsland_PokemonCenter_2F",
+    "OI_Kanto_Harbor3"
+  ],
+  "gMapGroup_OI_IndoorAscorbiaIsland": [
+    "OI_AscorbiaIsland_CaptainAidansHouse",
+    "OI_AscorbiaIsland_PokemonCenter_1F",
+    "OI_AscorbiaIsland_PokemonCenter_2F",
+    "OI_AscorbiaIsland_Mart",
+    "OI_AscorbiaIsland_House1",
+    "OI_AscorbiaIsland_House2",
+    "OI_AscorbiaIsland_House3",
+    "OI_ShamoutiIsland_House3"
+  ],
+  "gMapGroup_OI_IndoorKumquatIsland_35": [
+    "OI_KumquatIsland_Hotel",
+    "OI_KumquatIsland_PokemonCenter_1F",
+    "OI_KumquatIsland_PokemonCenter_2F",
+    "OI_KumquatIsland_House1",
+    "OI_KumquatIsland_House2",
+    "OI_Kanto_Harbor4",
+    "OI_KumquatIsland_House3",
+    "OI_KumquatIsland_Mart"
+  ],
+  "gMapGroup_OI_IndoorPummeloIsland": [
+    "OI_PummeloIsland_PokemonCenter_1F",
+    "OI_PummeloIsland_PokemonCenter_2F",
+    "OI_PummeloIsland_DanceHall",
+    "OI_PummeloIsland_House1",
+    "OI_PummeloIsland_House2"
+  ],
+  "gMapGroup_OI_IndoorTarrocoIsland": [
+    "OI_TarrocoIsland_PokemonCenter_1F",
+    "OI_TarrocoIsland_PokemonCenter_2F",
+    "OI_TarrocoIsland_LargeHouse",
+    "OI_TarrocoIsland_House",
+    "OI_ShamoutiIsland_Mart_2"
+  ],
+  "gMapGroup_OI_IndoorPummeloIsland_38": [
+    "OI_PummeloIsland_DragonTamersHouse"
+  ],
+  "gMapGroup_OI_IndoorKumquatIsland_39": [
+    "OI_KumquatIsland_Hotel_Elevator"
+  ],
+  "gMapGroup_OI_IndoorRouteR": [
+    "OI_RouteR_House"
+  ],
+  "gMapGroup_OI_IndoorKumquatIsland_41": [
+    "OI_KumquatIsland_Gym_Entrance",
+    "OI_WaterPath_House"
+  ],
+  "gMapGroup_OI_IndoorSevaultCanyon": [
+    "OI_SevaultCanyon_House"
   ]
 }

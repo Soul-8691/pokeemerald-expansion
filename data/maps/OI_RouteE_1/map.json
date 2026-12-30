@@ -1,0 +1,187 @@
+{
+  "id": "MAP_OI_ROUTE_E_1",
+  "name": "OI_RouteE_1",
+  "oi_map": "3.25",
+  "layout": "LAYOUT_OI_ROUTE_E_1",
+  "music": "MUS_RG_ROUTE3",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_ROUTE_E",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_OI_SUNBURST_ISLAND",
+      "offset": 0,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_OI_VALENCIA_ISLAND",
+      "offset": -24,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_OI_ROUTE_E_2",
+      "offset": 8,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_M_WATER",
+      "x": 8,
+      "y": 29,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 5,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "OI_RouteE_1_EventScript_TuberWayne",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_TUBER_F_FRLG",
+      "x": 15,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_UP_RIGHT_LEFT_DOWN",
+      "movement_range_x": 2,
+      "movement_range_y": 1,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OI_RouteE_1_EventScript_TuberFrancie",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_FISHER",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OI_RouteE_1_EventScript_FishermanHank",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_SWIMMER_F",
+      "x": 23,
+      "y": 16,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 5,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "OI_RouteE_1_EventScript_SwimmerFCaitlin",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 13,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 14,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 36,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "19",
+      "script": "OI_RouteE_1_EventScript_Trigger"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 8,
+      "y": 11,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_RouteE_1_EventScript_Sign"
+    }
+  ]
+}

@@ -367,6 +367,23 @@ void ItemUseOutOfBattle_Itemfinder(u8 var)
     SetUpItemUseOnFieldCallback(var);
 }
 
+#if IS_FRLG
+extern const u8 OI_Common_EventScript_ClimbKit[];
+
+static void ItemUseOnFieldCB_OIClimbKit(u8 taskId)
+{
+    LockPlayerFieldControls();
+    ScriptContext_SetupScript(OI_Common_EventScript_ClimbKit);
+    DestroyTask(taskId);
+}
+
+void ItemUseOutOfBattle_OIClimbKit(u8 taskId)
+{
+    sItemUseOnFieldCB = ItemUseOnFieldCB_OIClimbKit;
+    SetUpItemUseOnFieldCallback(taskId);
+}
+#endif
+
 static void ItemUseOnFieldCB_Itemfinder(u8 taskId)
 {
     if (I_ORAS_DOWSING_FLAG != 0)

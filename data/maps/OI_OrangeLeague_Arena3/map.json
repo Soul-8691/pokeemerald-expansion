@@ -1,0 +1,45 @@
+{
+  "id": "MAP_OI_ORANGE_LEAGUE_ARENA_3",
+  "name": "OI_OrangeLeague_Arena3",
+  "oi_map": "2.3",
+  "layout": "LAYOUT_OI_ORANGE_LEAGUE_ARENA_3",
+  "music": "MUS_RG_GYM",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_KANTO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 8,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_OI_PUMMELO_STADIUM_LOBBY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 9,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_OI_PUMMELO_STADIUM_LOBBY",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 10,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_OI_PUMMELO_STADIUM_LOBBY",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

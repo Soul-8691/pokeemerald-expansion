@@ -1,0 +1,52 @@
+{
+  "id": "MAP_OI_KANTO_CONDOMINIUMS_3F",
+  "name": "OI_Kanto_Condominiums_3F",
+  "oi_map": "10.9",
+  "layout": "LAYOUT_OI_KANTO_CONDOMINIUMS_3F",
+  "music": "MUS_RG_POKE_CENTER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_KANTO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 7,
+      "y": 8,
+      "elevation": 3,
+      "dest_map": "MAP_OI_BUTWAL_ISLAND",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_OI_KANTO_CONDOMINIUMS_ROOF",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "elevation": 3,
+      "dest_map": "MAP_OI_KANTO_CONDOMINIUMS_ROOF",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "elevation": 3,
+      "dest_map": "MAP_OI_TROVITA_ISLAND_GYM",
+      "dest_warp_id": "2"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -193,10 +193,10 @@
       "map": "MAP_PALLET_TOWN",
       "x": 6,
       "y": 8,
-      "respawn_x": 8,
-      "respawn_y": 5,
       "respawn_map": "MAP_PALLET_TOWN_PLAYERS_HOUSE_1F",
-      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM"
+      "respawn_npc": "LOCALID_PLAYERS_HOUSE_1F_MOM",
+      "respawn_x": 8,
+      "respawn_y": 5
     },
     {
       "id": "HEAL_LOCATION_VIRIDIAN_CITY",
@@ -349,6 +349,178 @@
       "y": 12,
       "respawn_map": "MAP_SIX_ISLAND_POKEMON_CENTER_1F",
       "respawn_npc": "LOCALID_SIX_ISLAND_NURSE"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_PALLET_TOWN",
+      "map": "MAP_OI_PALLET_TOWN",
+      "x": 43,
+      "y": 34,
+      "respawn_map": "MAP_OI_PALLET_TOWN_PLAYERS_HOUSE_1F",
+      "respawn_npc": "LOCALID_OI_PALLET_TOWN_PLAYERS_HOUSE_1F_HEALER",
+      "respawn_x": 8,
+      "respawn_y": 5
+    },
+    {
+      "id": "HEAL_LOCATION_OI_SHAMOUTI_ISLAND_SHRINE_EXTERIOR",
+      "map": "MAP_OI_SHAMOUTI_ISLAND_SHRINE_EXTERIOR",
+      "x": 35,
+      "y": 12,
+      "respawn_map": "MAP_OI_SHAMOUTI_ISLAND_SHRINE_EXTERIOR",
+      "respawn_npc": "LOCALID_OI_SHAMOUTI_ISLAND_SHRINE_EXTERIOR_HEALER",
+      "respawn_x": 35,
+      "respawn_y": 12
+    },
+    {
+      "id": "HEAL_LOCATION_OI_VALENCIA_ISLAND",
+      "map": "MAP_OI_VALENCIA_ISLAND",
+      "x": 27,
+      "y": 16,
+      "respawn_map": "MAP_OI_VALENCIA_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_VALENCIA_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_TANGELO_ISLAND",
+      "map": "MAP_OI_TANGELO_ISLAND",
+      "x": 24,
+      "y": 20,
+      "respawn_map": "MAP_OI_TANGELO_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_TANGELO_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_MIKAN_ISLAND",
+      "map": "MAP_OI_MIKAN_ISLAND",
+      "x": 15,
+      "y": 26,
+      "respawn_map": "MAP_OI_MIKAN_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_MIKAN_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_MANDARIN_NORTH",
+      "map": "MAP_OI_MANDARIN_NORTH",
+      "x": 27,
+      "y": 33,
+      "respawn_map": "MAP_OI_MANDARIN_NORTH_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_MANDARIN_NORTH_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_SUNBURST_ISLAND",
+      "map": "MAP_OI_SUNBURST_ISLAND",
+      "x": 14,
+      "y": 24,
+      "respawn_map": "MAP_OI_SUNBURST_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_SUNBURST_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_KINNOW_ISLAND",
+      "map": "MAP_OI_KINNOW_ISLAND",
+      "x": 16,
+      "y": 13,
+      "respawn_map": "MAP_OI_KINNOW_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_KINNOW_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_NAVEL_ISLAND",
+      "map": "MAP_OI_NAVEL_ISLAND",
+      "x": 34,
+      "y": 21,
+      "respawn_map": "MAP_OI_NAVEL_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_NAVEL_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_MORO_ISLAND",
+      "map": "MAP_OI_MORO_ISLAND",
+      "x": 37,
+      "y": 15,
+      "respawn_map": "MAP_OI_MORO_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_MORO_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_MURCOTT_ISLAND",
+      "map": "MAP_OI_MURCOTT_ISLAND",
+      "x": 25,
+      "y": 27,
+      "respawn_map": "MAP_OI_MURCOTT_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_MURCOTT_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_MANDARIN_SOUTH",
+      "map": "MAP_OI_MANDARIN_SOUTH",
+      "x": 31,
+      "y": 11,
+      "respawn_map": "MAP_OI_MANDARIN_SOUTH_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_MANDARIN_SOUTH_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_YAMBERA",
+      "map": "MAP_OI_YAMBERA",
+      "x": 31,
+      "y": 22,
+      "respawn_map": "MAP_OI_YAMBERA_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_YAMBERA_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_TROVITOPOLIS",
+      "map": "MAP_OI_TROVITOPOLIS",
+      "x": 11,
+      "y": 27,
+      "respawn_map": "MAP_OI_TROVITOPOLIS_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_TROVITOPOLIS_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_TROVITA_ISLAND",
+      "map": "MAP_OI_TROVITA_ISLAND",
+      "x": 8,
+      "y": 27,
+      "respawn_map": "MAP_OI_TROVITA_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_TROVITA_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_SHAMOUTI_ISLAND",
+      "map": "MAP_OI_SHAMOUTI_ISLAND",
+      "x": 20,
+      "y": 19,
+      "respawn_map": "MAP_OI_SHAMOUTI_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_SHAMOUTI_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_ASCORBIA_ISLAND",
+      "map": "MAP_OI_ASCORBIA_ISLAND",
+      "x": 21,
+      "y": 30,
+      "respawn_map": "MAP_OI_ASCORBIA_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_ASCORBIA_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_KUMQUAT_ISLAND",
+      "map": "MAP_OI_KUMQUAT_ISLAND",
+      "x": 35,
+      "y": 13,
+      "respawn_map": "MAP_OI_KUMQUAT_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_KUMQUAT_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_PUMMELO_ISLAND",
+      "map": "MAP_OI_PUMMELO_ISLAND",
+      "x": 14,
+      "y": 25,
+      "respawn_map": "MAP_OI_PUMMELO_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_PUMMELO_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_TARROCO_ISLAND",
+      "map": "MAP_OI_TARROCO_ISLAND",
+      "x": 29,
+      "y": 21,
+      "respawn_map": "MAP_OI_TARROCO_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_TARROCO_ISLAND_POKEMON_CENTER_1F_HEALER"
+    },
+    {
+      "id": "HEAL_LOCATION_OI_HAMLIN_ISLAND",
+      "map": "MAP_OI_HAMLIN_ISLAND",
+      "x": 17,
+      "y": 30,
+      "respawn_map": "MAP_OI_HAMLIN_ISLAND_POKEMON_CENTER_1F",
+      "respawn_npc": "LOCALID_OI_HAMLIN_ISLAND_POKEMON_CENTER_1F_HEALER"
     }
   ]
 }

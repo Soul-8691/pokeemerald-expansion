@@ -25,6 +25,7 @@
 #include "link.h"
 #include "match_call.h"
 #include "metatile_behavior.h"
+#include "orange_islands.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "safari_zone.h"
@@ -525,6 +526,12 @@ static const u8 *GetInteractedMetatileScript(struct MapPosition *position, u8 me
         return EventScript_TrainerHillTimer;
     if (IS_FRLG)
     {
+        const u8 *orangeIslandsScript = OI_GetInteractedMetatileScript(metatileBehavior);
+        if (orangeIslandsScript != NULL)
+        {
+            SetMsgSignPostAndVarFacing(direction);
+            return orangeIslandsScript;
+        }
         if (MetatileBehavior_IsFood(metatileBehavior) == TRUE)
             return EventScript_Food;
         if (MetatileBehavior_IsImpressiveMachine(metatileBehavior) == TRUE)

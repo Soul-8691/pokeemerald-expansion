@@ -1,0 +1,140 @@
+{
+  "id": "MAP_OI_MURCOTT_ISLAND",
+  "name": "OI_MurcottIsland",
+  "oi_map": "3.9",
+  "layout": "LAYOUT_OI_MURCOTT_ISLAND",
+  "music": "MUS_RG_CINNABAR",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_MURCOTT_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_OI_ROUTE_K",
+      "offset": 0,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_OI_ROUTE_L",
+      "offset": -56,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_BUG_CATCHER",
+      "x": 14,
+      "y": 32,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_MurcottIsland_EventScript_BugCatcher",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_BUG_CATCHER",
+      "x": 34,
+      "y": 27,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_MurcottIsland_EventScript_BugCatcher2",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_FRLG",
+      "x": 25,
+      "y": 32,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_UP_AND_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_MurcottIsland_EventScript_Woman1",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 25,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_OI_MURCOTT_ISLAND_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 33,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_OI_MURCOTT_ISLAND_HOUSE_1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 29,
+      "y": 34,
+      "elevation": 0,
+      "dest_map": "MAP_OI_MURCOTT_ISLAND_HOUSE_2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 24,
+      "elevation": 0,
+      "dest_map": "MAP_OI_MURCOTT_MEADOWS",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 25,
+      "elevation": 0,
+      "dest_map": "MAP_OI_MURCOTT_MEADOWS",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 30,
+      "y": 27,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_MurcottIsland_EventScript_Sign"
+    },
+    {
+      "type": "sign",
+      "x": 39,
+      "y": 23,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_MurcottIsland_EventScript_Sign2"
+    },
+    {
+      "type": "hidden_item",
+      "x": 17,
+      "y": 34,
+      "elevation": 0,
+      "item": "ITEM_FULL_HEAL",
+      "flag": "FLAG_HIDDEN_ITEM_OI_MURCOTT_ISLAND_FULL_HEAL",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

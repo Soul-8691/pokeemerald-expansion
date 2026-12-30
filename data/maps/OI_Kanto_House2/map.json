@@ -1,0 +1,23 @@
+{
+  "id": "MAP_OI_KANTO_HOUSE_2",
+  "name": "OI_Kanto_House2",
+  "oi_map": "29.0",
+  "layout": "LAYOUT_OI_TANGELO_ISLAND_HOUSE_3",
+  "music": "MUS_RG_SEVII_67",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_KANTO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

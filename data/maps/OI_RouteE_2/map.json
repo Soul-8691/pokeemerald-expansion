@@ -1,0 +1,203 @@
+{
+  "id": "MAP_OI_ROUTE_E_2",
+  "name": "OI_RouteE_2",
+  "oi_map": "3.26",
+  "layout": "LAYOUT_OI_ROUTE_E_2",
+  "music": "MUS_RG_ROUTE3",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_ROUTE_E",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_OI_ROUTE_E_1",
+      "offset": -8,
+      "direction": "left"
+    },
+    {
+      "map": "MAP_OI_PINKAN_ISLAND",
+      "offset": -16,
+      "direction": "right"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_POKEMANIAC",
+      "x": 48,
+      "y": 17,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 4,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "1",
+      "script": "OI_RouteE_2_EventScript_PokemaniacKoichi",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_SWIMMER_M_WATER",
+      "x": 41,
+      "y": 11,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_LEFT_AND_RIGHT",
+      "movement_range_x": 5,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "OI_RouteE_2_EventScript_SwimmerMCharlie",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_SWIMMER_F",
+      "x": 59,
+      "y": 9,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_SEQUENCE_RIGHT_DOWN_UP_LEFT",
+      "movement_range_x": 5,
+      "movement_range_y": 4,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "2",
+      "script": "OI_RouteE_2_EventScript_SwimmerFHeidi",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_MEOWTH",
+      "x": 23,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_OI_BROCK_MISTY_ROUTE_1"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_JESSIE",
+      "x": 24,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_OI_BROCK_MISTY_ROUTE_1"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_JAMES",
+      "x": 25,
+      "y": 12,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_OI_BROCK_MISTY_ROUTE_1"
+    }
+  ],
+  "warp_events": [],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 6,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 7,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 8,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 9,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 10,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 11,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 12,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 15,
+      "y": 13,
+      "elevation": 1,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "21",
+      "script": "OI_RouteE_2_EventScript_Trigger"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "hidden_item",
+      "x": 29,
+      "y": 7,
+      "elevation": 0,
+      "item": "ITEM_PEARL",
+      "flag": "FLAG_HIDDEN_ITEM_OI_ROUTE_E_2_PEARL",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "MAP_OI_KANTO_CONDOMINIUMS_ROOF",
+  "name": "OI_Kanto_Condominiums_Roof",
+  "oi_map": "10.10",
+  "layout": "LAYOUT_OI_KANTO_CONDOMINIUMS_ROOF",
+  "music": "MUS_RG_POKE_CENTER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_KANTO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 1,
+      "y": 6,
+      "elevation": 3,
+      "dest_map": "MAP_OI_KANTO_CONDOMINIUMS_3F",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 9,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_OI_KANTO_CONDOMINIUMS_3F",
+      "dest_warp_id": "2"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "elevation": 3,
+      "dest_map": "MAP_OI_KINNOW_ISLAND_HOUSE_1",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

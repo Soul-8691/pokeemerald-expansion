@@ -1524,17 +1524,6 @@ static bool8 IsFloorOrBoardAndHole(u16 behaviorAt, const struct Decoration *deco
     return FALSE;
 }
 
-#ifdef BUGFIX
-#define GetLayerType(tileId) UNPACK_LAYER_TYPE(GetMetatileAttributesById(tileId))
-#else
-// This incompletely extracts the layer type data. The result is that comparisons against any nonzero
-// value in the valid range always have the same result.
-// Because GF only compares against 0 (METATILE_LAYER_TYPE_NORMAL) there are no ill effects and it's possible this
-// is what they intended. We use the named constant for the comparisons, which implies you can use nonzero constants at
-// those locations (which you can't), so to avoid this trap and keep the better documentation this is included as a bug fix.
-#define GetLayerType(tileId) GetMetatileAttributesById(tileId) & METATILE_ATTR_LAYER_MASK
-#endif
-
 static bool8 CanPlaceDecoration(u8 taskId, const struct Decoration *decoration)
 {
     u8 i;
@@ -2006,9 +1995,24 @@ static void SetDecorSelectionBoxTiles(struct PlaceDecorationGraphicsDataBuffer *
         CopyTile(&data->image[i * TILE_SIZE_4BPP], data->tiles[i]);
 }
 
-static u16 GetMetatile(u16 tile)
+// Decoration tilemaps address a metatile as two layers of 4 tiles.
+// Find the two layers (out of three) that the metatile is using.
+static u16 GetDecorationMetatileTile(u16 metatileId, u32 tileNum)
 {
-    return gTilesetPointer_SecretBaseRedCave->metatiles[tile] & 0xFFF;
+    const u16 *tiles = &gTilesetPointer_SecretBaseRedCave->metatiles[metatileId * NUM_TILES_PER_METATILE];
+
+    switch (GetLayerTypeFromMetatileTiles(tiles))
+    {
+    case METATILE_LAYER_TYPE_NORMAL:
+        tileNum += 4;
+        break;
+    case METATILE_LAYER_TYPE_SPLIT:
+        if (tileNum >= 4)
+            tileNum += 4;
+        break;
+    }
+
+    return tiles[tileNum];
 }
 
 static void SetDecorSelectionMetatiles(struct PlaceDecorationGraphicsDataBuffer *data)
@@ -2019,7 +2023,7 @@ static void SetDecorSelectionMetatiles(struct PlaceDecorationGraphicsDataBuffer 
     shape = data->decoration->shape;
     for (i = 0; i < sDecorTilemaps[shape].size; i++)
     {
-        data->tiles[sDecorTilemaps[shape].tiles[i]] = GetMetatile(data->decoration->tiles[sDecorTilemaps[shape].y[i]] * NUM_TILES_PER_METATILE + sDecorTilemaps[shape].x[i]);
+        data->tiles[sDecorTilemaps[shape].tiles[i]] = GetDecorationMetatileTile(data->decoration->tiles[sDecorTilemaps[shape].y[i]], sDecorTilemaps[shape].x[i]) & 0xFFF;
     }
 }
 
@@ -2079,7 +2083,7 @@ static u8 gpu_pal_decompress_alloc_tag_and_upload(struct PlaceDecorationGraphics
     SetDecorSelectionMetatiles(data);
     SetDecorSelectionBoxOamAttributes(data->decoration->shape);
     SetDecorSelectionBoxTiles(data);
-    CopyPalette(data->palette, gTilesetPointer_SecretBaseRedCave->metatiles[(data->decoration->tiles[0] * NUM_TILES_PER_METATILE) + 7] >> 12);
+    CopyPalette(data->palette, GetDecorationMetatileTile(data->decoration->tiles[0], 7) >> 12);
     LoadSpritePalette(&sSpritePal_PlaceDecoration);
     return CreateSprite(&sDecorationSelectorSpriteTemplate, 0, 0, 0);
 }
@@ -2143,7 +2147,7 @@ static u8 AddDecorationIconObjectFromObjectEvent(u16 tilesTag, u16 paletteTag, u
         SetDecorSelectionMetatiles(&sPlaceDecorationGraphicsDataBuffer);
         SetDecorSelectionBoxOamAttributes(sPlaceDecorationGraphicsDataBuffer.decoration->shape);
         SetDecorSelectionBoxTiles(&sPlaceDecorationGraphicsDataBuffer);
-        CopyPalette(sPlaceDecorationGraphicsDataBuffer.palette, gTilesetPointer_SecretBaseRedCave->metatiles[(sPlaceDecorationGraphicsDataBuffer.decoration->tiles[0] * NUM_TILES_PER_METATILE) + 7] >> 12);
+        CopyPalette(sPlaceDecorationGraphicsDataBuffer.palette, GetDecorationMetatileTile(sPlaceDecorationGraphicsDataBuffer.decoration->tiles[0], 7) >> 12);
         sheet.data = sPlaceDecorationGraphicsDataBuffer.image;
         sheet.size = sDecorShapes[sPlaceDecorationGraphicsDataBuffer.decoration->shape].size * TILE_SIZE_4BPP;
         sheet.tag = tilesTag;

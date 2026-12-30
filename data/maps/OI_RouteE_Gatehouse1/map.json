@@ -1,0 +1,52 @@
+{
+  "id": "MAP_OI_ROUTE_E_GATEHOUSE_1",
+  "name": "OI_RouteE_Gatehouse1",
+  "oi_map": "18.0",
+  "layout": "LAYOUT_OI_PUMMELO_ISLAND_PALACE_OF_VICTORY",
+  "music": "MUS_RG_PEWTER",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_ROUTE_E",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_OI_MANDARIN_SOUTH",
+      "dest_warp_id": "11"
+    },
+    {
+      "x": 5,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_OI_MANDARIN_SOUTH",
+      "dest_warp_id": "11"
+    },
+    {
+      "x": 4,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_OI_ROUTE_D",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 5,
+      "y": 9,
+      "elevation": 3,
+      "dest_map": "MAP_OI_ROUTE_D",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

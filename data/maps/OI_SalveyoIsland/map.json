@@ -1,0 +1,182 @@
+{
+  "id": "MAP_OI_SALVEYO_ISLAND",
+  "name": "OI_SalveyoIsland",
+  "oi_map": "1.41",
+  "layout": "LAYOUT_OI_SALVEYO_ISLAND",
+  "music": "MUS_RG_ROUTE11",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_SALVEYO_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": true,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_POLIWAG",
+      "x": 39,
+      "y": 18,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_OI_SALVEYO_ISLAND_POLIWAG"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_POLIWAG_WATER",
+      "x": 19,
+      "y": 28,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_OI_SALVEYO_ISLAND_POLIWAG_2"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_POKE_BALL",
+      "x": 22,
+      "y": 5,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_SalveyoIsland_EventScript_ItemQuickClaw",
+      "flag": "FLAG_HIDE_OI_SALVEYO_ISLAND_QUICK_CLAW"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_POKE_BALL",
+      "x": 27,
+      "y": 33,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_SalveyoIsland_EventScript_ItemMaxPotion",
+      "flag": "FLAG_HIDE_OI_SALVEYO_ISLAND_MAX_POTION"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_POKE_BALL",
+      "x": 3,
+      "y": 21,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_SalveyoIsland_EventScript_ItemCalcium",
+      "flag": "FLAG_HIDE_OI_SALVEYO_ISLAND_CALCIUM"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 48,
+      "y": 26,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ROUTE_V",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 48,
+      "y": 27,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ROUTE_V",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 31,
+      "y": 16,
+      "elevation": 0,
+      "dest_map": "MAP_OI_SALVEYO_ISLAND_CABIN",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 18,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_OI_SALVEYO_ISLAND_PUMMELO_ISLAND",
+      "var_value": "3",
+      "script": "OI_SalveyoIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 19,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_OI_SALVEYO_ISLAND_PUMMELO_ISLAND",
+      "var_value": "3",
+      "script": "OI_SalveyoIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 20,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_OI_SALVEYO_ISLAND_PUMMELO_ISLAND",
+      "var_value": "3",
+      "script": "OI_SalveyoIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 21,
+      "y": 24,
+      "elevation": 3,
+      "var": "VAR_OI_SALVEYO_ISLAND_PUMMELO_ISLAND",
+      "var_value": "3",
+      "script": "OI_SalveyoIsland_EventScript_Trigger"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 33,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_SalveyoIsland_EventScript_Sign"
+    },
+    {
+      "type": "hidden_item",
+      "x": 43,
+      "y": 35,
+      "elevation": 0,
+      "item": "ITEM_DIRE_HIT",
+      "flag": "FLAG_HIDDEN_ITEM_OI_SALVEYO_ISLAND_DIRE_HIT",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 30,
+      "y": 20,
+      "elevation": 0,
+      "item": "ITEM_MAX_ELIXIR",
+      "flag": "FLAG_HIDDEN_ITEM_OI_SALVEYO_ISLAND_MAX_ELIXIR",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

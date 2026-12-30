@@ -14,7 +14,7 @@
 #define NUM_PALS_TOTAL 13
 #define MAX_MAP_DATA_SIZE 10240
 
-#define NUM_TILES_PER_METATILE 8
+#define NUM_TILES_PER_METATILE 12 // 3 layers (bottom, middle, top) of 4 tiles each
 
 // Map coordinates are offset by 7 when using the map
 // buffer because it needs to load sufficient border
@@ -45,6 +45,7 @@ void GetCameraFocusCoords(u16 *x, u16 *y);
 u32 ExtractMetatileAttribute(u32 attributes, u8 attributeType, bool32 isFrlg);
 u32 MapGridGetMetatileAttributeAt(s16 x, s16 y, u8 attributeType);
 u8 MapGridGetMetatileLayerTypeAt(s32 x, s32 y);
+u32 GetLayerTypeFromMetatileTiles(const u16 *tiles);
 u8 MapGridGetElevationAt(s32 x, s32 y);
 bool8 CameraMove(s32 x, s32 y);
 void SaveMapView(void);

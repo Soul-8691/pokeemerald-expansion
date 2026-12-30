@@ -1,0 +1,15 @@
+OI_Yambera_PokemonCenter_2F_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, OI_Yambera_PokemonCenter_2F_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, OI_Yambera_PokemonCenter_2F_OnWarp
+	map_script MAP_SCRIPT_ON_LOAD, CableClub_OnLoad_Frlg
+	map_script MAP_SCRIPT_ON_TRANSITION, CableClub_OnTransition_Frlg
+	.byte 0
+
+OI_Yambera_PokemonCenter_2F_OnFrame::
+	map_script_2 VAR_OI_POKEMON_CENTER_UPSTAIRS, 1, OI_Common_EventScript_Frame2
+	map_script_2 VAR_CABLE_CLUB_STATE_FRLG, 1, EventScript_CheckTurnAttendant_Frlg
+	.2byte 0
+
+OI_Yambera_PokemonCenter_2F_OnWarp::
+	map_script_2 VAR_CABLE_CLUB_STATE_FRLG, 1, EventScript_CheckTurnAttendant_Frlg
+	.2byte 0

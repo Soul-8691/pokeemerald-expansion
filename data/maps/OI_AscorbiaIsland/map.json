@@ -1,0 +1,353 @@
+{
+  "id": "MAP_OI_ASCORBIA_ISLAND",
+  "name": "OI_AscorbiaIsland",
+  "oi_map": "3.15",
+  "layout": "LAYOUT_OI_ASCORBIA_ISLAND",
+  "music": "MUS_RG_SEVII_45",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_ASCORBIA_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_TOWN",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_OI_ROUTE_R_2",
+      "offset": 0,
+      "direction": "down"
+    },
+    {
+      "map": "MAP_OI_ROUTE_S",
+      "offset": 0,
+      "direction": "left"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_BOY",
+      "x": 17,
+      "y": 32,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Boy",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2_FRLG",
+      "x": 10,
+      "y": 24,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Woman2",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_WOMAN_1_FRLG",
+      "x": 23,
+      "y": 14,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Woman1",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN_FRLG",
+      "x": 29,
+      "y": 21,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WANDER_LEFT_AND_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Gentleman",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_CAPTAIN_AIDAN",
+      "x": 15,
+      "y": 15,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_OI_ASCORBIA_ISLAND_CAPTAIN_AIDEN"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_WARTORTLE",
+      "x": 27,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Wartortle",
+      "flag": "FLAG_OI_ASCORBIA_ISLAND_WARTORTLE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_WARTORTLE",
+      "x": 28,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Wartortle",
+      "flag": "FLAG_OI_ASCORBIA_ISLAND_WARTORTLE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_WARTORTLE",
+      "x": 29,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Wartortle",
+      "flag": "FLAG_OI_ASCORBIA_ISLAND_WARTORTLE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_WARTORTLE",
+      "x": 30,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Wartortle",
+      "flag": "FLAG_OI_ASCORBIA_ISLAND_WARTORTLE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_WARTORTLE",
+      "x": 31,
+      "y": 6,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_Wartortle",
+      "flag": "FLAG_OI_ASCORBIA_ISLAND_WARTORTLE"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_POKE_BALL",
+      "x": 4,
+      "y": 17,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_NONE",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_AscorbiaIsland_EventScript_ItemHealPowder",
+      "flag": "FLAG_HIDE_OI_ASCORBIA_ISLAND_HEAL_POWDER"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 21,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_ISLAND_POKEMON_CENTER_1F",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 29,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_ISLAND_HOUSE_1",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 14,
+      "y": 23,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_ISLAND_HOUSE_2",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 6,
+      "y": 22,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_ISLAND_MART",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 13,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_ISLAND_HOUSE_3",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 28,
+      "y": 14,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_ISLAND_CAPTAIN_AIDANS_HOUSE",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 8,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_FOREST",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 40,
+      "y": 9,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_FOREST",
+      "dest_warp_id": "1"
+    },
+    {
+      "x": 29,
+      "y": 11,
+      "elevation": 0,
+      "dest_map": "MAP_OI_ASCORBIA_ISLAND_CAPTAIN_AIDANS_HOUSE",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 21,
+      "elevation": 5,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "39",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 9,
+      "y": 21,
+      "elevation": 5,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "39",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 10,
+      "y": 21,
+      "elevation": 5,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "39",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 11,
+      "y": 21,
+      "elevation": 5,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "39",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 12,
+      "y": 21,
+      "elevation": 5,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "39",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 6,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "40",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 7,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "40",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 8,
+      "y": 12,
+      "elevation": 0,
+      "var": "VAR_OI_STORYLINE",
+      "var_value": "40",
+      "script": "OI_AscorbiaIsland_EventScript_Trigger2"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 12,
+      "y": 16,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_AscorbiaIsland_EventScript_Sign"
+    },
+    {
+      "type": "sign",
+      "x": 35,
+      "y": 10,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_AscorbiaIsland_EventScript_Sign2"
+    },
+    {
+      "type": "hidden_item",
+      "x": 36,
+      "y": 17,
+      "elevation": 0,
+      "item": "ITEM_RARE_CANDY",
+      "flag": "FLAG_HIDDEN_ITEM_OI_ASCORBIA_ISLAND_RARE_CANDY",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

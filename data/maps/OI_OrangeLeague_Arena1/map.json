@@ -1,0 +1,23 @@
+{
+  "id": "MAP_OI_ORANGE_LEAGUE_ARENA_1",
+  "name": "OI_OrangeLeague_Arena1",
+  "oi_map": "2.1",
+  "layout": "LAYOUT_OI_ORANGE_LEAGUE_ARENA_1",
+  "music": "MUS_DUMMY",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_KANTO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [],
+  "coord_events": [],
+  "bg_events": []
+}

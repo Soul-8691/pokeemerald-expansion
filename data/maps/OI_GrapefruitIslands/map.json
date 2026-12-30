@@ -1,0 +1,238 @@
+{
+  "id": "MAP_OI_GRAPEFRUIT_ISLANDS",
+  "name": "OI_GrapefruitIslands",
+  "oi_map": "3.34",
+  "layout": "LAYOUT_OI_GRAPEFRUIT_ISLANDS",
+  "music": "MUS_RG_ROUTE11",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_GRAPEFRUIT_ISLANDS",
+  "requires_flash": false,
+  "weather": "WEATHER_SUNNY",
+  "map_type": "MAP_TYPE_ROUTE",
+  "allow_cycling": true,
+  "allow_escaping": false,
+  "allow_running": true,
+  "show_map_name": true,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": [
+    {
+      "map": "MAP_OI_ROUTE_I_1",
+      "offset": 40,
+      "direction": "up"
+    },
+    {
+      "map": "MAP_OI_ROUTE_I_2",
+      "offset": 0,
+      "direction": "down"
+    }
+  ],
+  "object_events": [
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_CAMPER_FRLG",
+      "x": 14,
+      "y": 7,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "3",
+      "script": "OI_GrapefruitIslands_EventScript_CamperMurray",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_PICNICKER_FRLG",
+      "x": 49,
+      "y": 44,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NORMAL",
+      "trainer_sight_or_berry_tree_id": "5",
+      "script": "OI_GrapefruitIslands_EventScript_PicnickerLorraine",
+      "flag": "0"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_SNORLAX",
+      "x": 59,
+      "y": 49,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_WALK_IN_PLACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_GrapefruitIslands_EventScript_Snorlax",
+      "flag": "FLAG_OI_SNORLAX"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_SNORLAX_WATER",
+      "x": 59,
+      "y": 39,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_UP",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "0x0",
+      "flag": "FLAG_OI_BROCK_MISTY_ROUTE_1"
+    },
+    {
+      "type": "object",
+      "graphics_id": "OBJ_EVENT_GFX_OI_RUBY",
+      "x": 59,
+      "y": 47,
+      "elevation": 0,
+      "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
+      "movement_range_x": 0,
+      "movement_range_y": 0,
+      "trainer_type": "TRAINER_TYPE_NONE",
+      "trainer_sight_or_berry_tree_id": "0",
+      "script": "OI_GrapefruitIslands_EventScript_Ruby",
+      "flag": "0"
+    }
+  ],
+  "warp_events": [
+    {
+      "x": 28,
+      "y": 15,
+      "elevation": 0,
+      "dest_map": "MAP_OI_GRAPEFRUIT_ISLANDS_HEADQUARTERS",
+      "dest_warp_id": "1"
+    }
+  ],
+  "coord_events": [
+    {
+      "type": "trigger",
+      "x": 58,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_OI_GRAPEFRUIT_ISLANDS",
+      "var_value": "0",
+      "script": "OI_GrapefruitIslands_EventScript_Trigger"
+    },
+    {
+      "type": "trigger",
+      "x": 59,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_OI_GRAPEFRUIT_ISLANDS",
+      "var_value": "0",
+      "script": "OI_GrapefruitIslands_EventScript_Trigger2"
+    },
+    {
+      "type": "trigger",
+      "x": 60,
+      "y": 43,
+      "elevation": 3,
+      "var": "VAR_OI_GRAPEFRUIT_ISLANDS",
+      "var_value": "0",
+      "script": "OI_GrapefruitIslands_EventScript_Trigger2"
+    }
+  ],
+  "bg_events": [
+    {
+      "type": "sign",
+      "x": 51,
+      "y": 14,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_GrapefruitIslands_EventScript_Sign"
+    },
+    {
+      "type": "sign",
+      "x": 62,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_GrapefruitIslands_EventScript_Sign2"
+    },
+    {
+      "type": "sign",
+      "x": 48,
+      "y": 31,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_GrapefruitIslands_EventScript_Sign3"
+    },
+    {
+      "type": "sign",
+      "x": 31,
+      "y": 15,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_GrapefruitIslands_EventScript_Sign4"
+    },
+    {
+      "type": "sign",
+      "x": 26,
+      "y": 44,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_GrapefruitIslands_EventScript_Sign5"
+    },
+    {
+      "type": "sign",
+      "x": 13,
+      "y": 29,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_GrapefruitIslands_EventScript_Sign6"
+    },
+    {
+      "type": "sign",
+      "x": 10,
+      "y": 8,
+      "elevation": 0,
+      "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
+      "script": "OI_GrapefruitIslands_EventScript_Sign7"
+    },
+    {
+      "type": "hidden_item",
+      "x": 6,
+      "y": 5,
+      "elevation": 0,
+      "item": "ITEM_NUGGET",
+      "flag": "FLAG_HIDDEN_ITEM_OI_GRAPEFRUIT_ISLANDS_NUGGET",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 36,
+      "y": 18,
+      "elevation": 0,
+      "item": "ITEM_SODA_POP",
+      "flag": "FLAG_HIDDEN_ITEM_OI_GRAPEFRUIT_ISLANDS_SODA_POP",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 49,
+      "y": 43,
+      "elevation": 0,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "FLAG_HIDDEN_ITEM_OI_GRAPEFRUIT_ISLANDS_HEART_SCALE",
+      "quantity": 1,
+      "underfoot": false
+    },
+    {
+      "type": "hidden_item",
+      "x": 19,
+      "y": 26,
+      "elevation": 0,
+      "item": "ITEM_HEART_SCALE",
+      "flag": "FLAG_HIDDEN_ITEM_OI_GRAPEFRUIT_ISLANDS_HEART_SCALE_2",
+      "quantity": 1,
+      "underfoot": false
+    }
+  ]
+}

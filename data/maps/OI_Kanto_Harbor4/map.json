@@ -1,0 +1,31 @@
+{
+  "id": "MAP_OI_KANTO_HARBOR_4",
+  "name": "OI_Kanto_Harbor4",
+  "oi_map": "35.5",
+  "layout": "LAYOUT_OI_BIRTH_ISLAND_HARBOR",
+  "music": "MUS_RG_SEVII_45",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_KANTO",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_NORMAL",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 4,
+      "y": 7,
+      "elevation": 3,
+      "dest_map": "MAP_OI_KUMQUAT_ISLAND",
+      "dest_warp_id": "6"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}

@@ -477,6 +477,43 @@ u32 ExtractMetatileAttribute(u32 attributes, u8 attributeType, bool32 isFrlg)
     return (attributes & sMetatileAttrMasksEmerald[attributeType]) >> sMetatileAttrShiftsEmerald[attributeType];
 }
 
+// With triple-layer metatiles every metatile stores all three of its layers, so the layer type is no longer
+// kept in the metatile attributes. The few places that still care about it get it from which layers are in use.
+u32 GetLayerTypeFromMetatileTiles(const u16 *tiles)
+{
+    bool32 layerUsed[NUM_TILES_PER_METATILE / 4] = {};
+
+    for (u32 i = 0; i < NUM_TILES_PER_METATILE; i++)
+    {
+        if (tiles[i] & 0x3FF)
+            layerUsed[i / 4] = TRUE;
+    }
+
+    if (!layerUsed[0])
+        return METATILE_LAYER_TYPE_NORMAL;
+    if (!layerUsed[2])
+        return METATILE_LAYER_TYPE_COVERED;
+    if (!layerUsed[1])
+        return METATILE_LAYER_TYPE_SPLIT;
+    return METATILE_LAYER_TYPE_TRIPLE;
+}
+
+static u32 GetMetatileLayerTypeByMetatileId(u32 metatile)
+{
+    const struct Tileset *tileset = gMapHeader.mapLayout->primaryTileset;
+
+    if (metatile >= NUM_METATILES_TOTAL)
+        return METATILE_LAYER_TYPE_NORMAL;
+
+    if (metatile >= GetNumMetatilesInPrimary(gMapHeader.mapLayout))
+    {
+        tileset = gMapHeader.mapLayout->secondaryTileset;
+        metatile -= GetNumMetatilesInPrimary(gMapHeader.mapLayout);
+    }
+
+    return GetLayerTypeFromMetatileTiles(tileset->metatiles + metatile * NUM_TILES_PER_METATILE);
+}
+
 static u32 GetAttributeByMetatileIdAndMapLayoutFrlg(u16 metatile, u8 attributeType)
 {
     u32 attribute;
@@ -502,6 +539,9 @@ static u32 GetAttributeByMetatileIdAndMapLayoutFrlg(u16 metatile, u8 attributeTy
 u32 GetAttributeByMetatileIdAndMapLayout(u16 metatile, u8 attributeType, bool32 isFrlg)
 {
     u32 attribute;
+
+    if (attributeType == METATILE_ATTRIBUTE_LAYER_TYPE)
+        return GetMetatileLayerTypeByMetatileId(metatile);
 
     if (isFrlg)
         return GetAttributeByMetatileIdAndMapLayoutFrlg(metatile, attributeType);

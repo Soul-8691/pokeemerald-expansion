@@ -1,0 +1,2 @@
+OI_Kanto_House1_MapScripts::
+	.byte 0

@@ -12,6 +12,8 @@
 #define SEAGALLOP_CINNABAR_ISLAND  8
 #define SEAGALLOP_NAVEL_ROCK       9
 #define SEAGALLOP_BIRTH_ISLAND    10
+#define SEAGALLOP_OI_HAMLIN_ISLAND 11 // Orange Islands ROM destination 0
+#define SEAGALLOP_OI_NEW_ISLAND   12 // Orange Islands ROM destination 1
 
 #define SEAGALLOP_MORE           254
 

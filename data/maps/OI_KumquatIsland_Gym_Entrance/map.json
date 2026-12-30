@@ -1,0 +1,38 @@
+{
+  "id": "MAP_OI_KUMQUAT_ISLAND_GYM_ENTRANCE",
+  "name": "OI_KumquatIsland_Gym_Entrance",
+  "oi_map": "41.0",
+  "layout": "LAYOUT_OI_ROUTE_G_HOUSE",
+  "music": "MUS_RG_GYM",
+  "region": "REGION_KANTO",
+  "region_map_section": "MAPSEC_OI_KUMQUAT_ISLAND",
+  "requires_flash": false,
+  "weather": "WEATHER_NONE",
+  "map_type": "MAP_TYPE_INDOOR",
+  "allow_cycling": false,
+  "allow_escaping": false,
+  "allow_running": false,
+  "show_map_name": false,
+  "floor_number": 0,
+  "battle_scene": "MAP_BATTLE_SCENE_GYM",
+  "connections": null,
+  "object_events": [],
+  "warp_events": [
+    {
+      "x": 2,
+      "y": 5,
+      "elevation": 3,
+      "dest_map": "MAP_OI_KUMQUAT_ISLAND_HOTEL_ELEVATOR",
+      "dest_warp_id": "0"
+    },
+    {
+      "x": 8,
+      "y": 1,
+      "elevation": 0,
+      "dest_map": "MAP_OI_KUMQUAT_ISLAND_GYM",
+      "dest_warp_id": "0"
+    }
+  ],
+  "coord_events": [],
+  "bg_events": []
+}
