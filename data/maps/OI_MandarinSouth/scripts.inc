@@ -117,6 +117,7 @@ OI_MandarinSouth_EventScript_Trigger_3:: @ 0x899ff60
 	return
 
 OI_MandarinSouth_OnTransition:: @ 0x8a3f456
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_MANDARIN_SOUTH
 	end
 

@@ -38,6 +38,7 @@ OI_MurcottIsland_EventScript_BugCatcher2_1:: @ 0x897b549
 
 OI_MurcottIsland_OnTransition:: @ 0x8a3f414
 	call_if_eq VAR_OI_STORYLINE, 27, OI_MurcottIsland_EventScript_OI_MurcottIsland_OnTransition_1
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_MURCOTT_ISLAND
 	goto_if_le VAR_OI_MANDARIN_ISLAND_NORTH_ANTENNA_TRACEY_STORYLINE, 4, OI_MurcottIsland_EventScript_OI_MurcottIsland_OnTransition_2
 	end

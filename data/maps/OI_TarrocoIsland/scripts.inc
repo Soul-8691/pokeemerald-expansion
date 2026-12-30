@@ -23,6 +23,7 @@ OI_TarrocoIsland_EventScript_WorkerF:: @ 0x8a39020
 	end
 
 OI_TarrocoIsland_OnTransition:: @ 0x8a3f550
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_TARROCO_ISLAND
 	end
 

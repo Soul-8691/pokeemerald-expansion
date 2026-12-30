@@ -152,6 +152,7 @@ OI_KumquatIsland_EventScript_LittleGirl:: @ 0x8a263b0
 	end
 
 OI_KumquatIsland_OnTransition:: @ 0x8a3f546
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_KUMQUAT_ISLAND
 	end
 

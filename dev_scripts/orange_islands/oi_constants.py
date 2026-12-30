@@ -14,6 +14,8 @@ LABELS = "../Orange Islands - Flags & Variables.txt"
 # Item index -> suffix of ITEM_OI_*. Orange Islands wrote these over key items FireRed never hands out.
 NEW_ITEMS = {265: "SHOWBOAT_PASS", 266: "ORANGE_PASS", 268: "PICKAXE", 269: "CLIMB_KIT", 270: "GS_BALL", 271: "WHIRLPULLER",
              272: "SALVEYO_WEED", 273: "SCUBA_GEAR", 274: "WINNER_TROPHY"}
+NEW_SPECIES = {409: "SPECIES_CRYSTAL_ONIX", 410: "SPECIES_CRYSTAL_ONIX"}  # written over Jirachi and Deoxys
+NEW_MOVES = {353: "MOVE_CRYSTAL_THROW", 354: "MOVE_CRYSTAL_SLIDE"}  # written over Doom Desire and Psycho Boost
 SYSTEM_FLAGS = {0x820: "FLAG_BADGE01_GET", 0x822: "FLAG_BADGE03_GET", 0x824: "FLAG_BADGE05_GET", 0x826: "FLAG_BADGE07_GET",
                 0x828: "FLAG_SYS_POKEMON_GET", 0x829: "FLAG_SYS_POKEDEX_GET", 0x82F: "FLAG_SYS_B_DASH",
                 0x834: "FLAG_SYS_PC_LANETTE", 0x845: "FLAG_SYS_SEVII_MAP_123", 0x4000: "FLAG_HIDE_MAP_NAME_POPUP"}
@@ -139,13 +141,13 @@ class Constants:
     def species(self, i):
         if i >= 0x4000:
             return self.var(i)
-        name = self.fire_species[i]
+        name = NEW_SPECIES.get(i) or self.fire_species[i]
         if name not in self.species_names:
             self.problems[f"species {name}"] += 1
         return name
 
     def move(self, i):
-        name = self.fire_moves[i]
+        name = NEW_MOVES.get(i) or self.fire_moves[i]
         assert name in self.move_names, name
         return name
 

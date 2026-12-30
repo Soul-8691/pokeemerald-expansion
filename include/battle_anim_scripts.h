@@ -91,6 +91,8 @@ extern const u8 gBattleAnimMove_Thunderbolt[];
 extern const u8 gBattleAnimMove_ThunderWave[];
 extern const u8 gBattleAnimMove_Thunder[];
 extern const u8 gBattleAnimMove_RockThrow[];
+extern const u8 gBattleAnimMove_CrystalThrow[];
+extern const u8 gBattleAnimMove_CrystalSlide[];
 extern const u8 gBattleAnimMove_Earthquake[];
 extern const u8 gBattleAnimMove_Fissure[];
 extern const u8 gBattleAnimMove_Dig[];

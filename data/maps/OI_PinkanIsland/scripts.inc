@@ -105,7 +105,7 @@ OI_PinkanIsland_EventScript_Trigger_2:: @ 0x899d79a
 	msgbox OI_PinkanIsland_Text_TraceyTheresNoWayOut, MSGBOX_AUTOCLOSE
 	applymovement LOCALID_PLAYER, OI_PinkanIsland_Movement_Player_13
 	waitmovement 0
-	@ Orange Islands calls special 0x51 here: the next wild Pokémon is shiny. Not ported.
+	callnative OI_SetNextWildMonShiny
 	playmoncry SPECIES_RHYHORN, CRY_MODE_NORMAL
 	waitmoncry
 	setwildbattle SPECIES_RHYHORN, 20
@@ -216,7 +216,7 @@ OI_PinkanIsland_EventScript_Trigger2:: @ 0x899dea9
 	msgbox OI_PinkanIsland_Text_LooksLikeADeadEnd, MSGBOX_AUTOCLOSE
 	applymovement LOCALID_PLAYER, OI_PinkanIsland_Movement_Player_5
 	waitmovement 0
-	@ Orange Islands calls special 0x51 here: the next wild Pokémon is shiny. Not ported.
+	callnative OI_SetNextWildMonShiny
 	playmoncry SPECIES_NIDOKING, CRY_MODE_NORMAL
 	waitmoncry
 	setwildbattle SPECIES_NIDOKING, 25

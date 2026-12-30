@@ -20,6 +20,7 @@
 #include "menu.h"
 #include "metatile_behavior.h"
 #include "oras_dowse.h"
+#include "orange_islands.h"
 #include "overworld.h"
 #include "palette.h"
 #include "party_menu.h"
@@ -2153,8 +2154,11 @@ static bool8 DiveFieldEffect_Init(struct Task *task)
 static bool8 DiveFieldEffect_ShowMon(struct Task *task)
 {
     LockPlayerFieldControls();
-    gFieldEffectArguments[0] = task->data[15];
-    FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+    if (task->data[15] != PARTY_SIZE) // The Orange Islands Scuba Gear needs no Pokémon
+    {
+        gFieldEffectArguments[0] = task->data[15];
+        FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+    }
     task->data[0]++;
     return FALSE;
 }
@@ -3339,6 +3343,7 @@ u8 FldEff_UseSurf(void)
 {
     u8 taskId = CreateTask(Task_SurfFieldEffect, 0xff);
     gTasks[taskId].tMonId = gFieldEffectArguments[0];
+    OI_SetSurfingMon(gFieldEffectArguments[0]);
     Overworld_ClearSavedMusic();
     Overworld_ChangeMusicTo(IS_FRLG ? MUS_RG_SURF : MUS_SURF);
     return FALSE;

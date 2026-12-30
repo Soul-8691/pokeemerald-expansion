@@ -102,6 +102,19 @@ class MapRom(TrainerRom):
                 "weather": d[h + 22], "type": d[h + 23], "bike": d[h + 24], "flags": d[h + 25],
                 "floor": d[h + 26], "battle": d[h + 27]}
 
+    def encounters(self):
+        """-> {map: {kind: (rate, [(lowest level, highest level, species)])}}. The game uses the first entry of a map."""
+        a, out = self.anchor("data.pokemon.wild")[0], {}
+        while self.data[a] != 0xFF:
+            entry = {}
+            for i, (kind, count) in enumerate((("land_mons", 12), ("water_mons", 5), ("rock_smash_mons", 5), ("fishing_mons", 10))):
+                p = self.pointer(a + 4 + 4 * i)
+                if p is not None and self.u32(p):  # a rate of 0 is an unused table
+                    entry[kind] = self.u32(p), list(struct.iter_unpack("<BBH", self.data[(q := self.pointer(p + 4)):q + 4 * count]))
+            out.setdefault((self.data[a], self.data[a + 1]), entry)
+            a += 20
+        return out
+
     def section_name(self, section):
         return self.text(self.pointer(self.anchor("data.maps.names")[0] + 4 * (section - 88)), 24)
 

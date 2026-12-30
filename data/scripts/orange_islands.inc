@@ -56,6 +56,7 @@ OI_Common_OnTransition2:: @ 0x88db918
 	end
 
 OI_Common_OnTransition3:: @ 0x88dbcf6
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_VALENCIA_ISLAND
 	end
 
@@ -288,6 +289,46 @@ OI_Common_EventScript_ClimbKit_11:: @ 0x895356c
 	waitmovement 0
 	return
 
+OI_Common_EventScript_ScubaDive:: @ 0x8966508
+	lockall
+	checkitem ITEM_OI_SCUBA_GEAR
+	goto_if_lt VAR_RESULT, 1, OI_Common_EventScript_ScubaDive_1
+	msgbox OI_Common_Text_TheSeaIsDeepHere, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OI_Common_EventScript_ScubaDive_2
+	msgbox OI_Common_Text_DivesUnderwater
+	setfieldeffectargument 0, PARTY_SIZE
+	dofieldeffect FLDEFF_USE_DIVE
+	goto OI_Common_EventScript_ScubaDive_2
+
+OI_Common_EventScript_ScubaDive_1:: @ 0x896653d
+	msgbox OI_Common_Text_TheSeaIsDeepHere2
+	releaseall
+	end
+
+OI_Common_EventScript_ScubaDive_2:: @ 0x8966548
+	releaseall
+	end
+
+OI_Common_EventScript_ScubaSurface:: @ 0x89667a6
+	lockall
+	checkitem ITEM_OI_SCUBA_GEAR
+	goto_if_lt VAR_RESULT, 1, OI_Common_EventScript_ScubaSurface_1
+	msgbox OI_Common_Text_LightIsFilteringDownFrom, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, OI_Common_EventScript_ScubaSurface_2
+	msgbox OI_Common_Text_SwimsToTheSurface
+	setfieldeffectargument 0, PARTY_SIZE
+	dofieldeffect FLDEFF_USE_DIVE
+	goto OI_Common_EventScript_ScubaSurface_2
+
+OI_Common_EventScript_ScubaSurface_1:: @ 0x89667db
+	msgbox OI_Common_Text_LightIsFilteringDownFrom2
+	releaseall
+	end
+
+OI_Common_EventScript_ScubaSurface_2:: @ 0x89667e6
+	releaseall
+	end
+
 OI_Common_OnTransition4:: @ 0x896d65a
 	goto_if_eq VAR_OI_NAVEL_MOUNTAIN_CABLE_CAR, 3, OI_Common_EventScript_OI_Common_OnTransition4_1
 	end
@@ -412,7 +453,7 @@ OI_Common_EventScript_Clerk4:: @ 0x8a2109e
 	end
 
 OI_Common_OnResume:: @ 0x8a22071
-	@ Orange Islands calls special 0x51 here: the next wild Pokémon is shiny. Not ported.
+	callnative OI_SetNextWildMonShiny
 	end
 
 OI_Common_EventScript_CuttableTree:: @ 0x8a24993
@@ -908,6 +949,28 @@ OI_Common_Text_TheWallIsVeryRocky3:: @ 0x895357b
 
 OI_Common_Text_ThereIsNoUseFor2:: @ 0x89535cd
 	.string "There is no use for it here.$"
+
+OI_Common_Text_TheSeaIsDeepHere:: @ 0x8966718
+	.string "The sea is deep here. Would you\n"
+	.string "like to use the SCUBA GEAR?$"
+
+OI_Common_Text_DivesUnderwater:: @ 0x8966756
+	.string "{PLAYER} dives underwater.$"
+
+OI_Common_Text_TheSeaIsDeepHere2:: @ 0x896676d
+	.string "The sea is deep here. You may be\n"
+	.string "able to go underwater.$"
+
+OI_Common_Text_LightIsFilteringDownFrom:: @ 0x89667e9
+	.string "Light is filtering down from above.\n"
+	.string "Would you like to surface?$"
+
+OI_Common_Text_SwimsToTheSurface:: @ 0x896682a
+	.string "{PLAYER} swims to the surface.$"
+
+OI_Common_Text_LightIsFilteringDownFrom2:: @ 0x8966845
+	.string "Light is filtering down from above.\n"
+	.string "You may be able to surface$"
 
 OI_Common_Text_AWhirlpoolIsSwirlingWith:: @ 0x89b072b
 	.string "A whirlpool is swirling with great\n"

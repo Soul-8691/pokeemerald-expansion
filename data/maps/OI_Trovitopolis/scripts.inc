@@ -116,6 +116,7 @@ OI_Trovitopolis_EventScript_OfficerJenny_3:: @ 0x8998cd7
 	end
 
 OI_Trovitopolis_OnTransition:: @ 0x8a3f4e1
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_TROVITOPOLIS
 	end
 

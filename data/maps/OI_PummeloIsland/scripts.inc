@@ -68,6 +68,7 @@ OI_PummeloIsland_EventScript_Frame:: @ 0x8a2e223
 	end
 
 OI_PummeloIsland_OnTransition:: @ 0x8a2e32b
+	callnative OI_ClearNextWildMonShiny
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	call_if_ge VAR_MAP_SCENE_INDIGO_PLATEAU_EXTERIOR, 1, OI_PummeloIsland_EventScript_OI_PummeloIsland_OnTransition_1
 	call_if_le VAR_TEMP_1, 30, OI_PummeloIsland_EventScript_OI_PummeloIsland_OnTransition_2

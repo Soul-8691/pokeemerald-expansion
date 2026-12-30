@@ -25,6 +25,8 @@ MB_CLIMB = 0xA4
 # Behaviours Orange Islands added to FireRed (its table of tile scripts is at 0x81A3000).
 NEW_BEHAVIORS = {MB_CLIMB: "MB_OI_CLIMBABLE_WALL", 0xA5: "MB_OI_LOCKED_DOOR", 0xA6: "MB_OI_CHAMPION_FOOTPRINTS", 0xA7: "MB_OI_PROPHECY"}
 MB_WARP_DOOR = 0x69
+# Bits 8-15 of the attributes: Orange Islands lets the player dive on 0x23 (always MB_DEEP_WATER) and surface on 0x24
+CAN_DIVE, CAN_SURFACE = 0x23, 0x24
 DOOR_TABLE, DOOR_COUNT = 0x35B5D8, 32
 
 
@@ -82,7 +84,7 @@ class Tileset:
         tiles = struct.unpack_from("<8H", self.rom.data, self.header["metatiles"] + 16 * i)
         return tiles, self.rom.u32(self.header["attributes"] + 4 * i)
 
-    def convert(self, behaviors):
+    def convert(self, behaviors, underwater=False):
         """Sets metatiles/attributes, and burners: metatile -> 'cleared' or the reason it was kept"""
         self.count = max(self.count, max(self.used, default=-1) + 1)
         self.burners, self.metatiles, self.attributes, self.overrun = {}, [], [], []
@@ -98,6 +100,8 @@ class Tileset:
             donor = self.raw(i + 1)[0] if i + 1 < self.cap else [0] * 8
             self.metatiles.append(to_triple(tiles, LAYERS[nibble], donor))
             behavior = behaviors.convert(attribute & 0x1FF) if i < self.real_count else 0
+            if underwater and not behavior and attribute >> 8 & 0xFF != CAN_SURFACE and i < self.real_count:
+                behavior = behaviors.numbers["MB_NO_SURFACING"]
             self.attributes.append(behavior | attribute & 0x3E00 | attribute & 0x7000000)
         for i in range(min(self.count, self.real_count) - 1):
             if self.raw(i)[1] >> 28 != 3 or i + 1 >= self.count:

@@ -22815,6 +22815,53 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
         .battleAnimScript = gBattleAnimMove_MalignantChain,
     },
 
+    // Orange Islands
+    [MOVE_CRYSTAL_THROW] =
+    {
+        .name = COMPOUND_STRING("[Crystal Throw]"),
+        .description = COMPOUND_STRING(
+            "Throws small crystals to\n"
+            "strike the foe."),
+        .effect = EFFECT_HIT,
+        .power = 50,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 90,
+        .pp = 15,
+        .target = TARGET_SELECTED,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_HIGHLY_APPEALING : CONTEST_EFFECT_BETTER_IF_SAME_TYPE,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = COMBO_STARTER_ROCK_THROW,
+        .contestComboMoves = {0},
+        .battleAnimScript = gBattleAnimMove_CrystalThrow,
+    },
+
+    [MOVE_CRYSTAL_SLIDE] =
+    {
+        .name = COMPOUND_STRING("[Crystal Slide]"),
+        .description = COMPOUND_STRING(
+            "Large crystals are hurled.\n"
+            "May cause flinching."),
+        .effect = EFFECT_HIT,
+        .power = 75,
+        .type = TYPE_CRYSTAL,
+        .accuracy = 90,
+        .pp = 10,
+        .target = TARGET_BOTH,
+        .priority = 0,
+        .category = DAMAGE_CATEGORY_PHYSICAL,
+        .additionalEffects = ADDITIONAL_EFFECTS({
+            .moveEffect = MOVE_EFFECT_FLINCH,
+            .chance = 30,
+        }),
+        .contestEffect = C_UPDATED_MOVE_EFFECTS >= GEN_6 ? CONTEST_EFFECT_STARTLE_PREV_MONS : CONTEST_EFFECT_BADLY_STARTLE_PREV_MONS,
+        .contestCategory = CONTEST_CATEGORY_TOUGH,
+        .contestComboStarterId = 0,
+        .contestComboMoves = {COMBO_STARTER_ROCK_THROW},
+        .battleAnimScript = gBattleAnimMove_CrystalSlide,
+    },
+
     // Z-Moves
     [MOVE_BREAKNECK_BLITZ] =
     {

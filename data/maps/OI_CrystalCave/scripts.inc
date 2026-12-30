@@ -148,9 +148,9 @@ OI_CrystalCave_EventScript_ItemHardStone:: @ 0x896c832
 OI_CrystalCave_EventScript_CrystalOnix:: @ 0x8a3f78c
 	lockall
 	faceplayer
-	setwildbattle SPECIES_JIRACHI, 40
+	setwildbattle SPECIES_CRYSTAL_ONIX, 40
 	waitse
-	playmoncry SPECIES_JIRACHI, 2
+	playmoncry SPECIES_CRYSTAL_ONIX, 2
 	message OI_CrystalCave_Text_Oooonix
 	waitmessage
 	waitmoncry

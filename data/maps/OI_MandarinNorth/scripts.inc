@@ -224,6 +224,7 @@ OI_MandarinNorth_EventScript_Trigger3_1:: @ 0x899cfeb
 	end
 
 OI_MandarinNorth_OnTransition:: @ 0x8a2eccb
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_MANDARIN_NORTH
 	goto_if_le VAR_OI_STORYLINE, 19, OI_MandarinNorth_EventScript_OI_MandarinNorth_OnTransition_1
 	end

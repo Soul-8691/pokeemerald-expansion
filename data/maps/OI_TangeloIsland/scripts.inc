@@ -113,6 +113,7 @@ OI_TangeloIsland_EventScript_Trigger4_1:: @ 0x899c3fa
 	end
 
 OI_TangeloIsland_OnTransition:: @ 0x8a3f347
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_TANGELO_ISLAND
 	goto_if_le VAR_OI_STORYLINE, 14, OI_TangeloIsland_EventScript_OI_TangeloIsland_OnTransition_1
 	goto_if_eq VAR_OI_STORYLINE, 17, OI_TangeloIsland_EventScript_OI_TangeloIsland_OnTransition_2

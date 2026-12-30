@@ -24,12 +24,14 @@ from oi_scripts import COMMON, Scripts  # noqa: E402
 from port_overworlds import ROOT, camel, put_block  # noqa: E402
 
 SCRIPT = "port_maps.py"
+MAP_TYPE_UNDERWATER = 5
 DIRECTIONS = {1: "down", 2: "up", 3: "left", 4: "right", 5: "dive", 6: "emerge"}
 FACINGS = {0: "BG_EVENT_PLAYER_FACING_ANY", 1: "BG_EVENT_PLAYER_FACING_NORTH", 2: "BG_EVENT_PLAYER_FACING_SOUTH",
            3: "BG_EVENT_PLAYER_FACING_EAST", 4: "BG_EVENT_PLAYER_FACING_WEST"}
-# Scripts Orange Islands runs from metatile behaviours and from the Climb Kit
+# Scripts Orange Islands runs from metatile behaviours, buttons and from the Climb Kit
 EXTRA_SCRIPTS = [(0x89B055C, "Whirlpool"), (0x8951824, "ClimbableWall"), (0x895343C, "ClimbKit"), (0x8A39F0D, "LockedDoor"),
-                 (0x8A2E9D6, "ChampionFootprints"), (0x8A2943B, "Prophecy")]
+                 (0x8A2E9D6, "ChampionFootprints"), (0x8A2943B, "Prophecy"),
+                 (0x8966508, "ScubaDive"), (0x89667A6, "ScubaSurface")]  # the last two: A and B buttons, hook at 0x9665A8
 # Orange Islands map section -> FireRed section with the same name
 SHARED_SECTIONS = {88: "PALLET_TOWN", 89: "ROUTE_1", 133: "ROCKET_HIDEOUT", 165: "WATER_PATH", 166: "RUIN_VALLEY", 167: "TRAINER_TOWER",
                    169: "SEVAULT_CANYON", 174: "NAVEL_ROCK_FRLG", 178: "ROCKET_WAREHOUSE", 179: "TRAINER_TOWER_2", 180: "DOTTED_HOLE",
@@ -158,8 +160,9 @@ class Port:
             t.use(i for i in vanilla[t.vanilla] if t.first <= i < t.first + min(f.real_count, t.real_count)
                   and f.raw(i - t.first)[0] == t.raw(i - t.first)[0] and any(t.raw(i - t.first)[0]))
         self.door_report = oi_tilesets.write_doors(self.fire, self.orange, self.sets)
+        underwater = {self.layout_data[m["layout"]]["sec"] for m in self.maps.values() if m["type"] == MAP_TYPE_UNDERWATER}
         for t in self.sets.values():
-            t.convert(behaviors)
+            t.convert(behaviors, t.address in underwater)
             t.write()
         animated = oi_tilesets.write_animations(self.orange, self.sets)
         oi_tilesets.write_sources(self.sets, animated)
@@ -394,6 +397,21 @@ static const struct MenuAction sMultichoiceList_OIHotelElevator[] = {
             "    [MULTI_OI_HELIX_DOME]                              = MULTICHOICE(sMultichoiceList_OIHelixDome),",
             "    [MULTI_OI_HOTEL_ELEVATOR]                          = MULTICHOICE(sMultichoiceList_OIHotelElevator),")), after, script=SCRIPT)
 
+    def write_encounters(self):
+        """The tool compiles a table only if its label names the game"""
+        path, new = "src/data/wild_encounters.json", []
+        table = read_json(path)
+        for k, entry in self.orange.encounters().items():
+            if k in self.maps and entry:
+                name = self.names[k]
+                mons = {kind: {"encounter_rate": rate, "mons": [{"min_level": low, "max_level": high, "species": self.c.species(s)}
+                                                                 for low, high, s in slots]} for kind, (rate, slots) in entry.items()}
+                new.append({"map": "MAP_" + upper(name), "base_label": f"s{name}_FireRed", **mons})
+        group = next(g for g in table["wild_encounter_groups"] if g["label"] == "gWildMonHeaders")
+        group["encounters"] = [e for e in group["encounters"] if not e["map"].startswith("MAP_OI_")] + new
+        write_json(path, table)
+        print(f"wild Pokémon on {len(new)} maps")
+
     def report(self):
         print(f"{len(self.maps)} maps, {len(self.layouts)} layouts, {len(self.sets)} tilesets, {len(self.scripts.reach)} scripts, "
               f"{len(self.scripts.texts)} texts, {len(self.scripts.movements)} movements, {len(self.flags)} flags")
@@ -421,6 +439,7 @@ def main():
     port.write_items()
     port.write_trades()
     port.write_multichoices()
+    port.write_encounters()
     print(f"{len(port.new_sections)} new map sections; retired: {', '.join(port.retired)}")
     print("doors without a tileset:", port.door_report)
 

@@ -63,6 +63,7 @@ OI_MoroIsland_EventScript_LittleBoy_1:: @ 0x897036e
 OI_MoroIsland_OnTransition:: @ 0x8a3f3c5
 	call_if_eq VAR_OI_MORO_MUSEUM_FOSSIL_1, 1, OI_MoroIsland_EventScript_OI_MoroIsland_OnTransition_1
 	setvar VAR_OI_MORO_MUSEUM_ENTRANCE, 0
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_MORO_ISLAND
 	goto_if_ge VAR_OI_STORYLINE, 27, OI_MoroIsland_EventScript_OI_MoroIsland_OnTransition_2
 	end

@@ -122,6 +122,7 @@ OI_SunburstIsland_EventScript_Trigger_2:: @ 0x899d5d0
 	return
 
 OI_SunburstIsland_OnTransition:: @ 0x8a3f3a7
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_SUNBURST_ISLAND
 	end
 

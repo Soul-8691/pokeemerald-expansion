@@ -14,6 +14,7 @@
 #include "link_rfu.h"
 #include "main.h"
 #include "menu.h"
+#include "orange_islands.h"
 #include "overworld.h"
 #include "ow_abilities.h"
 #include "palette.h"
@@ -131,6 +132,7 @@ void CreateScriptedWildMon(enum Species species, u8 level, enum Item item)
         GetSynchronizedNature(STATIC_WILDMON_ORIGIN, species),
         RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+    OI_TryMakeWildMonShiny(&gParties[B_TRAINER_OPPONENT_A][0]);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
     if (item)
     {

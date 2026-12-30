@@ -6,7 +6,9 @@ port_maps.py through mapjson and the linker is covered:
   * every map: size, blocks, border, header, connections, objects, warps, triggers, signs
   * every metatile a map uses: the pixels of each layer, colours included, against the layer nibble
   * every text that has an address comment: byte for byte
-  * every FireRed tileset the triple layer converter touched: same layers as in git HEAD
+  * the wild Pokémon of every ported map, the encounter type of its tiles, and where it lets you dive or surface
+  * the graphics of the surfing Lapras
+  * every FireRed tileset the triple layer converter touched: same layers as before
 
     PYTHONIOENCODING=utf-8 python dev_scripts/orange_islands/verify_maps.py
 """
@@ -20,9 +22,12 @@ from pathlib import Path
 
 from oi_rom import MapRom, new_maps
 from map_names import map_names
+from oi_tilesets import behavior_numbers
 
 ROOT = Path(__file__).resolve().parents[2]
 ROM = 0x8000000
+TIMES_OF_DAY = 4
+BEFORE = "4d196713c8"  # the last commit with two-layer metatiles
 MAP_GROUPS = int(re.search(r"MAP_GROUPS_COUNT\D+(\d+)", (ROOT / "include/constants/map_groups.h").read_text())[1])
 problems, passed = Counter(), Counter()
 
@@ -90,6 +95,9 @@ class Graphics:
 
 
 EMPTY = ((None,) * 64,) * 4
+
+
+BEHAVIORS = behavior_numbers()
 
 
 def main():
@@ -162,7 +170,10 @@ def main():
             if i >= (o["attributes"] - o["metatiles"]) // 16:
                 continue
             tiles = struct.unpack_from("<16H", orange.data, o["metatiles"] + 16 * i)  # with the next metatile
-            nibble = orange.u32(o["attributes"] + 4 * i) >> 28
+            theirs_attribute, attribute = orange.u32(o["attributes"] + 4 * i), u32(n[7] - ROM + 4 * i)
+            nibble = theirs_attribute >> 28
+            if nibble <= 3:
+                check("encounter types", theirs_attribute >> 24 & 7 == attribute >> 24 & 7, f"{name} block {block:#x}")
             if nibble not in (0, 1, 2, 3, 4):
                 continue
             first, second = before.layer(tiles[:4]), before.layer(tiles[4:8])
@@ -175,6 +186,18 @@ def main():
             if expected[0] is EMPTY:  # tile 0 of the bottom layer is drawn, but nothing shows below it either way
                 shown, expected = shown[1:], expected[1:]
             check("metatile pixels", shown == expected, f"{name} block {block:#x} layer {nibble}")
+        # Diving: the tiles that have it in Orange Islands, on maps with somewhere to go
+        for direction, mark in ((5, 0x23), (6, 0x24)):
+            if any(x["direction"] == direction for x in orange.connections(m["conn"])):
+                for block in used:
+                    side = block >= 640
+                    i, o, n = block - 640 * side, old[side], now[side]
+                    if i < (o["attributes"] - o["metatiles"]) // 16 and (theirs_attribute := orange.u32(o["attributes"] + 4 * i)) >> 28 <= 3:
+                        behavior = u32(n[7] - ROM + 4 * i) & 0x1FF
+                        mine = behavior == BEHAVIORS["MB_DEEP_WATER"] if mark == 0x23 else behavior != BEHAVIORS["MB_NO_SURFACING"]
+                        # a door is left through its warp before the button matters
+                        check("dive tiles", mine == (theirs_attribute >> 8 & 0xFF == mark) or mark == 0x24 and theirs_attribute & 0xFF in (0x60, 0x65),
+                              f"{name} block {block:#x} {theirs_attribute:#x} -> {behavior:#x}")
         # Header
         c = ptr(h + 12)
         mine = [] if c is None else [struct.unpack_from("<BxxxiBB", new, ptr(c + 4) + 12 * i) for i in range(u32(c))]
@@ -236,6 +259,41 @@ def main():
             if int(address, 16) in pairs:
                 check("event script labels", pairs[int(address, 16)] == {syms[label]}, label)
 
+    # Surfing Lapras: body and front frames, palettes
+    for label, address, size in (("sSurfLapras_Pal", 0xB02880, 32), ("sSurfLaprasShiny_Pal", 0xB028A0, 32)):
+        here = syms[label] - ROM
+        check("surfing Lapras", new[here:here + size] == orange.data[address:address + size], label)
+    for label, table in (("sSurfLapras_Gfx", 0xB01050), ("sSurfLaprasFront_Gfx", 0xB01020)):
+        for f in range(6):
+            here, there = syms[label] - ROM + 512 * f, orange.u32(table + 8 * f) - ROM
+            check("surfing Lapras", new[here:here + 512] == orange.data[there:there + 512], f"{label} frame {f}")
+
+    # Wild Pokémon: every table of a ported map, the way the game looks it up (first header of the map)
+    names_of_species = defaultdict(set)
+    a, found = syms["gWildMonHeaders"] - ROM, {}
+    size = 4 + 20 * TIMES_OF_DAY
+    while new[a:a + 2] != b"\xff\xff":
+        k = number_to_oi.get((new[a], new[a + 1]))
+        if k and k not in found:
+            found[k] = {}
+            for i, (kind, count) in enumerate((("land_mons", 12), ("water_mons", 5), ("rock_smash_mons", 5), ("fishing_mons", 10))):
+                p = ptr(a + 4 + 4 * i)
+                if p:
+                    q = ptr(p + 4)
+                    found[k][kind] = new[p], list(struct.iter_unpack("<BBH", new[q:q + 4 * count]))
+        a += size
+    expected = {k: e for k, e in orange.encounters().items() if k in maps and e}
+    check("maps with wild Pokémon", set(expected) == set(found), set(expected) ^ set(found))
+    for k, entry in expected.items():
+        mine = found.get(k, {})
+        check("wild Pokémon", {kind: (rate, [s[:2] for s in slots]) for kind, (rate, slots) in entry.items()} ==
+              {kind: (rate, [s[:2] for s in slots]) for kind, (rate, slots) in mine.items()}, names[k])
+        for kind, (_, slots) in entry.items():
+            for old, now in zip(slots, mine.get(kind, (0, []))[1]):
+                names_of_species[old[2]].add(now[2])
+    for old, now in names_of_species.items():  # the expansion numbers the first 251 Pokémon as FireRed does
+        check("wild species", now == {old} if old < 252 else len(now) == 1, f"{old} -> {now}")
+
     verify_vanilla()
     for what, n in passed.items():
         print(f"{n:6} ok {what}" + (f", {problems[what]} WRONG" if problems[what] else ""))
@@ -244,10 +302,10 @@ def main():
 
 
 def verify_vanilla():
-    """Independent of the converter: the bottom/middle/top layers of each vanilla metatile against git HEAD"""
-    listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", "HEAD", "data/tilesets"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+    """Independent of the converter: the bottom/middle/top layers of each vanilla metatile against the commit before the conversion"""
+    listing = subprocess.run(["git", "ls-tree", "-r", "--name-only", BEFORE, "data/tilesets"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     files = [f for f in listing if f.endswith(("metatiles.bin", "metatile_attributes.bin"))]
-    reply = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join(f"HEAD:{f}\n" for f in files).encode(), capture_output=True).stdout
+    reply = subprocess.run(["git", "cat-file", "--batch"], cwd=ROOT, input="".join(f"{BEFORE}:{f}\n" for f in files).encode(), capture_output=True).stdout
     old, a = {}, 0
     for f in files:
         end = reply.index(b"\n", a)

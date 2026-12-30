@@ -47,6 +47,7 @@ OI_MikanIsland_EventScript_Youngster_1:: @ 0x8946f08
 	end
 
 OI_MikanIsland_OnTransition:: @ 0x8a3f39d
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_MIKAN_ISLAND
 	end
 

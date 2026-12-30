@@ -13,6 +13,7 @@
 #include "link.h"
 #include "mass_outbreak.h"
 #include "metatile_behavior.h"
+#include "orange_islands.h"
 #include "overworld.h"
 #include "ow_abilities.h"
 #include "pokeblock.h"
@@ -501,6 +502,7 @@ void CreateWildMon(enum Species species, u8 level)
     ZeroEnemyPartyMons();
     u32 personality = GetMonPersonality(species, GetSynchronizedGender(WILDMON_ORIGIN, species), PickWildMonNature(species), RANDOM_UNOWN_LETTER);
     CreateMonWithIVs(&gParties[B_TRAINER_OPPONENT_A][0], species, level, personality, OTID_STRUCT_PLAYER_ID, USE_RANDOM_IVS);
+    OI_TryMakeWildMonShiny(&gParties[B_TRAINER_OPPONENT_A][0]);
     GiveMonInitialMoveset(&gParties[B_TRAINER_OPPONENT_A][0]);
 }
 
@@ -653,8 +655,19 @@ bool8 AreLegendariesInSootopolisPreventingEncounters(void)
     return FlagGet(FLAG_LEGENDARIES_IN_SOOTOPOLIS);
 }
 
+// FireRed (and so Orange Islands) keeps the kind of encounter in the metatile's attributes instead of deriving it from its behavior.
+static bool32 IsWildEncounterTile(s16 x, s16 y, u32 metatileBehavior, u32 encounterType)
+{
+    if (gMapHeader.mapLayout->isFrlg)
+        return MapGridGetMetatileAttributeAt(x, y, METATILE_ATTRIBUTE_ENCOUNTER_TYPE) == encounterType;
+    if (encounterType == TILE_ENCOUNTER_WATER)
+        return MetatileBehavior_IsWaterWildEncounter(metatileBehavior);
+    return MetatileBehavior_IsLandWildEncounter(metatileBehavior);
+}
+
 bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
 {
+    s16 x, y;
     u32 headerId;
     enum TimeOfDay timeOfDay;
     struct Roamer *roamer;
@@ -701,7 +714,8 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
     }
     else
     {
-        if (MetatileBehavior_IsLandWildEncounter(curMetatileBehavior) == TRUE)
+        PlayerGetDestCoords(&x, &y);
+        if (IsWildEncounterTile(x, y, curMetatileBehavior, TILE_ENCOUNTER_LAND))
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
@@ -749,7 +763,7 @@ bool8 StandardWildEncounter(u16 curMetatileBehavior, u16 prevMetatileBehavior)
                 return FALSE;
             }
         }
-        else if (MetatileBehavior_IsWaterWildEncounter(curMetatileBehavior) == TRUE
+        else if (IsWildEncounterTile(x, y, curMetatileBehavior, TILE_ENCOUNTER_WATER)
                  || (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING) && MetatileBehavior_IsBridgeOverWater(curMetatileBehavior) == TRUE))
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
@@ -927,7 +941,7 @@ bool8 SweetScentWildEncounter(void)
     }
     else
     {
-        if (MetatileBehavior_IsLandWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
+        if (IsWildEncounterTile(x, y, MapGridGetMetatileBehaviorAt(x, y), TILE_ENCOUNTER_LAND))
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_LAND);
 
@@ -948,7 +962,7 @@ bool8 SweetScentWildEncounter(void)
             BattleSetup_StartWildBattle();
             return TRUE;
         }
-        else if (MetatileBehavior_IsWaterWildEncounter(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
+        else if (IsWildEncounterTile(x, y, MapGridGetMetatileBehaviorAt(x, y), TILE_ENCOUNTER_WATER))
         {
             timeOfDay = GetTimeOfDayForEncounters(headerId, WILD_AREA_WATER);
 

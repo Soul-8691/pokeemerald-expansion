@@ -612,7 +612,7 @@ static const struct BXPYSpriteSheet sBXPYSpriteSheets[BXPY_SPRITEID_COUNT] =
     {
         {
             .data = (const u16[])INCBIN_U16("graphics/bxpy/types.4bpp"),
-            .size = TILE_OFFSET_4BPP(84),
+            .size = TILE_OFFSET_4BPP(NUMBER_OF_MON_TYPES * BXPY_TYPE_FRAME_SIZE),
             .tag = BXPY_SPRITETAG_TYPE,
         },
     },
@@ -2225,6 +2225,12 @@ static const union AnimCmd sAnim_MonTypeStellar[] =
     ANIMCMD_END,
 };
 
+static const union AnimCmd sAnim_MonTypeCrystal[] =
+{
+    ANIMCMD_FRAME(BXPY_TYPE_FRAME_CRYSTAL,4),
+    ANIMCMD_END,
+};
+
 static const union AnimCmd * const sSpriteAnimTable_MonTypeIcon[] =
 {
     sAnim_MonTypeNone,
@@ -2248,6 +2254,7 @@ static const union AnimCmd * const sSpriteAnimTable_MonTypeIcon[] =
     sAnim_MonTypeDark,
     sAnim_MonTypeFairy,
     sAnim_MonTypeStellar,
+    sAnim_MonTypeCrystal,
 };
 
 static void SpriteCB_BXPYType(struct Sprite *sprite)

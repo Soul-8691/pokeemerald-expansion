@@ -503,6 +503,7 @@ OI_ShamoutiIsland_EventScript_Sign2_5:: @ 0x8a497a6
 	return
 
 OI_ShamoutiIsland_OnTransition:: @ 0x8a49803
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_SHAMOUTI_ISLAND
 	goto_if_eq VAR_OI_SHAMOUTI_ISLAND, 1, OI_ShamoutiIsland_EventScript_OI_ShamoutiIsland_OnTransition_1
 	call_if_ge VAR_OI_SHAMOUTI_ISLAND, 2, OI_ShamoutiIsland_EventScript_OI_ShamoutiIsland_OnTransition_2

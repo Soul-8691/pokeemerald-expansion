@@ -194,6 +194,7 @@ OI_Yambera_EventScript_NidoranF_2:: @ 0x8981201
 	return
 
 OI_Yambera_OnTransition:: @ 0x8a3f460
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_YAMBERA
 	goto_if_eq VAR_OI_YAMBERA, 0, OI_Yambera_EventScript_OI_Yambera_OnTransition_1
 	goto_if_eq VAR_OI_YAMBERA, 1, OI_Yambera_EventScript_OI_Yambera_OnTransition_2

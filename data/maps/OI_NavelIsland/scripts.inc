@@ -28,6 +28,7 @@ OI_NavelIsland_EventScript_Youngster:: @ 0x8967008
 	end
 
 OI_NavelIsland_OnTransition:: @ 0x8a3f3bb
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_NAVEL_ISLAND
 	end
 

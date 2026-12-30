@@ -319,6 +319,7 @@ enum BXPYSelected
 #define BXPY_TYPE_FRAME_DARK                      (TYPE_DARK               * BXPY_TYPE_FRAME_SIZE)
 #define BXPY_TYPE_FRAME_FAIRY                     (TYPE_FAIRY              * BXPY_TYPE_FRAME_SIZE)
 #define BXPY_TYPE_FRAME_STELLAR                   (TYPE_STELLAR            * BXPY_TYPE_FRAME_SIZE)
+#define BXPY_TYPE_FRAME_CRYSTAL                   (TYPE_CRYSTAL            * BXPY_TYPE_FRAME_SIZE)
 
 #define BXPY_X_POSITION_OFFSET_ENEMY                     144
 #if BXPY_SKIN == GEN_CHAMPIONS

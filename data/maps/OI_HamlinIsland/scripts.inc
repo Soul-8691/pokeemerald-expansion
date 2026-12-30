@@ -227,6 +227,7 @@ OI_HamlinIsland_EventScript_Woman:: @ 0x8a3b20e
 	end
 
 OI_HamlinIsland_OnTransition:: @ 0x8a3f55a
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_HAMLIN_ISLAND
 	goto_if_eq VAR_OI_HAMLIN_ISLAND, 0, OI_HamlinIsland_EventScript_OI_HamlinIsland_OnTransition_1
 	goto_if_ge VAR_OI_HAMLIN_ISLAND, 3, OI_HamlinIsland_EventScript_OI_HamlinIsland_OnTransition_2

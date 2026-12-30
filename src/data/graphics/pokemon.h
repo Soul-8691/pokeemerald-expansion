@@ -27689,3 +27689,20 @@ const u32 gObjectEventPic_Substitute[] = INCGFX_COMP("graphics/pokemon/question_
     const u32 gMonFrontPic_Egg[] = INCGFX_U32("graphics/pokemon/egg/anim_front.png", ".4bpp.smol");
     const u16 gMonPalette_Egg[] = INCGFX_U16("graphics/pokemon/egg/normal.pal", ".gbapal");
     const u8 gMonIcon_Egg[] = INCGFX_U8("graphics/pokemon/egg/icon.png", ".4bpp.rlfast");
+
+// Orange Islands: see dev_scripts/orange_islands/port_crystal.py
+const u32 gMonFrontPic_CrystalOnix[] = INCGFX_U32("graphics/pokemon/crystal_onix/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_CrystalOnix[] = INCGFX_U16("graphics/pokemon/crystal_onix/normal.pal", ".gbapal");
+const u32 gMonBackPic_CrystalOnix[] = INCGFX_U32("graphics/pokemon/crystal_onix/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_CrystalOnix[] = INCGFX_U16("graphics/pokemon/crystal_onix/shiny.pal", ".gbapal");
+const u8 gMonIcon_CrystalOnix[] = INCGFX_U8("graphics/pokemon/crystal_onix/icon.png", ".4bpp.rlfast");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_CrystalOnix[] = INCGFX_U8("graphics/pokemon/crystal_onix/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_CrystalOnix[] = INCGFX_COMP("graphics/pokemon/crystal_onix/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_CrystalOnix[] = INCGFX_U16("graphics/pokemon/crystal_onix/overworld_normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_CrystalOnix[] = INCGFX_U16("graphics/pokemon/crystal_onix/overworld_shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+#endif //OW_POKEMON_OBJECT_EVENTS

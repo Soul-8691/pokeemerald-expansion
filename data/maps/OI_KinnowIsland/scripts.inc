@@ -86,6 +86,7 @@ OI_KinnowIsland_EventScript_LittleGirl:: @ 0x89b037c
 	end
 
 OI_KinnowIsland_OnTransition:: @ 0x8a3f3b1
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_KINNOW_ISLAND
 	end
 

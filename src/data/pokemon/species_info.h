@@ -173,6 +173,72 @@ const struct SpeciesInfo gSpeciesInfo[] =
         .iconPalIndex = 1,
     },
 
+    [SPECIES_CRYSTAL_ONIX] = // Orange Islands species 409
+    {
+        .baseHP        = 35,
+        .baseAttack    = 45,
+        .baseDefense   = 160,
+        .baseSpeed     = 70,
+        .baseSpAttack  = 30,
+        .baseSpDefense = 45,
+        .types = MON_TYPES(TYPE_CRYSTAL, TYPE_GROUND),
+        .catchRate = 45,
+        .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 77 : 108,
+        .evYield_Defense = 1,
+        .genderRatio = PERCENT_FEMALE(50),
+        .eggCycles = 25,
+        .friendship = STANDARD_FRIENDSHIP,
+        .growthRate = GROWTH_MEDIUM_FAST,
+        .eggGroups = MON_EGG_GROUPS(EGG_GROUP_MINERAL),
+        .abilities = { ABILITY_ROCK_HEAD, ABILITY_STURDY },
+        .bodyColor = BODY_COLOR_BLUE,
+        .speciesName = _("[Crystal Onix]"),
+        .cryId = CRY_ONIX,
+        .natDexNum = NATIONAL_DEX_CRYSTAL_ONIX,
+        .categoryName = _("[Rock Snake]"),
+        .height = 88,
+        .weight = 2100,
+        .description = COMPOUND_STRING(
+            "An extremely rare [Onix] whose body is\n"
+            "made of clear crystal instead of rock.\n"
+            "It is untroubled by water, but intense\n"
+            "heat causes it terrible harm."),
+        .pokemonScale = 256,
+        .pokemonOffset = 1,
+        .trainerScale = 515,
+        .trainerOffset = 14,
+        .frontPic = gMonFrontPic_CrystalOnix,
+        .frontPicSize = MON_COORDS_SIZE(64, 64),
+        .frontPicYOffset = 3,
+        .frontAnimFrames = ANIM_FRAMES(
+            ANIMCMD_FRAME(1, 50),
+            ANIMCMD_FRAME(0, 30),
+        ),
+        .frontAnimId = ANIM_H_SHAKE,
+        .backPic = gMonBackPic_CrystalOnix,
+        .backPicSize = MON_COORDS_SIZE(64, 64),
+        .backPicYOffset = 0,
+        .backAnimId = BACK_ANIM_V_SHAKE,
+        .palette = gMonPalette_CrystalOnix,
+        .shinyPalette = gMonShinyPalette_CrystalOnix,
+        .iconSprite = gMonIcon_CrystalOnix,
+        .iconPalIndex = 0,
+        .pokemonJumpType = PKMN_JUMP_TYPE_NONE,
+        SHADOW(0, 10, SHADOW_SIZE_XL_BATTLE_ONLY)
+        FOOTPRINT(CrystalOnix)
+        OVERWORLD(
+            sPicTable_CrystalOnix,
+            SIZE_32x32,
+            SHADOW_SIZE_M,
+            TRACKS_SLITHER,
+            sAnimTable_Following,
+            gOverworldPalette_CrystalOnix,
+            gShinyOverworldPalette_CrystalOnix
+        )
+        .levelUpLearnset = sCrystalOnixLevelUpLearnset,
+        .teachableLearnset = sCrystalOnixTeachableLearnset,
+    },
+
     /* You may add any custom species below this point based on the following structure: */
 
     /*

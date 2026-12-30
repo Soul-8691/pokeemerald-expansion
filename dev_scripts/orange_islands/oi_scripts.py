@@ -326,8 +326,11 @@ class Scripts:
             elif n == "copybyte" and g["destination"] == 0x20370D4:
                 line = "callnative OI_BufferPlayerFacing"
             elif n == "setptr":  # clears the shiny flag of special 0x51
-                line = ""
-                assert g["ptr"] == 0x203F480
+                line = "callnative OI_ClearNextWildMonShiny"
+                assert g["ptr"] == 0x203F480 and g.get("value", 0) == 0
+            elif n == "dofieldeffect" and g["animation"] == 44:  # Scuba Gear: no Pokémon to show
+                out.append("\tsetfieldeffectargument 0, PARTY_SIZE")
+                line = "dofieldeffect FLDEFF_USE_DIVE"
             elif n == "checkpartymove":
                 line = {15: "checkfieldmove FIELD_MOVE_CUT"}[g["move"]]
             elif n == "setvar" and g["destination"] == 0x8005 and tutor:
@@ -358,7 +361,7 @@ class Scripts:
     def render_special(self, n, g, name, out):
         i = g["function"]
         if name is None and i == SHINY:
-            return "@ Orange Islands calls special 0x51 here: the next wild Pokémon is shiny. Not ported."
+            return "callnative OI_SetNextWildMonShiny"
         if name is None and i == METATILE_ID:
             return "callnative OI_GetMetatileId @ of VAR_0x8004, VAR_0x8005"
         if name is None and i == METATILE_BEHAVIOR:

@@ -6693,4 +6693,9 @@ static const struct SpriteFrameImage sPicTable_Pecharunt[] = {
 };
 #endif //P_FAMILY_PECHARUNT
 
+// Orange Islands
+static const struct SpriteFrameImage sPicTable_CrystalOnix[] = {
+    overworld_ascending_frames(gObjectEventPic_CrystalOnix, 4, 4),
+};
+
 #endif //OW_POKEMON_OBJECT_EVENTS

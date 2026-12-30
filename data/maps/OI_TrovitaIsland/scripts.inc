@@ -37,6 +37,7 @@ OI_TrovitaIsland_EventScript_Sign2:: @ 0x89b017f
 	end
 
 OI_TrovitaIsland_OnTransition:: @ 0x8a3e805
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_TROVITA_ISLAND
 	goto_if_eq VAR_OI_STORYLINE, 33, OI_TrovitaIsland_EventScript_OI_TrovitaIsland_OnTransition_1
 	goto_if_set FLAG_BADGE05_GET, OI_TrovitaIsland_EventScript_OI_TrovitaIsland_OnTransition_2

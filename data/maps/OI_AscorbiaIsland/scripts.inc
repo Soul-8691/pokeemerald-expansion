@@ -125,6 +125,7 @@ OI_AscorbiaIsland_EventScript_Trigger2:: @ 0x8a216ba
 	end
 
 OI_AscorbiaIsland_OnTransition:: @ 0x8a3f50a
+	callnative OI_ClearNextWildMonShiny
 	setworldmapflag FLAG_WORLD_MAP_OI_ASCORBIA_ISLAND
 	goto_if_eq VAR_OI_STORYLINE, 38, OI_AscorbiaIsland_EventScript_OI_AscorbiaIsland_OnTransition_1
 	goto_if_unset FLAG_OI_ASCORBIA_ISLAND_WARTORTLE, OI_AscorbiaIsland_EventScript_OI_AscorbiaIsland_OnTransition_2
