@@ -2231,6 +2231,12 @@ static const union AnimCmd sAnim_MonTypeCrystal[] =
     ANIMCMD_END,
 };
 
+static const union AnimCmd sAnim_MonTypeCosmic[] =
+{
+    ANIMCMD_FRAME(BXPY_TYPE_FRAME_COSMIC,4),
+    ANIMCMD_END,
+};
+
 static const union AnimCmd * const sSpriteAnimTable_MonTypeIcon[] =
 {
     sAnim_MonTypeNone,
@@ -2255,6 +2261,7 @@ static const union AnimCmd * const sSpriteAnimTable_MonTypeIcon[] =
     sAnim_MonTypeFairy,
     sAnim_MonTypeStellar,
     sAnim_MonTypeCrystal,
+    sAnim_MonTypeCosmic,
 };
 
 static void SpriteCB_BXPYType(struct Sprite *sprite)

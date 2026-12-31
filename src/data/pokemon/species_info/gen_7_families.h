@@ -4705,7 +4705,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
 
 #if P_FAMILY_MINIOR
 #define MINIOR_MISC_INFO(color)                                             \
-        .types = MON_TYPES(TYPE_ROCK, TYPE_FLYING),                         \
+        .types = MON_TYPES(TYPE_ROCK, TYPE_COSMIC),                         \
         .catchRate = 30,                                                    \
         .expYield = 154,                                                    \
         .evYield_Defense = 1,                                               \
@@ -6215,7 +6215,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 37,
         .baseSpAttack  = 29,
         .baseSpDefense = 31,
-        .types = MON_TYPES(TYPE_PSYCHIC),
+        .types = MON_TYPES(TYPE_COSMIC),
         .catchRate = 3,
         .expYield = 40,
         .evYield_HP = 1,
@@ -6287,7 +6287,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 37,
         .baseSpAttack  = 29,
         .baseSpDefense = 131,
-        .types = MON_TYPES(TYPE_PSYCHIC),
+        .types = MON_TYPES(TYPE_COSMIC),
         .catchRate = 3,
         .expYield = 140,
         .evYield_Defense = 1,
@@ -6362,7 +6362,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 97,
         .baseSpAttack  = 113,
         .baseSpDefense = 89,
-        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_STEEL),
+        .types = MON_TYPES(TYPE_COSMIC, TYPE_STEEL),
         .catchRate = 3,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 340 : 306,
         .evYield_Attack = 3,
@@ -6431,7 +6431,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 97,
         .baseSpAttack  = 137,
         .baseSpDefense = 107,
-        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_GHOST),
+        .types = MON_TYPES(TYPE_COSMIC, TYPE_GHOST),
         .catchRate = 3,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 340 : 306,
         .evYield_SpAttack = 3,
@@ -7004,7 +7004,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 79,
         .baseSpAttack  = 127,
         .baseSpDefense = 89,
-        .types = MON_TYPES(TYPE_PSYCHIC),
+        .types = MON_TYPES(TYPE_COSMIC),
         .catchRate = 3,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 300 : 270,
         .evYield_Attack = 1,
@@ -7078,7 +7078,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 77,
         .baseSpAttack  = 113,
         .baseSpDefense = 109,
-        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_STEEL),
+        .types = MON_TYPES(TYPE_COSMIC, TYPE_STEEL),
         .catchRate = 3,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 340 : 306,
         .evYield_Attack = 3,
@@ -7151,7 +7151,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 77,
         .baseSpAttack  = 157,
         .baseSpDefense = 127,
-        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_GHOST),
+        .types = MON_TYPES(TYPE_COSMIC, TYPE_GHOST),
         .catchRate = 3,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 340 : 306,
         .evYield_SpAttack = 3,
@@ -7226,7 +7226,7 @@ const struct SpeciesInfo gSpeciesInfoGen7[] =
         .baseSpeed     = 129,
         .baseSpAttack  = 167,
         .baseSpDefense = 97,
-        .types = MON_TYPES(TYPE_PSYCHIC, TYPE_DRAGON),
+        .types = MON_TYPES(TYPE_COSMIC, TYPE_DRAGON),
         .catchRate = 3,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_8) ? 377 : 339,
         .evYield_Attack = 1,

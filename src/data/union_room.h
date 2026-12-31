@@ -888,6 +888,7 @@ static const struct ListMenuItem sTradingBoardTypes[NUMBER_OF_MON_TYPES - 2] = {
     { gTypesInfo[TYPE_DARK].name,     TYPE_DARK           },
     { gTypesInfo[TYPE_FAIRY].name,    TYPE_FAIRY          },
     { gTypesInfo[TYPE_CRYSTAL].name,  TYPE_CRYSTAL        },
+    { gTypesInfo[TYPE_COSMIC].name,   TYPE_COSMIC         },
     { sText_Exit,                NUMBER_OF_MON_TYPES }
 };
 

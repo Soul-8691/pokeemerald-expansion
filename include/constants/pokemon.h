@@ -26,6 +26,7 @@ enum __attribute__((packed)) Type
     TYPE_FAIRY = 19,
     TYPE_STELLAR = 20,
     TYPE_CRYSTAL = 21, // Orange Islands type 23
+    TYPE_COSMIC = 22,
     NUMBER_OF_MON_TYPES
 };
 

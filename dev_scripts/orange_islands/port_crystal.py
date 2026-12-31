@@ -148,7 +148,8 @@ def type_icons():
     for y in range(12):
         for x in range(8):
             image.putpixel((x, 144 + y), 1 if x == 0 or y in (0, 11) else 2 if 2 <= y <= 9 and GEM[y - 2][x] == "2" else 12)
-    palette = (read_pal(folder / "battle_icons2.pal")[:12] + [CRYSTAL])
+    palette = read_pal(folder / "battle_icons2.pal")
+    palette[12] = CRYSTAL
     image.putpalette([v for c in palette for v in c])
     save(image, folder / "battle_icons2.png")
     write_pal(folder / "battle_icons2.pal", palette)
@@ -164,18 +165,18 @@ def type_icons():
 
     path = ROOT / "graphics/bxpy/types.png"
     old = Image.open(path)
-    image = Image.new("P", (16, 22 * 16))
+    image = Image.new("P", old.size)
     image.putpalette(old.getpalette())
-    image.paste(old.crop((0, 0, 16, 21 * 16)), (0, 0))
-    for y in range(16):  # the shape of the ??? icon
+    image.paste(old, (0, 0))
+    for y in range(16):  # the shape of the ??? icon. Colours 32-47 are move_types_3.pal's place
         for x in range(16):
-            image.putpixel((x, 336 + y), 10 if old.getpixel((x, 160 + y)) else 0)
+            image.putpixel((x, 336 + y), 46 if old.getpixel((x, 160 + y)) else 0)
     for y, row in enumerate(GEM):
         for x, c in enumerate(row):
             if c == "2":
-                image.putpixel((3 + x, 336 + 4 + y), 15)
+                image.putpixel((3 + x, 336 + 4 + y), 47)
             elif 2 <= x <= 6 and 2 < y < 5:
-                image.putpixel((3 + x, 336 + 4 + y), 9)
+                image.putpixel((3 + x, 336 + 4 + y), 45)
     save(image, path)
 
 
