@@ -595,6 +595,7 @@ enum
     OBJ_EVENT_GFX_OI_MEWTWO, // Orange Islands ROM index 227
     OBJ_EVENT_GFX_OI_MEW, // Orange Islands ROM index 228
     // END Orange Islands graphics ids
+    OBJ_EVENT_GFX_ROCKET,
     NUM_OBJ_EVENT_GFX,
 };
 
@@ -751,6 +752,7 @@ enum
 #define OBJ_EVENT_PAL_TAG_METEORITE               0x1131
 #define OBJ_EVENT_PAL_TAG_SEAGALLOP               0x1132
 #define OBJ_EVENT_PAL_TAG_SS_ANNE                 0x1133
+#define OBJ_EVENT_PAL_TAG_ROCKET                  0x1134
 
 #if OW_FOLLOWERS_POKEBALLS
 // Vanilla

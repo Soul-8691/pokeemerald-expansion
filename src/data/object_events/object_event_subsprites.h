@@ -996,6 +996,120 @@ const struct SubspriteTable gObjectEventSpriteOamTables_128x64[] = {
     {4, gObjectEventSpriteOamTable_128x64_2},
 };
 
+const struct Subsprite gObjectEventSpriteOamTable_32x112_0[] = {
+    {
+        .x = -16,
+        .y = -56,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 0,
+        .priority = 2
+    },
+    {
+        .x = -16,
+        .y = -24,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 16,
+        .priority = 2
+    },
+    {
+        .x = -16,
+        .y = 8,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 32,
+        .priority = 2
+    },
+    {
+        .x = -16,
+        .y = 40,
+        .shape = SPRITE_SHAPE(32x16),
+        .size = SPRITE_SIZE(32x16),
+        .tileOffset = 48,
+        .priority = 2
+    }
+};
+
+const struct Subsprite gObjectEventSpriteOamTable_32x112_1[] = {
+    {
+        .x = -16,
+        .y = -56,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 0,
+        .priority = 1
+    },
+    {
+        .x = -16,
+        .y = -24,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 16,
+        .priority = 1
+    },
+    {
+        .x = -16,
+        .y = 8,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 32,
+        .priority = 1
+    },
+    {
+        .x = -16,
+        .y = 40,
+        .shape = SPRITE_SHAPE(32x16),
+        .size = SPRITE_SIZE(32x16),
+        .tileOffset = 48,
+        .priority = 1
+    }
+};
+
+const struct Subsprite gObjectEventSpriteOamTable_32x112_2[] = {
+    {
+        .x = -16,
+        .y = -56,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 0,
+        .priority = 1
+    },
+    {
+        .x = -16,
+        .y = -24,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 16,
+        .priority = 1
+    },
+    {
+        .x = -16,
+        .y = 8,
+        .shape = SPRITE_SHAPE(32x32),
+        .size = SPRITE_SIZE(32x32),
+        .tileOffset = 32,
+        .priority = 1
+    },
+    {
+        .x = -16,
+        .y = 40,
+        .shape = SPRITE_SHAPE(32x16),
+        .size = SPRITE_SIZE(32x16),
+        .tileOffset = 48,
+        .priority = 2
+    }
+};
+
+const struct SubspriteTable gObjectEventSpriteOamTables_32x112[] = {
+    {4, gObjectEventSpriteOamTable_32x112_0},
+    {4, gObjectEventSpriteOamTable_32x112_0},
+    {4, gObjectEventSpriteOamTable_32x112_1},
+    {4, gObjectEventSpriteOamTable_32x112_2},
+    {4, gObjectEventSpriteOamTable_32x112_2},
+    {4, gObjectEventSpriteOamTable_32x112_2},
+};
+
 static const struct Subsprite sOamTable_88x32_0[] = {
     {
         .x = -48,

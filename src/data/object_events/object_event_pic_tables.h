@@ -1975,6 +1975,18 @@ static const struct SpriteFrameImage sPicTable_SSAnne[] = {
     overworld_frame(gObjectEventPic_SSAnne, 8, 16, 0),
 };
 
+static const struct SpriteFrameImage sPicTable_Rocket[] = {
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+    overworld_frame(gObjectEventPic_Rocket, 4, 14, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_Snorlax[] = {
     overworld_frame(gObjectEventPic_SnorlaxOld, 4, 4, 0),
     overworld_frame(gObjectEventPic_SnorlaxOld, 4, 4, 0),
