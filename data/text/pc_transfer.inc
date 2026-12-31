@@ -1,13 +1,17 @@
 gText_PkmnTransferredSomeonesPC::
 	.string "{STR_VAR_2} was transferred to\n"
+#if IS_FRLG
+	.string "[Oak]'s Lab.\p"
+#else
 	.string "[Someone's PC].\p"
+#endif
 	.string "It was placed in \n"
 	.string "[Box] “{STR_VAR_1}.”$"
 
 gText_PkmnTransferredLanettesPC::
 	.string "{STR_VAR_2} was transferred to\n"
 #if IS_FRLG
-	.string "[Bill's PC].\p"
+	.string "[Oak]'s Lab.\p"
 #else
 	.string "[Lanette's PC].\p"
 #endif
@@ -16,14 +20,18 @@ gText_PkmnTransferredLanettesPC::
 
 gText_PkmnTransferredSomeonesPCBoxFull::
 	.string "[Box] “{STR_VAR_3}” on\n"
+#if IS_FRLG
+	.string "[Oak]'s Lab was full.\p"
+#else
 	.string "[Someone's PC] was full.\p"
+#endif
 	.string "{STR_VAR_2} was transferred to\n"
 	.string "[Box] “{STR_VAR_1}.”$"
 
 gText_PkmnTransferredLanettesPCBoxFull::
 	.string "[Box] “{STR_VAR_3}” on\n"
 #if IS_FRLG
-	.string "[Bill's PC] was full.\p"
+	.string "[Oak]'s Lab was full.\p"
 #else
 	.string "[Lanette's PC] was full.\p"
 #endif
@@ -32,7 +40,11 @@ gText_PkmnTransferredLanettesPCBoxFull::
 
 gText_PkmnSentToPCAfterCatch::
 	.string "{STR_VAR_2} was sent to\n"
+#if IS_FRLG
+	.string "[Oak]'s Lab.\p"
+#else
 	.string "{B_PC_CREATOR_NAME} PC.\p"
+#endif
 	.string "It was placed in \n"
 	.string "[Box] “{STR_VAR_1}”.$"
 
