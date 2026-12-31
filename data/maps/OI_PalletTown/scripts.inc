@@ -62,7 +62,7 @@ OI_PalletTown_EventScript_Charizard_4:: @ 0x8903112
 	end
 
 OI_PalletTown_EventScript_Charizard_5:: @ 0x892880c
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
@@ -112,7 +112,7 @@ OI_PalletTown_EventScript_Kingler_4:: @ 0x892894a
 	end
 
 OI_PalletTown_EventScript_Kingler_5:: @ 0x892895d
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
@@ -265,7 +265,7 @@ OI_PalletTown_EventScript_Squirtle_4:: @ 0x8a295b4
 	end
 
 OI_PalletTown_EventScript_Squirtle_5:: @ 0x8a295c7
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
@@ -315,7 +315,7 @@ OI_PalletTown_EventScript_Bulbasaur_4:: @ 0x8a29702
 	end
 
 OI_PalletTown_EventScript_Bulbasaur_5:: @ 0x8a29715
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
@@ -369,7 +369,7 @@ OI_PalletTown_EventScript_Tauros_4:: @ 0x8a58741
 	end
 
 OI_PalletTown_EventScript_Tauros_5:: @ 0x8a58754
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 

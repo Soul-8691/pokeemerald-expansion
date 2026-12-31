@@ -123,9 +123,9 @@ OI_FairchildIsland_EventScript_Trigger2:: @ 0x8a171d2
 	end
 
 OI_FairchildIsland_EventScript_Trigger2_1:: @ 0x8a172a8
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 1
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_FairchildIsland_Movement_Player_5

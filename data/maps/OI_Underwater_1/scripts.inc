@@ -33,9 +33,9 @@ OI_Underwater_1_EventScript_NurseJoyDiving:: @ 0x8966ab7
 	call_if_eq VAR_TEMP_1, 16, OI_Underwater_1_EventScript_NurseJoyDiving_2
 	call_if_eq VAR_TEMP_0, 33, OI_Underwater_1_EventScript_NurseJoyDiving_3
 	msgbox OI_Underwater_1_Text_ItSeemsLikeNurseJoy, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 1
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	clearflag FLAG_OI_NURSE_JOY_ROUTE_H_INSIDE
 	release
 	end

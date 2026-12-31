@@ -265,12 +265,12 @@ OI_MoroIsland_Museum_2F_EventScript_Scientist2_24:: @ 0x8978e73
 	return
 
 OI_MoroIsland_Museum_2F_EventScript_Scientist2_25:: @ 0x8978e80
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
 OI_MoroIsland_Museum_2F_EventScript_Scientist2_27:: @ 0x8978e88
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setvar VAR_0x8004, PC_MON_CHOSEN
 	special ChangePokemonNickname
 	lock

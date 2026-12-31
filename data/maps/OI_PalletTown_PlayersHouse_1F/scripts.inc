@@ -40,11 +40,11 @@ OI_PalletTown_PlayersHouse_1F_EventScript_Mom_2:: @ 0x8869840
 	end
 
 OI_PalletTown_PlayersHouse_1F_EventScript_Mom_3:: @ 0x8869867
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playfanfare MUS_RG_HEAL
 	waitfanfare
 	special HealPlayerParty
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	return
 
 OI_PalletTown_PlayersHouse_1F_Text_MrMime:: @ 0x8800324

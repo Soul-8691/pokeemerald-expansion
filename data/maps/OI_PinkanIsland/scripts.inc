@@ -149,10 +149,10 @@ OI_PinkanIsland_EventScript_Trigger_2:: @ 0x899d79a
 	end
 
 OI_PinkanIsland_EventScript_Trigger_3:: @ 0x899d921
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setflag FLAG_OI_PINKAN_ISLAND_RHYHORN
 	removeobject 2
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	msgbox OI_PinkanIsland_Text_HoldItRightThere, MSGBOX_AUTOCLOSE
 	addobject 3
 	playse SE_PIN
@@ -232,9 +232,9 @@ OI_PinkanIsland_EventScript_Trigger2:: @ 0x899dea9
 	end
 
 OI_PinkanIsland_EventScript_Trigger2_5:: @ 0x899dfa5
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 7
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	clearflag FLAG_OI_PINKAN_ISLAND_TRAINERS
 	setvar VAR_OI_STORYLINE, 24
 	end

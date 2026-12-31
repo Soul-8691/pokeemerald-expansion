@@ -464,7 +464,7 @@ OI_ShamoutiIsland_EventScript_Sign2_3:: @ 0x8a49685
 	fadenewbgm MUS_DUMMY
 	delay 192
 	playse SE_M_SUPERSONIC
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setmetatile 28, 6, 0x2b7, FALSE
 	setmetatile 28, 7, 0x2bf, TRUE
 	setmetatile 32, 6, 0x2b7, FALSE
@@ -479,7 +479,7 @@ OI_ShamoutiIsland_EventScript_Sign2_3:: @ 0x8a49685
 	setmetatile 25, 10, 0x2bf, TRUE
 	special DrawWholeMapView
 	delay 16
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_ShamoutiIsland_Movement_Player_27
@@ -599,7 +599,7 @@ OI_ShamoutiIsland_EventScript_Frame:: @ 0x8a58be8
 	waitmovement 0
 	delay 96
 	playse SE_M_SUPERSONIC
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setmetatile 28, 26, 0x2b0, FALSE
 	setmetatile 28, 27, 0x2b8, TRUE
 	setmetatile 32, 26, 0x2b0, FALSE
@@ -614,7 +614,7 @@ OI_ShamoutiIsland_EventScript_Frame:: @ 0x8a58be8
 	setmetatile 25, 30, 0x2b8, TRUE
 	special DrawWholeMapView
 	delay 16
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 32
 	applymovement 11, OI_ShamoutiIsland_Movement_Object11_1
 	waitmovement 0
@@ -819,9 +819,9 @@ OI_ShamoutiIsland_EventScript_Frame:: @ 0x8a58be8
 	addobject 18
 	applymovement 18, OI_ShamoutiIsland_Movement_Object18_1
 	delay 208
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	addobject 17
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	applymovement 17, OI_ShamoutiIsland_Movement_Object17_1
 	waitmovement LOCALID_CAMERA
 	removeobject 18
@@ -832,9 +832,9 @@ OI_ShamoutiIsland_EventScript_Frame:: @ 0x8a58be8
 	delay 32
 	applymovement 17, OI_ShamoutiIsland_Movement_Object17_2
 	waitmovement 0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 17
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 32
 	applymovement LOCALID_CAMERA, OI_ShamoutiIsland_Movement_Camera_3
 	waitmovement 0
@@ -854,7 +854,7 @@ OI_ShamoutiIsland_EventScript_Frame:: @ 0x8a58be8
 	waitmovement 0
 	removeobject 21
 	addobject 11
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setmetatile 28, 26, 0x2b0, FALSE
 	setmetatile 28, 27, 0x2b8, TRUE
 	setmetatile 32, 26, 0x2b0, FALSE
@@ -868,7 +868,7 @@ OI_ShamoutiIsland_EventScript_Frame:: @ 0x8a58be8
 	setmetatile 25, 29, 0x2b0, FALSE
 	setmetatile 25, 30, 0x2b8, TRUE
 	special DrawWholeMapView
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 48
 	applymovement 11, OI_ShamoutiIsland_Movement_Object7_2
 	waitmovement 0

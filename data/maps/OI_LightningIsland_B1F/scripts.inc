@@ -36,10 +36,10 @@ OI_LightningIsland_B1F_EventScript_Zapdos:: @ 0x8a4fefd
 	waitmovement 0
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_lt VAR_RESULT, B_OUTCOME_CAUGHT, OI_LightningIsland_B1F_EventScript_Zapdos_1
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_OI_ZAPDOS
 	removeobject 6
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	releaseall
 	end
 
@@ -115,32 +115,32 @@ OI_LightningIsland_B1F_EventScript_Trigger:: @ 0x8a79556
 	applymovement 4, OI_LightningIsland_B1F_Movement_Object4_2
 	applymovement 5, OI_LightningIsland_B1F_Movement_Object5_2
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	applymovement 3, OI_LightningIsland_B1F_Movement_Object3_3
 	applymovement 4, OI_LightningIsland_B1F_Movement_Object5_2
 	applymovement 5, OI_LightningIsland_B1F_Movement_Object4_2
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	applymovement 3, OI_LightningIsland_B1F_Movement_Object3_2
 	applymovement 4, OI_LightningIsland_B1F_Movement_Object4_2
 	applymovement 5, OI_LightningIsland_B1F_Movement_Object5_2
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	applymovement 3, OI_LightningIsland_B1F_Movement_Object3_3
 	applymovement 4, OI_LightningIsland_B1F_Movement_Object5_2
 	applymovement 5, OI_LightningIsland_B1F_Movement_Object4_2
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	applymovement LOCALID_CAMERA, OI_LightningIsland_B1F_Movement_Camera_2

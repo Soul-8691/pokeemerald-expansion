@@ -82,11 +82,11 @@ OI_RocketHideout_B2F_EventScript_Trigger_3:: @ 0x899d0ba
 	applymovement 12, OI_RocketHideout_B2F_Movement_Object10_3
 	waitmovement 0
 	msgbox OI_RocketHideout_B2F_Text_JamesWellBeGoingNow, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 10
 	removeobject 11
 	removeobject 12
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	setvar VAR_OI_MANDARIN_ISLAND_NORTH_ANTENNA_TRACEY_STORYLINE, 2
 	releaseall
 	end

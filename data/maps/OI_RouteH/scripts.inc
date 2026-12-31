@@ -284,9 +284,9 @@ OI_RouteH_EventScript_Magikarp:: @ 0x8965665
 	setflag FLAG_OI_LARGE_MAGIKARP_ROUTE_H
 	removeobject 5
 	delay 64
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	addobject 15
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitse
 	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
 	waitmoncry

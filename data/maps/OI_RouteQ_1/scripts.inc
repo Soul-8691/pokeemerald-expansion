@@ -78,7 +78,7 @@ OI_RouteQ_1_EventScript_Trigger:: @ 0x8a17a60
 	call_if_eq VAR_TEMP_0, 16, OI_RouteQ_1_EventScript_Trigger_7
 	call_if_eq VAR_TEMP_0, 17, OI_RouteQ_1_EventScript_Trigger_8
 	delay 16
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setmetatile 11, 12, 0x2d0, FALSE
 	setmetatile 12, 12, 0x2d1, FALSE
 	setmetatile 13, 12, 0x2d2, FALSE
@@ -94,17 +94,17 @@ OI_RouteQ_1_EventScript_Trigger:: @ 0x8a17a60
 	setmetatile 14, 14, 0x2e3, FALSE
 	setmetatile 15, 14, 0x2e4, FALSE
 	special DrawWholeMapView
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_LEDGE
 	applymovement LOCALID_PLAYER, OI_RouteQ_1_Movement_Player_1
 	waitmovement 0
 	delay 96
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playbgm MUS_RG_ROCKET_HIDEOUT, TRUE
 	addobject 6
 	addobject 7
 	addobject 8
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_RouteQ_1_Movement_Player_2
 	waitmovement 0
@@ -125,7 +125,7 @@ OI_RouteQ_1_EventScript_Trigger:: @ 0x8a17a60
 	delay 16
 	trainerbattle_no_intro TRAINER_OI_TEAM_ROCKET_TRIO_6, OI_RouteQ_1_Text_OohNoWeLostAgain
 	msgbox OI_RouteQ_1_Text_JessieWereBlastingOffAgain, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 6
 	removeobject 7
 	removeobject 8
@@ -145,7 +145,7 @@ OI_RouteQ_1_EventScript_Trigger:: @ 0x8a17a60
 	setmetatile 14, 14, 0x12b, FALSE
 	setmetatile 15, 14, 0x12b, FALSE
 	special DrawWholeMapView
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	setvar VAR_OI_STORYLINE, 38
 	end
 

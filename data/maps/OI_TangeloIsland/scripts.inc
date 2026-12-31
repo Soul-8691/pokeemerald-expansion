@@ -93,7 +93,7 @@ OI_TangeloIsland_EventScript_Trigger3_3:: @ 0x8945d0f
 	return
 
 OI_TangeloIsland_EventScript_Trigger3_4:: @ 0x8945d21
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
@@ -342,12 +342,12 @@ OI_TangeloIsland_EventScript_Trigger2:: @ 0x8a67193
 	waitmovement 0
 	msgbox OI_TangeloIsland_Text_HmmmmLaprasWhatsGoingOn
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playbgm MUS_RG_ROCKET_HIDEOUT, TRUE
 	addobject 13
 	addobject 14
 	addobject 15
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_TangeloIsland_Movement_Player_9
 	applymovement 12, OI_TangeloIsland_Movement_Player_9
@@ -379,12 +379,12 @@ OI_TangeloIsland_EventScript_Trigger2:: @ 0x8a67193
 	waitmovement 0
 	msgbox OI_TangeloIsland_Text_TeamRocketIsBlastingOff
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 13
 	removeobject 14
 	removeobject 15
 	fadedefaultbgm
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_PIN
 	applymovement 12, OI_TangeloIsland_Movement_Object12_2
 	waitmovement 0
@@ -434,7 +434,7 @@ OI_TangeloIsland_EventScript_Trigger2_3:: @ 0x8a67334
 	return
 
 OI_TangeloIsland_EventScript_Trigger2_4:: @ 0x8a67346
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 

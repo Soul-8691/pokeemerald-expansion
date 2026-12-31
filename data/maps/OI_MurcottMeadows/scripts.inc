@@ -44,11 +44,11 @@ OI_MurcottMeadows_EventScript_Tracey:: @ 0x897bc8d
 	addobject 22
 	applymovement 22, OI_MurcottMeadows_Movement_Object22_1
 	waitmovement 0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	playse SE_FAINT
 	removeobject 22
 	removeobject 10
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 64
 	applymovement 11, OI_MurcottMeadows_Movement_Object11_2
 	waitmovement 0
@@ -258,9 +258,9 @@ OI_MurcottMeadows_EventScript_Trigger_9:: @ 0x899f33d
 	applymovement 19, OI_MurcottMeadows_Movement_Object11_5
 	waitmovement 0
 	delay 32
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	delay 16
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	playse SE_PIN
 	applymovement 12, OI_MurcottMeadows_Movement_Object12_2
@@ -387,9 +387,9 @@ OI_MurcottMeadows_EventScript_Trigger_9:: @ 0x899f33d
 	trainerbattle_no_intro TRAINER_OI_TRACEY_2, OI_MurcottMeadows_Text_GoodFight
 	delay 32
 	msgbox OI_MurcottMeadows_Text_TraceyGoodJobScytherReturn, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 23
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 32
 	applymovement 11, OI_MurcottMeadows_Movement_Object11_8
 	waitmovement 0

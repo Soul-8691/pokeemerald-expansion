@@ -34,7 +34,7 @@ OI_HamlinIsland_Harbor_EventScript_Sailor_2:: @ 0x8a63e1b
 
 OI_HamlinIsland_Harbor_EventScript_Sailor_3:: @ 0x8a63e49
 	msgbox OI_HamlinIsland_Harbor_Text_AllRightAllAboardThe, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setvar VAR_0x8006, SEAGALLOP_OI_NEW_ISLAND
 	special DoSeagallopFerryScene
 	waitstate

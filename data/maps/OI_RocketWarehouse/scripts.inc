@@ -94,11 +94,11 @@ OI_RocketWarehouse_EventScript_Trigger:: @ 0x8a2250e
 	call_if_eq VAR_TEMP_0, 3, OI_RocketWarehouse_EventScript_Trigger_2
 	call_if_eq VAR_TEMP_0, 2, OI_RocketWarehouse_EventScript_Trigger_3
 	delay 16
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	addobject 8
 	addobject 9
 	addobject 10
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_RocketWarehouse_Movement_Player_1
 	waitmovement 0
@@ -119,11 +119,11 @@ OI_RocketWarehouse_EventScript_Trigger:: @ 0x8a2250e
 	trainerbattle_no_intro TRAINER_OI_TEAM_ROCKET_TRIO_7, OI_RocketWarehouse_Text_TeamRocketOohNoNot
 	delay 16
 	msgbox OI_RocketWarehouse_Text_TeamRocketTeamRocketIs, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 8
 	removeobject 9
 	removeobject 10
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	setvar VAR_OI_ASCORBIA_ISLAND, 1
 	releaseall
 	end
@@ -203,11 +203,11 @@ OI_RocketWarehouse_EventScript_Trigger2:: @ 0x8a22960
 	applymovement 12, OI_RocketWarehouse_Movement_Object11_5
 	waitmovement 0
 	msgbox OI_RocketWarehouse_Text_CassidyButWeWillReturn, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_OI_ASCORBIA_FOREST_TEAM_ROCKET
 	removeobject 11
 	removeobject 12
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	delay 8
 	special SpawnCameraObject
 	applymovement LOCALID_CAMERA, OI_RocketWarehouse_Movement_Camera_2

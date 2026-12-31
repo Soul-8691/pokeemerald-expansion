@@ -38,10 +38,10 @@ OI_IceIsland_Altar_EventScript_Articuno:: @ 0x8a597fe
 	waitmovement 0
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_lt VAR_RESULT, B_OUTCOME_CAUGHT, OI_IceIsland_Altar_EventScript_Articuno_1
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_OI_ARTICUNO
 	removeobject 2
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	releaseall
 	end
 

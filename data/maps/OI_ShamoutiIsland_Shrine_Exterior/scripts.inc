@@ -136,16 +136,16 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Warp2:: @ 0x8a54501
 	applymovement 6, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object6_2
 	applymovement 7, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object7_2
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	applymovement 5, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object5_3
 	applymovement 6, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object7_2
 	applymovement 7, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object6_2
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 64
 	playmoncry SPECIES_LUGIA, 5
@@ -173,12 +173,12 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Warp2:: @ 0x8a54501
 	msgbox OI_ShamoutiIsland_Shrine_Exterior_Text_SlowkingItsTheGreatGuardian, MSGBOX_AUTOCLOSE
 	delay 64
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	applymovement 5, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object5_4
 	applymovement 6, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object6_3
 	applymovement 7, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object7_3
 	waitmovement 0
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 32
 	playmoncry SPECIES_MOLTRES, 5
 	waitmoncry
@@ -187,8 +187,8 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Warp2:: @ 0x8a54501
 	applymovement 5, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object5_5
 	delay 16
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	playmoncry SPECIES_ZAPDOS, 5
@@ -200,8 +200,8 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Warp2:: @ 0x8a54501
 	applymovement 6, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object6_4
 	applymovement 7, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object7_4
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	playmoncry SPECIES_MOLTRES, 5
@@ -209,8 +209,8 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Warp2:: @ 0x8a54501
 	delay 16
 	applymovement 5, OI_ShamoutiIsland_Shrine_Exterior_Movement_Object5_6
 	playse SE_SUPER_EFFECTIVE
-	fadescreen FADE_TO_WHITE
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	waitmovement 0
 	delay 32
 	playmoncry SPECIES_LUGIA, 3
@@ -317,7 +317,7 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Warp2:: @ 0x8a54501
 	delay 96
 	msgbox OI_ShamoutiIsland_Shrine_Exterior_Text_LugiaOnlyInTheHands, MSGBOX_AUTOCLOSE
 	delay 32
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 5
 	removeobject 6
 	removeobject 7
@@ -341,7 +341,7 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Warp2:: @ 0x8a54501
 	setmetatile 30, 23, 0x2d1, FALSE
 	setmetatile 31, 23, 0x2d1, FALSE
 	special DrawWholeMapView
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	applymovement LOCALID_CAMERA, OI_ShamoutiIsland_Shrine_Exterior_Movement_Camera_5
 	waitmovement 0
@@ -401,7 +401,7 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Sign_3:: @ 0x8a7990a
 	fadenewbgm MUS_DUMMY
 	delay 192
 	playse SE_M_SUPERSONIC
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setmetatile 28, 6, 0x2b7, FALSE
 	setmetatile 28, 7, 0x2bf, TRUE
 	setmetatile 32, 6, 0x2b7, FALSE
@@ -416,7 +416,7 @@ OI_ShamoutiIsland_Shrine_Exterior_EventScript_Sign_3:: @ 0x8a7990a
 	setmetatile 25, 10, 0x2bf, TRUE
 	special DrawWholeMapView
 	delay 16
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_ShamoutiIsland_Shrine_Exterior_Movement_Player_14

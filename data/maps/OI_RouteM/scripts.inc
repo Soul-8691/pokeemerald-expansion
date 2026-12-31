@@ -108,12 +108,12 @@ OI_RouteM_EventScript_Trigger_4:: @ 0x89a02a7
 	applymovement 12, OI_RouteM_Movement_Object12_1
 	waitmovement 0
 	delay 32
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playbgm MUS_RG_ROCKET_HIDEOUT, TRUE
 	addobject 9
 	addobject 10
 	addobject 11
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_RouteM_Movement_Player_5
 	waitmovement 0
@@ -134,13 +134,13 @@ OI_RouteM_EventScript_Trigger_4:: @ 0x89a02a7
 	trainerbattle_no_intro TRAINER_OI_TEAM_ROCKET_TRIO_4, OI_RouteM_Text_JessieNoNoNoJames
 	delay 16
 	msgbox OI_RouteM_Text_TeamRocketIsBlastingOff, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 9
 	removeobject 10
 	removeobject 11
 	removeobject 12
 	fadedefaultbgm
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	setvar VAR_OI_STORYLINE, 30
 	releaseall
 	end

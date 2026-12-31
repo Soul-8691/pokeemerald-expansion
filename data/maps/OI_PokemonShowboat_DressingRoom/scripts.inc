@@ -105,7 +105,7 @@ OI_PokemonShowboat_DressingRoom_EventScript_Raichu:: @ 0x8962056
 	waitse
 	playmoncry SPECIES_RAICHU, CRY_MODE_NORMAL
 	waitmoncry
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	msgbox OI_PokemonShowboat_DressingRoom_Text_AuchRaichuShockedYou, MSGBOX_AUTOCLOSE
 	release
 	end

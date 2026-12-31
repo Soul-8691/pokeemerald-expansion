@@ -76,7 +76,7 @@ OI_Trovitopolis_PokemonCenter_1F_EventScript_Woman_7:: @ 0x886eb5e
 	return
 
 OI_Trovitopolis_PokemonCenter_1F_EventScript_Woman_8:: @ 0x886eb6b
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 
@@ -85,7 +85,7 @@ OI_Trovitopolis_PokemonCenter_1F_EventScript_Woman_9:: @ 0x886eb73
 	goto OI_Trovitopolis_PokemonCenter_1F_EventScript_Woman_6
 
 OI_Trovitopolis_PokemonCenter_1F_EventScript_Woman_10:: @ 0x886eb7e
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setvar VAR_0x8004, PC_MON_CHOSEN
 	special ChangePokemonNickname
 	lock

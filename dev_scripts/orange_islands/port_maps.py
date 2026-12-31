@@ -20,7 +20,7 @@ import oi_tilesets  # noqa: E402
 from map_names import camel_section, map_names, section_words  # noqa: E402
 from oi_constants import NEW_ITEMS, Constants, heal_locations, upper  # noqa: E402
 from oi_rom import ROM, SINGLE, MapRom, new_maps  # noqa: E402
-from oi_scripts import COMMON, Scripts  # noqa: E402
+from oi_scripts import COMMON, Scripts, swap_fades  # noqa: E402
 from port_overworlds import ROOT, camel, put_block  # noqa: E402
 
 SCRIPT = "port_maps.py"
@@ -221,8 +221,8 @@ class Port:
     def write_maps(self):
         for k, name in self.names.items():
             write_json(f"data/maps/{name}/map.json", self.map_jsons[k])
-            write(f"data/maps/{name}/scripts.inc", self.script_files[k])
-        write("data/scripts/orange_islands.inc", "@ Orange Islands scripts and texts that several maps, items or metatiles use\n\n" + self.common)
+            write(f"data/maps/{name}/scripts.inc", swap_fades(self.script_files[k]))
+        write("data/scripts/orange_islands.inc", "@ Orange Islands scripts and texts that several maps, items or metatiles use\n\n" + swap_fades(self.common))
         includes = [f'\t.include "data/maps/{name}/scripts.inc"' for name in self.names.values()] + ['\t.include "data/scripts/orange_islands.inc"']
         put_block("data/event_scripts.s", "map scripts", "\n".join(includes), '\n\t.include "data/scripts/trainer_tower.inc"', script=SCRIPT, comment="@ {}")
         path = "data/maps/map_groups.json"

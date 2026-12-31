@@ -217,10 +217,10 @@ OI_FireIsland_Altar_EventScript_Moltres:: @ 0x8a536e1
 	waitmovement 0
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_lt VAR_RESULT, B_OUTCOME_CAUGHT, OI_FireIsland_Altar_EventScript_Moltres_1
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_OI_MOLTRES
 	removeobject 5
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	releaseall
 	end
 

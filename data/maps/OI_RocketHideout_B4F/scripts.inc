@@ -55,19 +55,19 @@ OI_RocketHideout_B4F_EventScript_Trigger_5:: @ 0x8950365
 	waitmovement 0
 	setwildbattle SPECIES_DROWZEE, 20
 	dowildbattle
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_OI_GS_BALL
 	removeobject 6
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox OI_RocketHideout_B4F_Text_ButchBeatenByAKid, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 1
 	removeobject 2
 	removeobject 3
 	removeobject 4
 	removeobject 5
 	removeobject 6
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	addobject 7
 	addobject 8
 	applymovement 7, OI_RocketHideout_B4F_Movement_Object7_1

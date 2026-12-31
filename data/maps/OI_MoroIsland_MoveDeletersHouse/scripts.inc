@@ -17,9 +17,9 @@ OI_MoroIsland_MoveDeletersHouse_EventScript_BaldingMan_1:: @ 0x8972212
 	special GetNumMovesSelectedMonHas
 	goto_if_eq VAR_RESULT, 1, OI_MoroIsland_MoveDeletersHouse_EventScript_BaldingMan_4
 	msgbox OI_MoroIsland_MoveDeletersHouse_Text_WhichMoveShouldBeForgotten
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special MoveDeleterChooseMoveToForget
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	goto_if_eq VAR_0x8005, 4, OI_MoroIsland_MoveDeletersHouse_EventScript_BaldingMan_1
 	special BufferMoveDeleterNicknameAndMove
 	msgbox OI_MoroIsland_MoveDeletersHouse_Text_HmSThatMoveShould, MSGBOX_YESNO

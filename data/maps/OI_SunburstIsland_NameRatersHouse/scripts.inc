@@ -56,7 +56,7 @@ OI_SunburstIsland_NameRatersHouse_EventScript_Gentleman_6:: @ 0x894db92
 	end
 
 OI_SunburstIsland_NameRatersHouse_EventScript_Gentleman_7:: @ 0x894dbbd
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 

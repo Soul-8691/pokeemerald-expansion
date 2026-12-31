@@ -522,6 +522,26 @@ class Scripts:
         return "\n".join(head + ["\t.byte 0\n"] + tables)
 
 
+def swap_fades(text):
+    """fadescreen -> fadescreenswapbuffers, except around a text on a black screen.
+
+    That one fades with the blend registers, which darken the message box too; fadescreen changes the palettes, and the
+    message box loads its own again."""
+    lines = text.split("\n")
+    start = None  # of a fade out without its fade in yet
+    for i, line in enumerate(lines):
+        if re.match(r"\w+::?", line):
+            start = None
+        elif line.startswith("\tfadescreen "):
+            talk = start is not None and any(re.match(r"\t(msgbox|message)\b", s) for s in lines[start:i])
+            if "_FROM_" in line and talk:
+                lines[start] = lines[start].replace("fadescreenswapbuffers ", "fadescreen ")
+            else:
+                lines[i] = line.replace("fadescreen ", "fadescreenswapbuffers ")
+            start = i if "_TO_" in line else None
+    return "\n".join(lines)
+
+
 # commands whose arguments are plain numbers or variables
 SIMPLE = {
     "end", "return", "lock", "lockall", "release", "releaseall", "faceplayer", "waitstate", "closemessage", "waitmessage",

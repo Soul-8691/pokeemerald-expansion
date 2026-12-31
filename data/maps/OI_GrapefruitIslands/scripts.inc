@@ -133,9 +133,9 @@ OI_GrapefruitIslands_EventScript_Snorlax_2:: @ 0x896e6e2
 	end
 
 OI_GrapefruitIslands_EventScript_Snorlax_4:: @ 0x896e7c0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 3
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	getplayerxy VAR_TEMP_0, VAR_TEMP_1
 	call_if_eq VAR_TEMP_0, 31, OI_GrapefruitIslands_EventScript_Snorlax_5
 	delay 16

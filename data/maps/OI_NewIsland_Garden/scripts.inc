@@ -54,9 +54,9 @@ OI_NewIsland_Garden_EventScript_Trigger4:: @ 0x8a66e0b
 	applymovement LOCALID_PLAYER, OI_NewIsland_Garden_Movement_Player_4
 	waitmovement 0
 	delay 16
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	addobject 1
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	setwildbattle SPECIES_MEW, 60
 	waitse
 	playmoncry SPECIES_MEW, 2
@@ -71,9 +71,9 @@ OI_NewIsland_Garden_EventScript_Trigger4:: @ 0x8a66e0b
 	special BattleSetup_StartLegendaryBattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_lt VAR_RESULT, B_OUTCOME_CAUGHT, OI_NewIsland_Garden_EventScript_Trigger4_1
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 1
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	setvar VAR_OI_MEW_PUZZLE, 4
 	releaseall
 	end

@@ -675,11 +675,11 @@ OI_Common_EventScript_Tracey_1:: @ 0x8a51dbd
 
 OI_Common_EventScript_Tracey_2:: @ 0x8a51dc8
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playfanfare MUS_RG_HEAL
 	special HealPlayerParty
 	waitfanfare
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox OI_Common_Text_TraceyThereYouGoPlease, MSGBOX_AUTOCLOSE
 	release
 	end

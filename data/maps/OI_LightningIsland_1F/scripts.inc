@@ -340,7 +340,7 @@ OI_LightningIsland_1F_EventScript_Frame:: @ 0x8a518ae
 	setvar VAR_0x8007, 4
 	special ShakeScreen
 	delay 32
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 2
 	setmetatile 36, 10, 0x2d1, FALSE
 	setmetatile 37, 10, 0x2d1, FALSE
@@ -359,7 +359,7 @@ OI_LightningIsland_1F_EventScript_Frame:: @ 0x8a518ae
 	setmetatile 32, 22, 0x281, FALSE
 	setmetatile 33, 22, 0x281, FALSE
 	special DrawWholeMapView
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_LightningIsland_1F_Movement_Player_3
 	applymovement 4, OI_LightningIsland_1F_Movement_Player_3

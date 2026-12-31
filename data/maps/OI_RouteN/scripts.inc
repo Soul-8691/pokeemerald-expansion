@@ -164,12 +164,12 @@ OI_RouteN_EventScript_James:: @ 0x886d39c
 	applymovement 15, OI_RouteN_Movement_Object13_1
 	waitmovement 0
 	msgbox OI_RouteN_Text_TeamRocketIsBlastingOff, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_OI_TEAM_ROCKET_MAGNEMITE_ROUTE_N
 	removeobject 13
 	removeobject 14
 	removeobject 15
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	delay 16
 	playse SE_PIN
 	applymovement 11, OI_RouteN_Movement_Object11_2
@@ -181,11 +181,11 @@ OI_RouteN_EventScript_James:: @ 0x886d39c
 	delay 64
 	msgbox OI_RouteN_Text_MagnemiteLooksHappyBecauseYou, MSGBOX_AUTOCLOSE
 	delay 32
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	clearflag FLAG_OI_MAGNETON_ROUTE_N
 	addobject 12
 	removeobject 11
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	playmoncry SPECIES_MAGNETON, CRY_MODE_NORMAL
 	waitmoncry

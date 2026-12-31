@@ -123,14 +123,14 @@ OI_Yambera_EventScript_NidoranF:: @ 0x8981037
 	delay 16
 	msgbox OI_Yambera_Text_RalphEmilyRalphAreOur, MSGBOX_AUTOCLOSE
 	delay 16
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setflag FLAG_OI_NIDORAN_MALE_FEMALE_YAMBERA
 	clearflag FLAG_OI_NIDORINO_NIDORINA_YAMBERA
 	removeobject 3
 	removeobject 4
 	addobject 5
 	addobject 6
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	playmoncry SPECIES_NIDORINA, CRY_MODE_NORMAL
 	playmoncry SPECIES_NIDORINO, CRY_MODE_NORMAL

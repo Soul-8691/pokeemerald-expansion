@@ -20,11 +20,11 @@ OI_PinkanIsland_PokemonReserve_EventScript_OfficerJenny:: @ 0x8a2ec6c
 
 OI_PinkanIsland_PokemonReserve_EventScript_OfficerJenny_1:: @ 0x8a2ec93
 	closemessage
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playfanfare MUS_RG_HEAL
 	waitfanfare
 	special HealPlayerParty
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	goto OI_PinkanIsland_PokemonReserve_EventScript_OfficerJenny_2
 
 OI_PinkanIsland_PokemonReserve_EventScript_OfficerJenny_2:: @ 0x8a2eca5

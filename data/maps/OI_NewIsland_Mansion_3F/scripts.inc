@@ -75,10 +75,10 @@ OI_NewIsland_Mansion_3F_EventScript_Mewtwo:: @ 0x8a66ca8
 	special BattleSetup_StartLegendaryBattle
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_lt VAR_RESULT, B_OUTCOME_CAUGHT, OI_NewIsland_Mansion_3F_EventScript_Mewtwo_1
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	setflag FLAG_OI_MEWTWO
 	removeobject 1
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	setvar VAR_OI_PUMMELO_STADIUM_NEW_ISLAND, 5
 	releaseall
 	end

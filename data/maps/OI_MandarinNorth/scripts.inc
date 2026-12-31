@@ -179,10 +179,10 @@ OI_MandarinNorth_EventScript_Trigger_1:: @ 0x899c733
 	msgbox OI_MandarinNorth_Text_VoltorbImHappyToSee
 	msgbox OI_MandarinNorth_Text_OfficerJennyQuicklyPutYour
 	msgbox OI_MandarinNorth_Text_GrimerVoltorbReturn, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 8
 	removeobject 9
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	applymovement 10, OI_MandarinNorth_Movement_Object10_4
 	applymovement 11, OI_MandarinNorth_Movement_Object11_2
 	waitmovement 0

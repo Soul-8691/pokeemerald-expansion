@@ -95,22 +95,22 @@ OI_HamlinIsland_EventScript_Trigger:: @ 0x8a3a36c
 	msgbox OI_HamlinIsland_Text_WhoaLooksLikeImSurrounded, MSGBOX_AUTOCLOSE
 	delay 32
 	msgbox OI_HamlinIsland_Text_DontMove, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	addobject 6
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_HamlinIsland_Movement_Player_6
 	waitmovement 0
 	delay 72
 	msgbox OI_HamlinIsland_Text_OkayGoDiglettTakeThose, MSGBOX_AUTOCLOSE
 	delay 16
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	addobject 7
 	addobject 8
 	addobject 9
 	addobject 10
 	addobject 11
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_DIGLETT, CRY_MODE_NORMAL
 	waitmoncry
 	delay 32
@@ -128,7 +128,7 @@ OI_HamlinIsland_EventScript_Trigger:: @ 0x8a3a36c
 	applymovement 5, OI_HamlinIsland_Movement_Object1_2
 	waitmovement 0
 	delay 96
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	removeobject 1
 	removeobject 2
 	removeobject 3
@@ -140,20 +140,20 @@ OI_HamlinIsland_EventScript_Trigger:: @ 0x8a3a36c
 	setmetatile 9, 18, 0x2dd, TRUE
 	setmetatile 11, 20, 0x2d5, TRUE
 	special DrawWholeMapView
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	delay 16
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_HamlinIsland_Movement_Player_6
 	waitmovement 0
 	delay 80
 	msgbox OI_HamlinIsland_Text_VeryWellDoneDiglettAnd, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 7
 	removeobject 8
 	removeobject 9
 	removeobject 10
 	removeobject 11
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	applymovement 6, OI_HamlinIsland_Movement_Object6_1
 	waitmovement 0
@@ -168,9 +168,9 @@ OI_HamlinIsland_EventScript_Trigger:: @ 0x8a3a36c
 	end
 
 OI_HamlinIsland_EventScript_Trigger_4:: @ 0x8a3a5f1
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 1
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	return
 
 OI_HamlinIsland_EventScript_Trigger_1:: @ 0x8a3a5fa

@@ -183,10 +183,10 @@ OI_RouteG_EventScript_Trigger:: @ 0x899bcae
 	waitmovement 0
 	delay 16
 	msgbox OI_RouteG_Text_MistyGolduckReturnMarinaPsyduck, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 9
 	addobject 10
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_PSYDUCK, CRY_MODE_NORMAL
 	waitmoncry
 	playse SE_PIN
@@ -222,9 +222,9 @@ OI_RouteG_EventScript_Trigger:: @ 0x899bcae
 	applymovement 6, OI_RouteG_Movement_Object7_1
 	waitmovement 0
 	msgbox OI_RouteG_Text_MistyPsyduckReturn, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 10
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	applymovement 6, OI_RouteG_Movement_Object6_6
 	waitmovement 0
 	delay 16

@@ -74,21 +74,21 @@ OI_ValenciaIsland_EventScript_Frame:: @ 0x8a5875b
 	applymovement LOCALID_PLAYER, OI_ValenciaIsland_Movement_Player_3
 	waitmovement 0
 	delay 32
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
 	addobject 9
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	waitmoncry
 	delay 8
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_ValenciaIsland_Movement_Player_4
 	waitmovement 0
 	delay 32
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	applymovement 9, OI_ValenciaIsland_Movement_Object9_1
 	waitmovement 0
 	addobject 10
-	fadescreen FADE_FROM_BLACK
+	fadescreenswapbuffers FADE_FROM_BLACK
 	msgbox OI_ValenciaIsland_Text_VeryGoodGyaradosIThink, MSGBOX_AUTOCLOSE
 	delay 16
 	msgbox OI_ValenciaIsland_Text_Professor, MSGBOX_AUTOCLOSE

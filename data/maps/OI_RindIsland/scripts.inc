@@ -185,11 +185,11 @@ OI_RindIsland_EventScript_Trigger2:: @ 0x8a74cf8
 	applymovement 13, OI_RindIsland_Movement_Object13_1
 	applymovement 14, OI_RindIsland_Movement_Object14_1
 	waitmovement 0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 7
 	clearflag FLAG_OI_RIND_ISLAND_GYARADOS
 	addobject 15
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
 	waitmoncry
 	playse SE_PIN
@@ -207,10 +207,10 @@ OI_RindIsland_EventScript_Trigger2:: @ 0x8a74cf8
 	applymovement 13, OI_RindIsland_Movement_Object8_1
 	applymovement 14, OI_RindIsland_Movement_Object9_2
 	waitmovement 0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 12
 	addobject 16
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
 	waitmoncry
 	playse SE_PIN
@@ -228,10 +228,10 @@ OI_RindIsland_EventScript_Trigger2:: @ 0x8a74cf8
 	applymovement 13, OI_RindIsland_Movement_Object13_1
 	applymovement 14, OI_RindIsland_Movement_Object14_1
 	waitmovement 0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 9
 	addobject 17
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
 	waitmoncry
 	playse SE_PIN
@@ -249,10 +249,10 @@ OI_RindIsland_EventScript_Trigger2:: @ 0x8a74cf8
 	applymovement 13, OI_RindIsland_Movement_Object8_1
 	applymovement 14, OI_RindIsland_Movement_Object9_2
 	waitmovement 0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 14
 	addobject 18
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_GYARADOS, CRY_MODE_NORMAL
 	waitmoncry
 	playse SE_PIN

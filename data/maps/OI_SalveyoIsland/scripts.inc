@@ -101,17 +101,17 @@ OI_SalveyoIsland_EventScript_Trigger:: @ 0x8880c5d
 	applymovement 2, OI_SalveyoIsland_Movement_Object2_1
 	waitmovement 0
 	delay 16
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 2
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 32
 	msgbox OI_SalveyoIsland_Text_PoliwagDisappearedUnderwater, MSGBOX_AUTOCLOSE
 	delay 64
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setobjectxyperm 2, 16, 31
 	setobjectmovementtype 2, MOVEMENT_TYPE_FACE_RIGHT
 	addobject 2
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	playse SE_PIN
 	applymovement LOCALID_PLAYER, OI_SalveyoIsland_Movement_Player_4
@@ -131,10 +131,10 @@ OI_SalveyoIsland_EventScript_Trigger:: @ 0x8880c5d
 	applymovement 2, OI_SalveyoIsland_Movement_Object2_4
 	waitmovement 0
 	delay 16
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setflag FLAG_OI_SALVEYO_ISLAND_POLIWAG_2
 	removeobject 2
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	special RemoveCameraObject
 	setvar VAR_OI_SALVEYO_ISLAND_PUMMELO_ISLAND, 4
 	releaseall

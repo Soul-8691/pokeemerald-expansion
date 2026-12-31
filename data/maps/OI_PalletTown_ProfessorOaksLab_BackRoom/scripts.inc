@@ -100,7 +100,7 @@ OI_PalletTown_ProfessorOaksLab_BackRoom_EventScript_ProfOak_7:: @ 0x8a3e72c
 
 OI_PalletTown_ProfessorOaksLab_BackRoom_EventScript_ProfOak_2:: @ 0x8a75ab8
 	setvar VAR_0x8004, 0
-	fadescreen FADE_TO_BLACK
+	fadescreenswapbuffers FADE_TO_BLACK
 	special ChangePokemonNickname
 	return
 

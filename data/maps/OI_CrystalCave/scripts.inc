@@ -44,9 +44,9 @@ OI_CrystalCave_EventScript_Trigger:: @ 0x8854b7e
 	msgbox OI_CrystalCave_Text_MateoWillIEverFind, MSGBOX_AUTOCLOSE
 	delay 48
 	msgbox OI_CrystalCave_Text_TraceyLookISeeSomething, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	addobject 8
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	playmoncry SPECIES_ONIX, CRY_MODE_NORMAL
 	delay 72
 	playse SE_PIN
@@ -58,9 +58,9 @@ OI_CrystalCave_EventScript_Trigger:: @ 0x8854b7e
 	msgbox OI_CrystalCave_Text_TraceyWhatAreYouWaiting, MSGBOX_AUTOCLOSE
 	applymovement 8, OI_CrystalCave_Movement_Object8_1
 	waitmovement 0
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	removeobject 8
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	applymovement LOCALID_CAMERA, OI_CrystalCave_Movement_Camera_3
 	waitmovement 0
 	special RemoveCameraObject
@@ -162,10 +162,10 @@ OI_CrystalCave_EventScript_CrystalOnix:: @ 0x8a3f78c
 	waitmovement 0
 	specialvar VAR_RESULT, GetBattleOutcome
 	call_if_lt VAR_RESULT, B_OUTCOME_CAUGHT, OI_CrystalCave_EventScript_CrystalOnix_1
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setflag FLAG_OI_CRYSTAL_ONIX
 	removeobject 9
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	releaseall
 	end
 

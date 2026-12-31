@@ -155,9 +155,9 @@ OI_RouteR_1_EventScript_Tad_5:: @ 0x8a191a4
 	setvar VAR_OI_CLEOPATRA_ISLAND, 2
 	delay 16
 	msgbox OI_RouteR_1_Text_TadPoliwrathReturn, MSGBOX_AUTOCLOSE
-	fadescreen FADE_TO_WHITE
+	fadescreenswapbuffers FADE_TO_WHITE
 	setobjectxy 8, 57, 0
-	fadescreen FADE_FROM_WHITE
+	fadescreenswapbuffers FADE_FROM_WHITE
 	delay 16
 	applymovement LOCALID_PLAYER, OI_RouteR_1_Movement_Player_2
 	waitmovement 0
