@@ -55,4 +55,6 @@ void InitTilesetAnim_OI_MtEmber(void);
 void InitTilesetAnim_OI_TanobyRuins(void);
 // END Orange Islands tileset animations
 
+void InitTilesetAnim_Moon(void);
+
 #endif // GUARD_TILESET_ANIMS_H

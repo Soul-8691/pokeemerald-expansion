@@ -4280,4 +4280,27 @@ const u16 ALIGNED(4) gTilesetPalettes_OI_IslandHarbor[][16] =
 const u32 gTilesetTiles_OI_IslandHarbor[] = INCGFX_U32("data/tilesets/secondary/oi_island_harbor/tiles.png", ".4bpp.fastSmol");
 // END Orange Islands tilesets
 
+// Converted by dev_scripts/moon_tileset/port_moon.py
+const u16 gTilesetPalettes_Moon[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/15.pal", ".gbapal"),
+};
+
+const u32 gTilesetTiles_Moon[] = INCGFX_U32("data/tilesets/secondary/moon_frlg/tiles.png", ".4bpp.fastSmol");
+
 #endif // IS_FRLG

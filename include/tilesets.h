@@ -117,4 +117,6 @@ extern const struct Tileset gTileset_OI_TrainerTower;
 extern const struct Tileset gTileset_OI_IslandHarbor;
 // END Orange Islands tilesets
 
+extern const struct Tileset gTileset_Moon;
+
 #endif //GUARD_tilesets_H

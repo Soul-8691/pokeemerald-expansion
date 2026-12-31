@@ -1801,3 +1801,95 @@ void InitTilesetAnim_OI_TanobyRuins(void)
 }
 #endif // IS_FRLG
 // END Orange Islands tileset animations
+
+#if IS_FRLG
+static const u16 sTilesetAnims_Moon_StarA22_Frame0[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_a_22/0.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarA22_Frame1[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_a_22/1.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarA22_Frame2[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_a_22/2.png", ".4bpp");
+static const u16 *const sTilesetAnims_Moon_StarA22[] = {sTilesetAnims_Moon_StarA22_Frame0, sTilesetAnims_Moon_StarA22_Frame1, sTilesetAnims_Moon_StarA22_Frame2, sTilesetAnims_Moon_StarA22_Frame1};
+
+static const u16 sTilesetAnims_Moon_Cross23_Frame0[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/cross_23/0.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Cross23_Frame1[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/cross_23/1.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Cross23_Frame2[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/cross_23/2.png", ".4bpp");
+static const u16 *const sTilesetAnims_Moon_Cross23[] = {sTilesetAnims_Moon_Cross23_Frame1, sTilesetAnims_Moon_Cross23_Frame2, sTilesetAnims_Moon_Cross23_Frame1, sTilesetAnims_Moon_Cross23_Frame0};
+
+static const u16 sTilesetAnims_Moon_Cross24_Frame0[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/cross_24/0.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Cross24_Frame1[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/cross_24/1.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Cross24_Frame2[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/cross_24/2.png", ".4bpp");
+static const u16 *const sTilesetAnims_Moon_Cross24[] = {sTilesetAnims_Moon_Cross24_Frame2, sTilesetAnims_Moon_Cross24_Frame1, sTilesetAnims_Moon_Cross24_Frame0, sTilesetAnims_Moon_Cross24_Frame1};
+
+static const u16 sTilesetAnims_Moon_StarA85_Frame0[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_a_85/0.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarA85_Frame1[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_a_85/1.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarA85_Frame2[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_a_85/2.png", ".4bpp");
+static const u16 *const sTilesetAnims_Moon_StarA85[] = {sTilesetAnims_Moon_StarA85_Frame1, sTilesetAnims_Moon_StarA85_Frame0, sTilesetAnims_Moon_StarA85_Frame1, sTilesetAnims_Moon_StarA85_Frame2};
+
+static const u16 sTilesetAnims_Moon_StarB86_Frame0[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_b_86/0.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarB86_Frame1[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_b_86/1.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarB86_Frame2[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_b_86/2.png", ".4bpp");
+static const u16 *const sTilesetAnims_Moon_StarB86[] = {sTilesetAnims_Moon_StarB86_Frame2, sTilesetAnims_Moon_StarB86_Frame1, sTilesetAnims_Moon_StarB86_Frame0, sTilesetAnims_Moon_StarB86_Frame1};
+
+static const u16 sTilesetAnims_Moon_StarB87_Frame0[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_b_87/0.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarB87_Frame1[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_b_87/1.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_StarB87_Frame2[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/star_b_87/2.png", ".4bpp");
+static const u16 *const sTilesetAnims_Moon_StarB87[] = {sTilesetAnims_Moon_StarB87_Frame0, sTilesetAnims_Moon_StarB87_Frame1, sTilesetAnims_Moon_StarB87_Frame2, sTilesetAnims_Moon_StarB87_Frame1};
+
+static const u16 sTilesetAnims_Moon_Comet_Frame0[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/0.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame1[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/1.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame2[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/2.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame3[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/3.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame4[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/4.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame5[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/5.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame6[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/6.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame7[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/7.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame8[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/8.png", ".4bpp");
+static const u16 sTilesetAnims_Moon_Comet_Frame9[] = INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/comet/9.png", ".4bpp");
+// A glint runs down the comet, which then rests for as long
+static const u16 *const sTilesetAnims_Moon_Comet[20] =
+{
+    sTilesetAnims_Moon_Comet_Frame0,
+    sTilesetAnims_Moon_Comet_Frame1,
+    sTilesetAnims_Moon_Comet_Frame2,
+    sTilesetAnims_Moon_Comet_Frame3,
+    sTilesetAnims_Moon_Comet_Frame4,
+    sTilesetAnims_Moon_Comet_Frame5,
+    sTilesetAnims_Moon_Comet_Frame6,
+    sTilesetAnims_Moon_Comet_Frame7,
+    sTilesetAnims_Moon_Comet_Frame8,
+    sTilesetAnims_Moon_Comet_Frame9,
+    [10 ... 19] = sTilesetAnims_Moon_Comet_Frame0,
+};
+
+static const u16 sTilesetAnims_Moon_SparklePals[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/moon_frlg/anim/sparkle_12.pal", ".gbapal"),
+};
+
+static const struct OrangeIslandsTilesetAnim sTilesetAnims_Moon[] =
+{
+    {sTilesetAnims_Moon_StarA22, ARRAY_COUNT(sTilesetAnims_Moon_StarA22), 4, 15, 0, NUM_TILES_IN_PRIMARY_FRLG + 22, 1},
+    {sTilesetAnims_Moon_Cross23, ARRAY_COUNT(sTilesetAnims_Moon_Cross23), 4, 15, 1, NUM_TILES_IN_PRIMARY_FRLG + 23, 1},
+    {sTilesetAnims_Moon_Cross24, ARRAY_COUNT(sTilesetAnims_Moon_Cross24), 4, 15, 2, NUM_TILES_IN_PRIMARY_FRLG + 24, 1},
+    {sTilesetAnims_Moon_StarA85, ARRAY_COUNT(sTilesetAnims_Moon_StarA85), 4, 15, 3, NUM_TILES_IN_PRIMARY_FRLG + 85, 1},
+    {sTilesetAnims_Moon_StarB86, ARRAY_COUNT(sTilesetAnims_Moon_StarB86), 4, 15, 4, NUM_TILES_IN_PRIMARY_FRLG + 86, 1},
+    {sTilesetAnims_Moon_StarB87, ARRAY_COUNT(sTilesetAnims_Moon_StarB87), 4, 15, 5, NUM_TILES_IN_PRIMARY_FRLG + 87, 1},
+    {sTilesetAnims_Moon_Comet, ARRAY_COUNT(sTilesetAnims_Moon_Comet), 3, 7, 6, NUM_TILES_IN_PRIMARY_FRLG + 53, 3},
+};
+
+static void TilesetAnim_Moon(u16 timer)
+{
+    QueueOrangeIslandsAnims(sTilesetAnims_Moon, ARRAY_COUNT(sTilesetAnims_Moon), timer);
+    if (timer % 32 == 7)
+    {
+        CpuCopy16(sTilesetAnims_Moon_SparklePals[(timer / 32) % ARRAY_COUNT(sTilesetAnims_Moon_SparklePals)], &gPlttBufferUnfaded[BG_PLTT_ID(12)], PLTT_SIZE_4BPP);
+        BlendPalette(BG_PLTT_ID(12), 16, gPaletteFade.y, gPaletteFade.blendColor & 0x7FFF);
+    }
+}
+
+void InitTilesetAnim_Moon(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 640;
+    sSecondaryTilesetAnimCallback = TilesetAnim_Moon;
+}
+#endif // IS_FRLG

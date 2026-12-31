@@ -2189,4 +2189,16 @@ const struct Tileset gTileset_OI_IslandHarbor =
 };
 // END Orange Islands tilesets
 
+// Converted by dev_scripts/moon_tileset/port_moon.py
+const struct Tileset gTileset_Moon =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Moon,
+    .palettes = gTilesetPalettes_Moon,
+    .metatiles = gMetatiles_Moon,
+    .metatileAttributes = gMetatileAttributes_Moon,
+    .callback = InitTilesetAnim_Moon,
+};
+
 #endif // IS_FRLG

@@ -570,4 +570,8 @@ const u16 gMetatiles_OI_IslandHarbor[] = INCBIN_U16("data/tilesets/secondary/oi_
 const u16 gMetatileAttributes_OI_IslandHarbor[] = INCBIN_U16("data/tilesets/secondary/oi_island_harbor/metatile_attributes.bin");
 // END Orange Islands tilesets
 
+// Converted by dev_scripts/moon_tileset/port_moon.py
+const u16 gMetatiles_Moon[] = INCBIN_U16("data/tilesets/secondary/moon_frlg/metatiles.bin");
+const u16 gMetatileAttributes_Moon[] = INCBIN_U16("data/tilesets/secondary/moon_frlg/metatile_attributes.bin");
+
 #endif // IS_FRLG
