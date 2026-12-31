@@ -108,6 +108,6 @@ enum TimeOfDay
 #define TIME_FIRST 0
 #define TIME_LAST (TIMES_OF_DAY_COUNT - 1)
 
-#define TIME_OF_DAY_DEFAULT    0
+#define TIME_OF_DAY_DEFAULT    OW_TIME_OF_DAY_FALLBACK // The only encounter table there is without OW_TIME_OF_DAY_ENCOUNTERS
 
 #endif // GUARD_CONSTANTS_RTC_H

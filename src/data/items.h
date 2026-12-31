@@ -8299,7 +8299,7 @@ const struct ItemInfo gItemsInfo[] =
         .holdEffect = HOLD_EFFECT_LIGHT_BALL,
         .description = COMPOUND_STRING(
             "A held item that\n"
-        #if B_LIGHT_BALL_ATTACK_BOOST
+        #if B_LIGHT_BALL_ATTACK_BOOST >= GEN_4
             "boosts the [Atk] and\n"
             "[Sp. Atk] of [Pikachu]."),
         #else
