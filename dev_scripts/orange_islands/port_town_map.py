@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
-"""Port the Orange Islands town map, its Fly spots and the catch map of the Pokédex.
+"""Port the Orange Islands town map, its Fly spots, descriptions and preview pictures.
+
+The area map of the Pokédex is this town map too, as in Emerald, instead of the separate catch map of Orange Islands.
 
     python dev_scripts/orange_islands/port_town_map.py
 
 Can be run again. Run port_maps.py first: it gives the map sections their place on the town map.
 """
+import io
 import re
 import struct
 import sys
+import zlib
 from pathlib import Path
 
 from PIL import Image
@@ -16,6 +20,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import oi_tilesets  # noqa: E402
 from map_names import section_words  # noqa: E402
 from oi_constants import upper  # noqa: E402
+from oi_rom import ROM, MapRom, read_text  # noqa: E402
 from port_maps import SECTION_CORNERS, SECTION_SIZES, SHARED_SECTIONS, Port, write  # noqa: E402
 from port_overworlds import ROOT, put_block  # noqa: E402
 
@@ -31,14 +36,11 @@ BUTTON = {(x, y) for x in range(24, 27) for y in range(16, 19)}  # the exit butt
 OUT_LEFT, OUT_TOP, OUT_W = 1, 1, 28
 FLY_FLAGS = 0xC3654  # world map flag of each section from 88 on, or 0xFFFF
 HEAD, HEAD_PALETTE = 0x87F784, 0x3EF27C
-# Catch map: window templates and pictures of the 8 pieces, table of areas, and which section has which area
-PIECES, FIRST_PICTURE, OTHER_PICTURES = 0x452214, 0x106454, 0x452254
-CATCH_PALETTE, AREAS, AREA_COUNT = 0x4406E0, 0x463580, 80
-AREA_OF, AREA_OF_COUNT = 0x13CAC8, 0x13CA9C
-MARKERS, MARKER_PALETTE = 0x46343C, 0x46341C
-CATCH_LEFT, CATCH_TOP = 7, 3  # tiles; the screen starts 8 pixels above the tilemap
-PAPER = 3  # color around the catch map
-FIRST_COLOR = 7 * 16  # both maps use palettes 7 to 9
+# {u8 section, name, description} of the places with a description on the town map
+DESCRIPTIONS, DESCRIPTION_COUNT = 0x3F1B3C, 19
+# {u8 section, u8 type, u16 flag, tiles, tilemap, palette} of the pictures shown there, and when entering these places
+PREVIEWS, PREVIEW_COUNT, PREVIEW_TYPES = 0x43E9E8, 28, ("MPS_TYPE_CAVE", "MPS_TYPE_FADE_IN")
+FIRST_COLOR = 7 * 16  # the town map uses palettes 7 to 9
 
 
 def pixels(tiles, tile, hflip=0, vflip=0):
@@ -74,6 +76,11 @@ class TownMap:
         self.o, self.d = self.port.orange, self.port.orange.data
         self.words = section_words(self.o, self.port.maps)
         self.named = {s for s in {m["sect"] for m in self.port.maps.values()}}
+        text = (ROOT / "include/constants/flags_frlg.h").read_text(encoding="utf-8")
+        self.flags = {int(v, 16): n for n, v in re.findall(r"#define (FLAG_WORLD_MAP_OI_\w+) .*?// (0x[0-9a-f]+):", text)}
+
+    def dungeon_places(self, s):
+        return [(x, y) for y in range(GRID_H) for x in range(GRID_W) if self.d[SECTIONS + (GRID_H + y) * GRID_W + x] == s]
 
     def section(self, s):
         return "MAPSEC_" + (SHARED_SECTIONS.get(s) or "OI_" + upper(self.words[s])) if s in self.named else "MAPSEC_NONE"
@@ -100,6 +107,8 @@ class TownMap:
                 out.append(sheet.add(cell(*at) if inside else sea))
         sheet.save("graphics/pokenav/region_map/map_oi")
         oi_tilesets.put(ROOT / "graphics/pokenav/region_map/map_oi.bin", bytes(out))
+        # The Pokédex has the same tiles on a text background
+        oi_tilesets.put(ROOT / "graphics/pokedex/region_map_oi.bin", struct.pack("<1024H", *(out[64 * y + x] for y in range(32) for x in range(32))))
         print(f"town map: {len(sheet.tiles)} tiles, {len(sheet.colors)} colors")
 
     def write_sections(self):
@@ -133,8 +142,6 @@ class TownMap:
         print(f"{len(rows)} maps on a second part of their section")
 
     def write_fly_spots(self):
-        text = (ROOT / "include/constants/flags_frlg.h").read_text(encoding="utf-8")
-        flags = {int(v, 16): n for n, v in re.findall(r"#define (FLAG_WORLD_MAP_OI_\w+) .*?// (0x[0-9a-f]+):", text)}
         heals = {h["id"]: h for h in self.port.heals}
         spots = []
         for s in range(90, NONE):
@@ -143,7 +150,7 @@ class TownMap:
                 section = self.section(s)
                 heal = "HEAL_LOCATION" + section[6:]
                 assert section in self.shown and self.port.maps[heals[heal]["map"]]["sect"] == s, section
-                spots.append((s, section, flags[flag], heal, self.port.c.map(heals[heal]["map"])))
+                spots.append((s, section, self.flags[flag], heal, self.port.c.map(heals[heal]["map"])))
         path = "src/region_map.c"
         put_block(path, "Fly landing places", "\n".join(f"    [{s}] = {{MAP_GROUP({m}), MAP_NUM({m}), {h}}}," for _, s, _, h, m in spots),
                   "};\n\nstatic const u8 *const sEverGrandeCityNames[]", script=SCRIPT)
@@ -162,42 +169,87 @@ class TownMap:
         oi_tilesets.put(ROOT / "graphics/pokenav/region_map/oi_ash_icon.pal", (
             "\r\n".join(["JASC-PAL", "0100", "16"] + ["%d %d %d" % oi_tilesets.rgb(c) for c in colors]) + "\r\n").encode())
 
-    def write_catch_map(self):
-        o, d = self.o, self.d
-        palette = struct.unpack_from("<16H", d, CATCH_PALETTE)
-        pictures = [o.pointer(FIRST_PICTURE)] + [o.pointer(OTHER_PICTURES + 8 * i + 4) for i in range(7)]
-        windows = [d[PIECES + 8 * i:PIECES + 8 * i + 8] for i in range(8)]
-        left, top = min(w[1] for w in windows), min(w[2] for w in windows)
-        cells = {}
-        for (_, x, y, w, h, *_), picture in zip(windows, pictures):
-            tiles = o.lz(picture)
-            for i in range(w * h):
-                cells[x - left + i % w, y - top + i // w] = tuple(palette[p] for p in pixels(tiles, i))
-        assert set(cells) == {(x, y) for x in range(16) for y in range(13)}
-        sheet, blank = TileSheet(), (palette[PAPER],) * 64
-        tilemap = [sheet.add(cells.get((x - CATCH_LEFT, y - CATCH_TOP), blank)) for y in range(32) for x in range(32)]
-        sheet.save("graphics/pokedex/region_map_oi")
-        oi_tilesets.put(ROOT / "graphics/pokedex/region_map_oi.bin", struct.pack("<1024H", *tilemap))
-        markers = o.lz(MARKERS)
-        oi_tilesets.write_tiles(ROOT / "graphics/pokedex/oi_area_markers.png", markers, len(markers) // 32,
-                                struct.unpack_from("<16H", d, MARKER_PALETTE))
-        print(f"catch map: {len(sheet.tiles)} tiles, {len(sheet.colors)} colors; {len(markers) // 32} marker tiles")
+    def write_previews(self):
+        """Pictures of the places, for those that have a map"""
+        fire = MapRom(ROOT.parent, "FireRed")
+        rows = [struct.unpack_from("<BBHIII", self.d, PREVIEWS + 16 * i) for i in range(PREVIEW_COUNT)]
+        # The table here starts with FireRed's, in the same order
+        vanilla = re.findall(r"\.tilesptr = (\w+)MapPreviewTiles", (ROOT / "src/map_preview_screen.c").read_text(encoding="utf-8"))
+        data, entries, names, reused = [], [], [], []
+        self.pictured = set()
+        for i, (s, kind, flag, tiles, tilemap, palette) in enumerate(rows):
+            if s not in self.named or s in SHARED_SECTIONS:  # the shared ones have an entry already
+                continue
+            tiles, tilemap, palette = (a - ROM for a in (tiles, tilemap, palette))
+            colors, sheet, cells = struct.unpack_from("<48H", self.d, palette), self.o.lz(tiles), self.o.lz(tilemap)
+            old = [a - ROM for a in struct.unpack_from("<III", fire.data, PREVIEWS + 16 * i + 4)]
+            same = (sheet, cells, colors) == (fire.lz(old[0]), fire.lz(old[1]), struct.unpack_from("<48H", fire.data, old[2]))
+            section = self.section(s)
+            name = section[len("MAPSEC_OI_"):]
+            folder, symbol = f"graphics/map_preview/oi_{name.lower()}", "sOI" + name.title().replace("_", "")
+            flags = self.flags.get(flag, "MPS_FLAG_NULL")
+            if same:
+                symbol = vanilla[i]
+                reused.append(name)
+            else:
+                write_picture(ROOT / folder / "tiles.png", sheet, colors)
+                oi_tilesets.put(ROOT / folder / "tilemap.bin", cells)
+                data += [f"static const u8 {symbol}MapPreviewPalette[] = INCGFX_U8(\"{folder}/tiles.png\", \".gbapal\"); // {palette + ROM:#x}",
+                         f"static const u8 {symbol}MapPreviewTiles[] = INCGFX_U8(\"{folder}/tiles.png\", \".4bpp.smol\"); // {tiles + ROM:#x}",
+                         f"static const u8 {symbol}MapPreviewTilemap[] = INCBIN_U8(\"{folder}/tilemap.bin.smolTM\"); // {tilemap + ROM:#x}"]
+            entries.append(f"    [MPS_OI_{name}] = {{ // Orange Islands ROM index {i}, section {s}\n        .mapsec = {section},\n"
+                           f"        .type = {PREVIEW_TYPES[kind]},\n        .flagId = {flags},\n        .tilesptr = {symbol}MapPreviewTiles,\n"
+                           f"        .tilemapptr = {symbol}MapPreviewTilemap,\n        .palptr = {symbol}MapPreviewPalette\n    }},")
+            names.append(f"    MPS_OI_{name},")
+            self.pictured.add(s)
+        path = "src/map_preview_screen.c"
+        put_block(path, "map preview pictures", "\n".join(data), "\nstatic const struct MapPreviewScreen sMapPreviewScreenData", script=SCRIPT)
+        put_block(path, "map previews", "\n".join(entries), "};\n\nstatic const struct WindowTemplate sMapNameWindow = ", script=SCRIPT)
+        put_block("include/map_preview_screen.h", "map previews", "\n".join(names), "    MPS_COUNT\n", script=SCRIPT)
+        print(f"{len(entries)} map preview pictures; FireRed's: {reused}; without a flag: {[n for n, e in zip(names, entries) if 'FLAG_NULL' in e]}")
 
-        table = o.pointer(AREA_OF)
-        area = dict(struct.unpack_from("<2H", d, table + 4 * i) for i in range(d[AREA_OF_COUNT]))
-        rows = [(self.port.c.map(k), area[m["sect"]]) for k, m in self.port.maps.items() if area.get(m["sect"])]
-        missing = sorted({self.section(self.port.maps[k]["sect"]) for k in o.encounters() if k in self.port.maps
-                          and not area.get(self.port.maps[k]["sect"])})
-        body = [f"// Generated by dev_scripts/orange_islands/{SCRIPT}", f"#define OI_CATCH_MAP_LEFT {8 * CATCH_LEFT}",
-                f"#define OI_CATCH_MAP_TOP {8 * CATCH_TOP + 8}", "",
-                f"// {AREAS:#x} in the Orange Islands ROM: shape of the marker, and its top left corner on the catch map",
-                "static const struct", "{", "    u8 shape;", "    u8 x;", "    u8 y;", "} sOrangeIslandsCatchMapAreas[] =", "{"]
-        body += ["    {%d, %d, %d}, // %d" % (*d[AREAS + 4 * i:AREAS + 4 * i + 3], i) for i in range(max(area.values()) + 1)]
-        body += ["};", "", "// The area of each map; Orange Islands goes by map section, but has two for some of the routes",
-                 "static const struct", "{", "    u8 mapGroup;", "    u8 mapNum;", "    u8 area;", "} sOrangeIslandsCatchMapMaps[] =", "{"]
-        body += [f"    {{MAP_GROUP({n}), MAP_NUM({n}), {a}}}," for n, a in rows] + ["};"]
-        write("src/data/pokedex_oi_catch_map.h", "\n".join(body) + "\n")
-        print(f"{len(rows)} maps have an area; wild Pokémon without one: {missing}")
+    def write_descriptions(self):
+        """Only the ones that Orange Islands wrote; three of its islands still have FireRed's, and aren't on the town map"""
+        fire = MapRom(ROOT.parent, "FireRed")
+        body = [f"// Generated by dev_scripts/orange_islands/{SCRIPT} from {DESCRIPTIONS:#x} in the Orange Islands ROM: places with a description,",
+                "// where they are in the grid of sections (some are below a town), and the description", "static const struct MapDescription sOrangeIslandsMapDescriptions[] =", "{"]
+        count, kept = 0, []
+        for i in range(DESCRIPTION_COUNT):
+            s, _, address = struct.unpack_from("<BxxxII", self.d, DESCRIPTIONS + 12 * i)
+            if s not in self.named or s in SHARED_SECTIONS:
+                continue
+            text = read_text(self.d, address - ROM)[0]
+            if text == read_text(fire.data, address - ROM)[0]:
+                kept.append(self.section(s))
+                continue
+            assert s in self.pictured
+            (x, y), = self.dungeon_places(s)
+            count += 1
+            body += [f"    {{ // Orange Islands ROM index {i}, section {s}, text at {address:#x}", f"        .mapSecId = {self.section(s)},",
+                     f"        .x = {x},", f"        .y = {y},", "        .text = COMPOUND_STRING("]
+            body += ["            " + '"%s"' % line.replace('"', '\\"') for line in re.split(r"(?<=\\n)", text)]
+            body[-1] += "),"
+            body.append("    },")
+        write("src/data/region_map/oi_map_descriptions.h", "\n".join(body + ["};"]) + "\n")
+        print(f"{count} descriptions; still FireRed's: {kept}")
+
+
+def write_picture(path, tiles, colors):
+    """4bpp tiles for palettes 13 to 15; the image has the three palettes, and is drawn in the first"""
+    count = len(tiles) // 32
+    image = Image.new("P", (128, 8 * -(-count // 16)))
+    image.putpalette([v for c in colors for v in oi_tilesets.rgb(c)])
+    for i in range(count):
+        image.paste(Image.frombytes("P", (8, 8), bytes(pixels(tiles, i))), (i % 16 * 8, i // 16 * 8))
+    data = io.BytesIO()
+    image.save(data, "PNG", bits=8)
+    # Pillow fills the palette up to 256 colors, and all of them would end up in the ROM
+    png = data.getvalue()
+    at = png.index(b"PLTE") - 4
+    size = struct.unpack_from(">I", png, at)[0]
+    chunk = b"PLTE" + png[at + 8:at + 8 + 3 * len(colors)]
+    png = png[:at] + struct.pack(">I", 3 * len(colors)) + chunk + struct.pack(">I", zlib.crc32(chunk)) + png[at + 12 + size:]
+    oi_tilesets.put(path, png)
 
 
 def main():
@@ -207,7 +259,8 @@ def main():
     town.write_places()
     town.write_fly_spots()
     town.write_head()
-    town.write_catch_map()
+    town.write_previews()
+    town.write_descriptions()
 
 
 if __name__ == "__main__":

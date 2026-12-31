@@ -50,6 +50,7 @@ RETIRED = {
     "ABANDONED_SHIP": "ROUTE_108", "MIRAGE_TOWER": "ROUTE_111", "DESERT_UNDERPASS": "ROUTE_114",
 }
 SECTION_CORNERS, SECTION_SIZES = 0x3F1E60, 0x3F2178  # position on the town map, from section 88 on
+DUNGEON_SECTIONS, SECTIONS_W, SECTIONS_H = 0x3F2724 + 22 * 15, 22, 15  # dungeon layer of the town map
 MAX_SECTIONS = 251  # MAPSEC_NONE has to stay below METLOC_SPECIAL_EGG
 # Orange Islands made room for long descriptions; here the window holds three lines of 109 pixels
 DESCRIPTIONS = {
@@ -268,6 +269,9 @@ class Port:
                 title = " ".join(w if len(w) == 1 else w.capitalize() for w in name.split())
                 x, y = struct.unpack_from("<2H", self.orange.data, SECTION_CORNERS + 4 * (s - 88))
                 w, h = struct.unpack_from("<2H", self.orange.data, SECTION_SIZES + 4 * (s - 88))
+                at = self.orange.data.find(s, DUNGEON_SECTIONS, DUNGEON_SECTIONS + SECTIONS_W * SECTIONS_H)
+                if (x, y) == (0, 0) and at >= 0:  # two caves have no corner, but are on the map
+                    y, x = divmod(at - DUNGEON_SECTIONS, SECTIONS_W)
                 new.setdefault("MAPSEC_OI_" + upper(camel_section(name)), (title, x, y, w, h))
         assert {self.section(k) for k in self.maps} <= set(new) | {s["id"] for s in sections}
         ids = [s["id"] for s in sections]

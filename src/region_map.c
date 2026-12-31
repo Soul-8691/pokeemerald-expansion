@@ -22,6 +22,7 @@
 #include "regions.h"
 #include "orange_islands.h"
 #include "region_map.h"
+#include "map_preview_screen.h"
 #include "decompress.h"
 #include "constants/region_map_sections.h"
 #include "heal_location.h"
@@ -140,6 +141,7 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
 #include "data/region_map/region_map_layout_oi.h"
+#include "data/region_map/oi_map_descriptions.h"
 #include "data/region_map/oi_map_places.h"
 #include "data/region_map/region_map_entries.h"
 
@@ -329,8 +331,6 @@ static const u16 ALIGNED(4) sRegionMapSevii67_Pal[] = INCGFX_U16("graphics/poken
 static const u32 sRegionMapSevii67_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.png", ".8bpp.smol");
 static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.bin", ".smolTM");
 
-static const u16 ALIGNED(4) sPokedexAreaMapOrangeIslands_Pal[] = INCGFX_U16("graphics/pokedex/region_map_oi.pal", ".gbapal");
-static const u32 sPokedexAreaMapOrangeIslands_Gfx[] = INCGFX_U32("graphics/pokedex/region_map_oi.png", ".8bpp.smol");
 static const u32 sPokedexAreaMapOrangeIslands_Tilemap[] = INCGFX_U32("graphics/pokedex/region_map_oi.bin", ".smolTM");
 static const u16 ALIGNED(4) sRegionMapOrangeIslands_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_oi.pal", ".gbapal");
 static const u32 sRegionMapOrangeIslands_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_oi.png", ".8bpp.smol");
@@ -390,10 +390,10 @@ const struct RegionMapInfo gRegionMapInfos[] =
     },
     [REGION_MAP_ORANGE_ISLANDS] =
     {
-        .dexMapPalette = sPokedexAreaMapOrangeIslands_Pal,
-        .dexMapGfx = sPokedexAreaMapOrangeIslands_Gfx,
+        .dexMapPalette = sRegionMapOrangeIslands_Pal,
+        .dexMapGfx = sRegionMapOrangeIslands_Gfx,
         .dexMapTilemap = sPokedexAreaMapOrangeIslands_Tilemap,
-        .dexMapPaletteSize = sizeof(sPokedexAreaMapOrangeIslands_Pal),
+        .dexMapPaletteSize = sizeof(sRegionMapOrangeIslands_Pal),
         .regionMapPalette = sRegionMapOrangeIslands_Pal,
         .regionMapGfx = sRegionMapOrangeIslands_Gfx,
         .regionMapTilemap = sRegionMapOrangeIslands_Tilemap,
@@ -1227,12 +1227,19 @@ enum RegionMapType GetRegionMapType(u32 mapSecId)
     }
 }
 
-// Orange Islands has a single catch map, which is also the one for its part of Kanto
-enum RegionMapType GetPokedexAreaMapType(void)
+// x and y are those of the cursor. NULL if the place there has no description, or hasn't been visited
+const struct MapDescription *GetMapDescriptionAt(u32 x, u32 y)
 {
-    if (gSaveBlock1Ptr->location.mapGroup >= OI_FIRST_MAP_GROUP)
-        return REGION_MAP_ORANGE_ISLANDS;
-    return GetRegionMapType(gMapHeader.regionMapSectionId);
+    if (GetRegionMapType(gMapHeader.regionMapSectionId) != REGION_MAP_ORANGE_ISLANDS)
+        return NULL;
+
+    for (u32 i = 0; i < ARRAY_COUNT(sOrangeIslandsMapDescriptions); i++)
+    {
+        const struct MapDescription *place = &sOrangeIslandsMapDescriptions[i];
+        if (place->x + MAPCURSOR_X_MIN == x && place->y + MAPCURSOR_Y_MIN == y)
+            return FlagGet(GetMapPreviewScreenInfo(place->mapSecId)->flagId) ? place : NULL;
+    }
+    return NULL;
 }
 
 // Where a map is within the grid of sections

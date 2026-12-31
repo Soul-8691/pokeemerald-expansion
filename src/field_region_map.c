@@ -6,12 +6,14 @@
 #include "international_string_util.h"
 #include "main.h"
 #include "malloc.h"
+#include "map_preview_screen.h"
 #include "menu.h"
 #include "overworld.h"
 #include "palette.h"
 #include "region_map.h"
 #include "regions.h"
 #include "sound.h"
+#include "string_util.h"
 #include "strings.h"
 #include "text.h"
 #include "text_window.h"
@@ -23,6 +25,7 @@
  *  This is the type of map shown when interacting with the metatiles for
  *  a wall-mounted Region Map (on the wall of the Pokemon Centers near the PC)
  *  It does not zoom, and pressing A or B closes the map
+ *  Pressing A on a visited place with a description (Orange Islands) shows it over a picture of the place instead, as in FRLG
  *
  *  For the region map in the pokenav, see pokenav_region_map.c
  *  For the region map in the pokedex, see pokdex_area_screen.c/pokedex_area_region_map.c
@@ -32,6 +35,7 @@
 enum {
     WIN_MAPSEC_NAME,
     WIN_TITLE,
+    WIN_DESCRIPTION,
 };
 
 enum {
@@ -39,11 +43,17 @@ enum {
     TAG_CURSOR,
 };
 
+#define PAL_PICTURE     1 // to 3
+#define PAL_DESCRIPTION 4
+
 static EWRAM_DATA struct {
     MainCallback callback;
     u32 unused;
     struct RegionMap regionMap;
     u16 state;
+    const struct MapDescription *description;
+    u8 descriptionState;
+    u8 descriptionTimer;
 } *sFieldRegionMapHandler = NULL;
 
 static void MCB2_InitRegionMapRegisters(void);
@@ -52,6 +62,8 @@ static void MCB2_FieldUpdateRegionMap(void);
 static void FieldUpdateRegionMap(void);
 static void PrintRegionMapSecName();
 static void PrintTitleWindowText();
+static const struct MapDescription *GetDescriptionUnderCursor(void);
+static bool32 UpdateMapDescription(void);
 
 static const struct BgTemplate sFieldRegionMapBgTemplates[] = {
     {
@@ -61,6 +73,14 @@ static const struct BgTemplate sFieldRegionMapBgTemplates[] = {
         .screenSize = 0,
         .paletteMode = 0,
         .priority = 0,
+        .baseTile = 0
+    }, {
+        .bg = 1, // Picture of a place
+        .charBaseIndex = 1,
+        .mapBaseIndex = 30,
+        .screenSize = 0,
+        .paletteMode = 0,
+        .priority = 1,
         .baseTile = 0
     }, {
         .bg = 2,
@@ -92,6 +112,15 @@ static const struct WindowTemplate sFieldRegionMapWindowTemplates[] =
         .height = 2,
         .paletteNum = 15,
         .baseBlock = 25
+    },
+    [WIN_DESCRIPTION] = {
+        .bg = 0,
+        .tilemapLeft = 3,
+        .tilemapTop = 5,
+        .width = 25,
+        .height = 11,
+        .paletteNum = PAL_DESCRIPTION,
+        .baseBlock = 0x30
     },
     DUMMY_WIN_TEMPLATE
 };
@@ -184,6 +213,15 @@ static void FieldUpdateRegionMap(void)
                 PrintTitleWindowText();
                 break;
         case MAP_INPUT_A_BUTTON:
+                sFieldRegionMapHandler->description = GetDescriptionUnderCursor();
+                if (sFieldRegionMapHandler->description != NULL)
+                {
+                    PlaySE(SE_SELECT);
+                    sFieldRegionMapHandler->descriptionState = 0;
+                    sFieldRegionMapHandler->state = 7;
+                    break;
+                }
+                [[fallthrough]];
         case MAP_INPUT_B_BUTTON:
                 sFieldRegionMapHandler->state++;
                 break;
@@ -211,7 +249,134 @@ static void FieldUpdateRegionMap(void)
             FreeAllWindowBuffers();
         }
         break;
+    case 7:
+        if (UpdateMapDescription())
+            sFieldRegionMapHandler->state = 4;
+        break;
     }
+}
+
+static const struct MapDescription *GetDescriptionUnderCursor(void)
+{
+    return GetMapDescriptionAt(sFieldRegionMapHandler->regionMap.cursorPosX, sFieldRegionMapHandler->regionMap.cursorPosY);
+}
+
+// The picture grows out of the cursor
+#define DESCRIPTION_OPEN_FRAMES 8
+
+static void SetDescriptionBox(s32 frame)
+{
+    s32 x = sFieldRegionMapHandler->regionMap.cursorPosX * 8;
+    s32 y = sFieldRegionMapHandler->regionMap.cursorPosY * 8;
+    s32 left = x + (16 - x) * frame / DESCRIPTION_OPEN_FRAMES;
+    s32 right = x + 8 + (224 - (x + 8)) * frame / DESCRIPTION_OPEN_FRAMES;
+    s32 top = y + (32 - y) * frame / DESCRIPTION_OPEN_FRAMES;
+    s32 bottom = y + 8 + (136 - (y + 8)) * frame / DESCRIPTION_OPEN_FRAMES;
+
+    SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(left, right));
+    SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(top, bottom));
+    SetGpuReg(REG_OFFSET_BLDY, min(frame, 6));
+}
+
+static void LoadDescriptionPicture(const struct MapPreviewScreen *picture)
+{
+    u16 *tilemap = AllocZeroed(BG_SCREEN_SIZE);
+
+    ResetTempTileDataBuffers();
+    DecompressAndCopyTileDataToVram(1, picture->tilesptr, 0, 0, 0);
+    SetBgTilemapBuffer(1, tilemap);
+    CopyToBgTilemapBuffer(1, picture->tilemapptr, 0, 0);
+    // The pictures are for palettes 13 to 15, which the windows use
+    for (u32 i = 0; i < BG_SCREEN_SIZE / sizeof(u16); i++)
+        tilemap[i] = (tilemap[i] & 0xFFF) | ((((tilemap[i] >> 12) + 16 - 13 + PAL_PICTURE) & 0xF) << 12);
+    CopyBgTilemapBufferToVram(1);
+    LoadPalette(picture->palptr, BG_PLTT_ID(PAL_PICTURE), 3 * PLTT_SIZE_4BPP);
+    LoadPalette(gStandardMenuPalette, BG_PLTT_ID(PAL_DESCRIPTION), PLTT_SIZE_4BPP);
+}
+
+static void PrintDescription(const struct MapDescription *description)
+{
+    static const u8 sNameColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_LIGHT_GREEN, TEXT_COLOR_DARK_GRAY};
+    static const u8 sTextColor[] = {TEXT_COLOR_TRANSPARENT, TEXT_COLOR_WHITE, TEXT_COLOR_DARK_GRAY};
+
+    GetMapName(gStringVar1, description->mapSecId, 0);
+    FillWindowPixelBuffer(WIN_DESCRIPTION, PIXEL_FILL(0));
+    PutWindowTilemap(WIN_DESCRIPTION);
+    AddTextPrinterParameterized3(WIN_DESCRIPTION, FONT_NORMAL, 4, 0, sNameColor, TEXT_SKIP_DRAW, gStringVar1);
+    AddTextPrinterParameterized3(WIN_DESCRIPTION, FONT_NORMAL, 2, 18, sTextColor, TEXT_SKIP_DRAW, description->text);
+    CopyWindowToVram(WIN_DESCRIPTION, COPYWIN_FULL);
+}
+
+// Same steps and timing as the map previews on the region map of FRLG. Returns TRUE once closed
+static bool32 UpdateMapDescription(void)
+{
+    const struct MapDescription *description = sFieldRegionMapHandler->description;
+    const struct MapPreviewScreen *picture = GetMapPreviewScreenInfo(description->mapSecId);
+    u8 *timer = &sFieldRegionMapHandler->descriptionTimer;
+
+    switch (sFieldRegionMapHandler->descriptionState)
+    {
+    case 0:
+        LoadDescriptionPicture(picture);
+        break;
+    case 1:
+        if (FreeTempTileDataBuffersIfPossible() || IsDma3ManagerBusyWithBgCopy())
+            return FALSE;
+        SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_BG1);
+        SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
+        SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG2 | BLDCNT_TGT1_OBJ | BLDCNT_EFFECT_DARKEN);
+        *timer = 0;
+        SetDescriptionBox(0);
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON);
+        ShowBg(1);
+        break;
+    case 2: // Open
+        SetDescriptionBox(++*timer);
+        if (*timer < DESCRIPTION_OPEN_FRAMES)
+            return FALSE;
+        *timer = 0;
+        break;
+    case 3: // Only the picture
+        if (++*timer <= 60)
+            return FALSE;
+        *timer = 0;
+        break;
+    case 4: // Tint the picture so that the text can be read
+    {
+        u16 palette[3 * 16];
+
+        ++*timer;
+        CpuCopy16(picture->palptr, palette, sizeof(palette));
+        TintPalette_CustomTone(palette, ARRAY_COUNT(palette), 0x133 - 6 * *timer, 0x100 - 5 * *timer, 0xF0 - 5 * *timer);
+        LoadPalette(palette, BG_PLTT_ID(PAL_PICTURE), sizeof(palette));
+        if (*timer < 5)
+            return FALSE;
+        PrintDescription(description);
+        break;
+    }
+    case 5:
+        if (!JOY_NEW(A_BUTTON | B_BUTTON))
+            return FALSE;
+        ClearWindowTilemap(WIN_DESCRIPTION);
+        CopyWindowToVram(WIN_DESCRIPTION, COPYWIN_MAP);
+        *timer = DESCRIPTION_OPEN_FRAMES;
+        break;
+    case 6: // Close
+        SetDescriptionBox(--*timer);
+        if (*timer > 0)
+            return FALSE;
+        break;
+    case 7:
+        HideBg(1);
+        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_WIN0_ON);
+        SetGpuReg(REG_OFFSET_BLDCNT, 0);
+        SetGpuReg(REG_OFFSET_BLDY, 0);
+        Free(GetBgTilemapBuffer(1));
+        UnsetBgTilemapBuffer(1);
+        return TRUE;
+    }
+    sFieldRegionMapHandler->descriptionState++;
+    return FALSE;
 }
 
 static void PrintRegionMapSecName(void)
@@ -234,6 +399,7 @@ static void PrintTitleWindowText(void)
 {
     static const u8 sText_OrangeIslands[] = _("[Orange Is.]");
     static const u8 FlyPromptText[] = _("{R_BUTTON} [Fly]");
+    static const u8 sText_Info[] = _("{A_BUTTON} [Info]");
     const u8 *region;
     if (IsOrangeIslandsSectionId(gMapHeader.regionMapSectionId))
         region = sText_OrangeIslands;
@@ -251,6 +417,11 @@ static void PrintTitleWindowText(void)
     {
         AddTextPrinterParameterized(WIN_TITLE, FONT_NORMAL, FlyPromptText, flyOffset, 1, 0, NULL);
         ScheduleBgCopyTilemapToVram(WIN_TITLE);
+    }
+    else if (GetDescriptionUnderCursor() != NULL)
+    {
+        AddTextPrinterParameterized(WIN_TITLE, FONT_NORMAL, sText_Info, GetStringCenterAlignXOffset(FONT_NORMAL, sText_Info, 0x38), 1, 0, NULL);
+        CopyWindowToVram(WIN_TITLE, COPYWIN_FULL);
     }
     else
     {

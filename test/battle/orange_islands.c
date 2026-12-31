@@ -4,10 +4,13 @@
 #include "heal_location.h"
 #include "item.h"
 #include "malloc.h"
+#include "map_preview_screen.h"
 #include "menu.h"
+#include "orange_islands.h"
 #include "overworld.h"
 #include "pokemon.h"
 #include "region_map.h"
+#include "regions.h"
 #include "string_util.h"
 #include "text.h"
 #include "wild_encounter.h"
@@ -191,6 +194,77 @@ TEST("Orange Islands: Fly spots are towns on the town map and land in that town"
     Free(regionMap);
 }
 
+TEST("Orange Islands: visited places on the town map have a description that fits, and a picture")
+{
+    u32 section = gMapHeader.regionMapSectionId;
+    u32 count = 0;
+    u8 line[64];
+
+    gMapHeader.regionMapSectionId = MAPSEC_OI_VALENCIA_ISLAND;
+    FlagClear(FLAG_WORLD_MAP_OI_RIND_ISLAND);
+    EXPECT(GetMapDescriptionAt(7, 4) == NULL);
+    for (u32 flag = FLAG_WORLD_MAP_OI_VALENCIA_PARK; flag <= FLAG_WORLD_MAP_OI_SALVEYO_ISLAND; flag++)
+        FlagSet(flag);
+    EXPECT_EQ(GetMapDescriptionAt(7, 4)->mapSecId, MAPSEC_OI_RIND_ISLAND);
+
+    for (u32 y = 0; y < 20; y++)
+    {
+        for (u32 x = 0; x < 30; x++)
+        {
+            const struct MapDescription *place = GetMapDescriptionAt(x, y);
+            u32 lines = 1, length = 0;
+
+            if (place == NULL)
+                continue;
+            count++;
+            EXPECT(GetMapPreviewScreenInfo(place->mapSecId) != NULL);
+            EXPECT_EQ(gRegionMapEntries[place->mapSecId].x, place->x);
+            EXPECT_EQ(gRegionMapEntries[place->mapSecId].y, place->y);
+            for (const u8 *text = place->text; ; text++)
+            {
+                if (*text != CHAR_NEWLINE && *text != EOS)
+                {
+                    line[length++] = *text;
+                    continue;
+                }
+                line[length] = EOS;
+                EXPECT_LE(GetStringWidth(FONT_NORMAL, line, 0), 25 * 8 - 2);
+                length = 0;
+                if (*text == EOS)
+                    break;
+                lines++;
+            }
+            EXPECT_LE(lines, 4);
+        }
+    }
+    EXPECT_EQ(count, 11);
+
+    for (u32 flag = FLAG_WORLD_MAP_OI_VALENCIA_PARK; flag <= FLAG_WORLD_MAP_OI_SALVEYO_ISLAND; flag++)
+        FlagClear(flag);
+    gMapHeader.regionMapSectionId = section;
+}
+
+TEST("Orange Islands: the Pokédex can show every section with wild Pokémon on the town map")
+{
+    u32 section = gMapHeader.regionMapSectionId;
+
+    gMapHeader.regionMapSectionId = MAPSEC_OI_VALENCIA_ISLAND;
+    for (u32 i = 0; gWildMonHeaders[i].mapGroup != MAP_GROUP(MAP_UNDEFINED); i++)
+    {
+        u32 mapSecId;
+
+        if (gWildMonHeaders[i].mapGroup < OI_FIRST_MAP_GROUP)
+            continue;
+        mapSecId = Overworld_GetMapHeaderByGroupAndId(gWildMonHeaders[i].mapGroup, gWildMonHeaders[i].mapNum)->regionMapSectionId;
+        if (!IsOrangeIslandsSectionId(mapSecId))
+            continue; // Pallet Town and Route 1, on the map of Kanto
+        EXPECT(gRegionMapEntries[mapSecId].x != 0 || gRegionMapEntries[mapSecId].y != 0);
+        EXPECT_LT(gRegionMapEntries[mapSecId].x + gRegionMapEntries[mapSecId].width, 28 + 1);
+        EXPECT_LT(gRegionMapEntries[mapSecId].y + gRegionMapEntries[mapSecId].height, 15 + 1);
+    }
+    gMapHeader.regionMapSectionId = section;
+}
+
 TEST("Orange Islands: the gift Lapras knows Surf in its first slot")
 {
     ZeroPlayerPartyMons();
@@ -217,6 +291,10 @@ TEST("Orange Islands: Oak's intro and phone call texts fit the text box")
         gPikachuIntro_Text_OI_Page2, gPikachuIntro_Text_OI_Page3,
     };
     u8 line[128];
+
+    // The widest names there can be
+    StringCopy(gSaveBlock2Ptr->playerName, COMPOUND_STRING("WWWWWWW"));
+    StringCopy(gSaveBlock1Ptr->rivalName, COMPOUND_STRING("WWWWWWW"));
 
     for (u32 i = 0; i < ARRAY_COUNT(sTexts); i++)
     {

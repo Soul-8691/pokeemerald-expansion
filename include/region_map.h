@@ -111,6 +111,15 @@ struct RegionMapLocation
     const u8 *name;
 };
 
+// A place whose picture and description the town map can show
+struct MapDescription
+{
+    mapsec_u16_t mapSecId;
+    u8 x;
+    u8 y;
+    const u8 *text;
+};
+
 // Exported RAM declarations
 
 // Exported ROM declarations
@@ -137,7 +146,7 @@ void TrySetPlayerIconBlink(void);
 void BlendRegionMap(u16 color, u32 coeff);
 void SetRegionMapDataForZoom(void);
 enum RegionMapType GetRegionMapType(u32 mapSecId);
-enum RegionMapType GetPokedexAreaMapType(void);
+const struct MapDescription *GetMapDescriptionAt(u32 x, u32 y);
 
 //Pokenav Fly funcs
 u32 FilterFlyDestination(struct RegionMap* regionMap);

@@ -12,7 +12,7 @@
 
 void LoadPokedexAreaMapGfx(void)
 {
-    enum RegionMapType regionMapType = GetPokedexAreaMapType();
+    enum RegionMapType regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
 
     SetBgAttribute(POKEDEX_AREA_MAP_BG, BG_ATTR_METRIC, 0);
     DecompressAndCopyTileDataToVram(POKEDEX_AREA_MAP_BG, gRegionMapInfos[regionMapType].dexMapGfx, 0, 0, 0);
