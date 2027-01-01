@@ -5110,6 +5110,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .baseSpAttack  = 45,
         .baseSpDefense = 55,
         .types = CLEFAIRY_FAMILY_TYPES,
+        .cosmicTypes = MON_TYPES(TYPE_COSMIC),
         .catchRate = 150,
         .expYield = (P_UPDATED_EXP_YIELDS >= GEN_5) ? 44 : 37,
         .evYield_SpDefense = 1,

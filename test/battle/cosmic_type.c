@@ -30,6 +30,7 @@ TEST("Cosmic type: Pokémon have their new types while the option is on")
 {
     static const struct { enum Species species; enum Type types[2]; } sSpecies[] =
     {
+        {SPECIES_CLEFFA,               {TYPE_COSMIC, TYPE_COSMIC}},
         {SPECIES_CLEFAIRY,             {TYPE_COSMIC, TYPE_COSMIC}},
         {SPECIES_CLEFABLE,             {TYPE_COSMIC, TYPE_COSMIC}},
         {SPECIES_STARMIE,              {TYPE_WATER,  TYPE_COSMIC}},
@@ -38,6 +39,8 @@ TEST("Cosmic type: Pokémon have their new types while the option is on")
         {SPECIES_CLAYDOL,              {TYPE_GROUND, TYPE_COSMIC}},
         {SPECIES_LUNATONE,             {TYPE_ROCK,   TYPE_COSMIC}},
         {SPECIES_SOLROCK,              {TYPE_ROCK,   TYPE_COSMIC}},
+        {SPECIES_BELDUM,               {TYPE_STEEL,  TYPE_COSMIC}},
+        {SPECIES_METANG,               {TYPE_STEEL,  TYPE_COSMIC}},
         {SPECIES_METAGROSS,            {TYPE_STEEL,  TYPE_COSMIC}},
         {SPECIES_JIRACHI,              {TYPE_STEEL,  TYPE_COSMIC}},
         {SPECIES_DEOXYS_NORMAL,        {TYPE_COSMIC, TYPE_COSMIC}},
