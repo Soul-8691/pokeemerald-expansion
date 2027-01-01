@@ -22,7 +22,8 @@ It starts from a port of [Pokémon Orange Islands](https://www.pokecommunity.com
 | Moon | Tileset added, no maps yet |
 | Effective level 100 | Planned |
 | UU to OU progression | Planned |
-| Only Gen 1–3 Pokémon obtainable | Planned |
+| Roster of Gen 1–3 and later Cosmic Pokémon | Planned |
+| Mega Evolution | Planned, forms already in the ROM |
 | Lovecraftian Fakemon and their locations | Planned |
 | Neural network battle AI | Planned, still being explored |
 
@@ -38,11 +39,17 @@ Every Pokémon will battle with the stats it would have at level 100, from the s
 
 ### Gen 3 rules
 
-Mechanics follow Gen 3 standards. Among other things, a move's type decides whether it is physical or special, and weather from Abilities doesn't run out.
+Mechanics follow Gen 3 standards. Among other things, a move's type decides whether it is physical or special, and weather from Abilities doesn't run out. The one big exception is **Mega Evolution**, which will be in the game.
 
 ### The Pokémon
 
-Only Pokémon from Gens 1–3 will be obtainable, with one exception: Fakemon based on H.P. Lovecraft's bestiary. They will be found in two kinds of places:
+Three groups of Pokémon will be obtainable:
+
+- **Gens 1–3**
+- **Cosmic Pokémon from Gens 4–9**, such as Cresselia, Lunala and Eternatus ([full list](#later-generations))
+- **Fakemon** based on H.P. Lovecraft's bestiary
+
+No other Pokémon from Gen 4 onward will be obtainable. The Fakemon will be found in two kinds of places:
 
 - **In space:** the Moon, Mars, Mercury, Phobos and Deimos
 - **In Lovecraft's fiction:** Innsmouth, Arkham, Antarctica, the Dreamlands and R'lyeh
@@ -119,7 +126,7 @@ Moves that are in none of these keep their Gen 3 level. All other moves keep the
 
 ### Later generations
 
-The Pokémon and moves below are also in the ROM. The Pokémon are not meant to be obtainable. Moonblast and Mega Clefable are normally Fairy type, which doesn't exist in Gen 3, so they are Normal type when the setting is off.
+The Gen 4–9 Pokémon and Mega Evolutions below will be available in the game, whether the setting is on or off. They and the moves are already in the ROM. Moonblast and Mega Clefable are normally Fairy type, which doesn't exist in Gen 3, so they are Normal type when the setting is off.
 
 <details>
 <summary>Pokémon from Gen 4 onward, and Mega Evolutions</summary>
