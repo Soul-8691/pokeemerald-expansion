@@ -53,6 +53,21 @@ SINGLE_BATTLE_TEST("Orange Islands: Crystal Throw is super effective against Fly
     }
 }
 
+SINGLE_BATTLE_TEST("Orange Islands: Crystal-type moves are physical")
+{
+    GIVEN {
+        PLAYER(SPECIES_CRYSTAL_ONIX);
+        OPPONENT(SPECIES_WOBBUFFET);
+    } WHEN {
+        TURN { MOVE(player, MOVE_CRYSTAL_THROW); MOVE(opponent, MOVE_COUNTER); }
+    } SCENE {
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_CRYSTAL_THROW, player);
+        HP_BAR(opponent);
+        ANIMATION(ANIM_TYPE_MOVE, MOVE_COUNTER, opponent);
+        HP_BAR(player);
+    }
+}
+
 SINGLE_BATTLE_TEST("Orange Islands: Water-type moves don't affect Crystal types")
 {
     GIVEN {
