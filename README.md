@@ -113,6 +113,8 @@ Pokémon that learn Cosmic moves in later games learn them by level-up here too,
 2. Let's Go, Pikachu! and Let's Go, Eevee!
 3. The lowest level in any Gen 8 or 9 game
 
+If that only gives level 1 or learning on evolution, the Pokémon also learns the move at the first later level found in the same order. Clefable, for example, has Moonblast at level 1 and again at 37.
+
 Moves that are in none of these keep their Gen 3 level. All other moves keep their Gen 3 learnsets. Draco Meteor and Meteor Beam aren't learned by level-up in any of these games, so no Pokémon learns them that way here either.
 
 ### Later generations

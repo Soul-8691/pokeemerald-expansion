@@ -151,6 +151,32 @@ TEST("Cosmic type: Pokémon learn Cosmic moves at their later levels")
     }
 }
 
+TEST("Cosmic type: Pokémon that start with a Cosmic move also learn it at the later level other games have")
+{
+    static const struct { enum Species species; enum Move move; u8 level; } sLearned[] =
+    {
+        {SPECIES_CLEFABLE, MOVE_MOONBLAST, 37}, // 1 in Sword/Shield, 37 in Legends: Arceus
+        {SPECIES_UMBREON,  MOVE_SWIFT,     11},
+        {SPECIES_LATIAS,   MOVE_WISH,      30}, // 1 in Ultra Sun/Ultra Moon, 30 in Sword/Shield
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(sLearned); i++)
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(sLearned[i].species);
+        bool32 early = FALSE, later = FALSE;
+        for (u32 j = 0; learnset[j].move != LEVEL_UP_MOVE_END; j++)
+        {
+            if (learnset[j].move == sLearned[i].move)
+            {
+                early |= learnset[j].level == 1;
+                later |= learnset[j].level == sLearned[i].level;
+            }
+        }
+        EXPECT(early);
+        EXPECT(later);
+    }
+}
+
 SINGLE_BATTLE_TEST("Cosmic type: Swift affects Dragon types while the option is off")
 {
     GIVEN {

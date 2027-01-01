@@ -3,6 +3,7 @@
 
 For each Pokémon and Cosmic move, the level is taken from the first of these that teaches the move by level-up:
   1. Ultra Sun/Ultra Moon (every level it is listed at), 2. Let's Go (the same), 3. the lowest level in any Gen 8 or 9 game.
+If that only gives level 0 or 1, the first later level, looked up in the same order, is added to it.
 That replaces the move's Gen 3 levels. Moves that none of these games teach by level-up keep their Gen 3 levels, if any.
 The levels come from tools/learnset_helpers/porymoves_files. Level 0 means on evolution.
 Safe to run again:  python dev_scripts/cosmic_type/learnsets.py [-n (only show the changes)]
@@ -45,11 +46,14 @@ def main():
     report = []
     used = set()
 
-    def levels_for(species, move):
+    def levels_for(species, move, above=-1):
+        def in_game(game):
+            return sorted({level for level in games[game].get(species, {}).get(move, []) if level > above})
+
         for game in GAMES_7:
-            if levels := games[game].get(species, {}).get(move):
-                return sorted(set(levels)), game
-        found = [(min(levels), game) for game in GAMES_8_9 if (levels := games[game].get(species, {}).get(move))]
+            if levels := in_game(game):
+                return levels, game
+        found = [(levels[0], game) for game in GAMES_8_9 if (levels := in_game(game))]
         return ([min(found)[0]], min(found)[1]) if found else (None, None)
 
     def update(match):
@@ -64,6 +68,10 @@ def main():
             for species in species_names:
                 levels, game = levels_for(species, move)
                 if levels:
+                    if max(levels) <= 1:
+                        later, later_game = levels_for(species, move, above=1)
+                        if later:
+                            levels, game = levels + later, f"{game}, {later_game}"
                     used.add((species, move))
                     break
             old = [l for l, m in entries if m == move]
