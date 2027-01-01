@@ -55,7 +55,7 @@ The likely plan is to train a neural network to play Gen 3 battles and put the m
 
 Cosmic is a new type for Pokémon and moves tied to space, the Moon and the stars. **It is off by default**, and everything then keeps its original type. You can turn it on or off at any point in the game with **Cosmic Type** in the Options menu.
 
-Only types change. Stats, Abilities and learnsets stay the same. Link battles always use the original types.
+The setting only changes types, never stats, Abilities or learnsets. Link battles always use the original types.
 
 ### Matchups
 
@@ -105,16 +105,26 @@ Cosmic is a **special** type. Under Gen 3 rules, that means some moves also swit
 
 \* In Gen 3, Doom Desire deals typeless damage, so the setting only changes the type it is listed with.
 
+### Learnsets
+
+Pokémon that learn Cosmic moves in later games learn them by level-up here too, whether the setting is on or off. Clefairy learns Moonblast at level 46, for example. Each move's level comes from the first of these that has it:
+
+1. Ultra Sun and Ultra Moon
+2. Let's Go, Pikachu! and Let's Go, Eevee!
+3. The lowest level in any Gen 8 or 9 game
+
+Moves that are in none of these keep their Gen 3 level. All other moves keep their Gen 3 learnsets. Draco Meteor and Meteor Beam aren't learned by level-up in any of these games, so no Pokémon learns them that way here either.
+
 ### Later generations
 
-Some later Pokémon and moves also have Cosmic types in the game's data. These Pokémon are not meant to be obtainable.
+The Pokémon and moves below are also in the ROM. The Pokémon are not meant to be obtainable. Moonblast and Mega Clefable are normally Fairy type, which doesn't exist in Gen 3, so they are Normal type when the setting is off.
 
 <details>
 <summary>Pokémon from Gen 4 onward, and Mega Evolutions</summary>
 
 | Pokémon | Original type | With Cosmic on |
 | --- | --- | --- |
-| Mega Clefable | Fairy / Flying | Cosmic / Flying |
+| Mega Clefable | Normal / Flying | Cosmic / Flying |
 | Mega Starmie | Water / Psychic | Water / Cosmic |
 | Mega Metagross | Steel / Psychic | Steel / Cosmic |
 | Palkia (both forms) | Water / Dragon | Cosmic / Dragon |
@@ -145,7 +155,7 @@ Some later Pokémon and moves also have Cosmic types in the game's data. These P
 | Draco Meteor | Dragon |
 | Spacial Rend | Dragon |
 | Lunar Dance | Psychic |
-| Moonblast | Fairy |
+| Moonblast | Normal |
 | Hyperspace Hole | Psychic |
 | Hyperspace Fury | Dark |
 | Sunsteel Strike | Steel |

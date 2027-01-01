@@ -317,7 +317,7 @@ SINGLE_BATTLE_TEST("(Z-MOVE) Z-Nature Power transforms into different Z-Moves ba
     PARAMETRIZE { terrainMove = MOVE_ELECTRIC_TERRAIN;  zMove = gTypesInfo[TYPE_ELECTRIC].zMove; }
     PARAMETRIZE { terrainMove = MOVE_PSYCHIC_TERRAIN;   zMove = gTypesInfo[TYPE_PSYCHIC].zMove; }
     PARAMETRIZE { terrainMove = MOVE_GRASSY_TERRAIN;    zMove = gTypesInfo[TYPE_GRASS].zMove; }
-    PARAMETRIZE { terrainMove = MOVE_MISTY_TERRAIN;     zMove = gTypesInfo[TYPE_FAIRY].zMove; }
+    PARAMETRIZE { terrainMove = MOVE_MISTY_TERRAIN;     zMove = gTypesInfo[GetMoveType(MOVE_MOONBLAST)].zMove; }
     GIVEN {
         ASSUME(GetMoveType(MOVE_NATURE_POWER) == TYPE_NORMAL);
         PLAYER(SPECIES_WOBBUFFET) { Item(ITEM_NORMALIUM_Z); }
@@ -1043,7 +1043,7 @@ SINGLE_BATTLE_TEST("Z-Move: Z-SleepTalk triggers the z-move of the randomly chos
     PARAMETRIZE { move = MOVE_ICE_BEAM; type = TYPE_ICE; }
     PARAMETRIZE { move = MOVE_DRAGON_CLAW; type = TYPE_DRAGON; }
     PARAMETRIZE { move = MOVE_CRUNCH; type = TYPE_DARK; }
-    PARAMETRIZE { move = MOVE_MOONBLAST; type = TYPE_FAIRY; }
+    PARAMETRIZE { move = MOVE_PLAY_ROUGH; type = TYPE_FAIRY; }
 
 
     GIVEN {

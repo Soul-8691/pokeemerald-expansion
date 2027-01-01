@@ -16173,7 +16173,7 @@ const struct MoveInfo gMovesInfo[MOVES_COUNT_ALL] =
             "the moon. May lower [Sp. Atk]."),
         .effect = EFFECT_HIT,
         .power = 95,
-        .type = TYPE_FAIRY,
+        .type = B_UPDATED_MOVE_TYPES >= GEN_6 ? TYPE_FAIRY : TYPE_NORMAL,
         .cosmicType = TRUE,
         .accuracy = 100,
         .pp = 15,

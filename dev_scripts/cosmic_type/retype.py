@@ -2,7 +2,7 @@
 """Gives Pokémon and moves, for when the Cosmic Type option is on, the types they have in ../pokefirered's cosmic branch, plus a few more.
 
 The types are written next to the
-original ones, as .cosmicTypes and .cosmicType. Other forms follow the form that is listed there. Only types change: no Abilities, stats or learnsets.
+original ones, as .cosmicTypes and .cosmicType. Other forms follow the form that is listed there. Only types change: no Abilities or stats. For learnsets, see learnsets.py.
 Safe to run again:  python dev_scripts/cosmic_type/retype.py
 """
 import re

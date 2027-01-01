@@ -5347,7 +5347,7 @@ const struct SpeciesInfo gSpeciesInfoGen1[] =
         .baseSpeed     = 70,
         .baseSpAttack  = 135,
         .baseSpDefense = 110,
-        .types = MON_TYPES(TYPE_FAIRY, TYPE_FLYING),
+        .types = MON_TYPES(P_UPDATED_TYPES >= GEN_6 ? TYPE_FAIRY : TYPE_NORMAL, TYPE_FLYING),
         .cosmicTypes = MON_TYPES(TYPE_COSMIC, TYPE_FLYING),
         .catchRate = 25,
         .expYield = 242,

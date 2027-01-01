@@ -106,6 +106,51 @@ TEST("Cosmic type: no Pokémon or move has it by default")
     EXPECT_EQ(GetMoveType(MOVE_DRACO_METEOR), TYPE_DRAGON);
 }
 
+TEST("Cosmic type: what would be Fairy type is Normal type while the option is off")
+{
+    EXPECT_EQ(GetMoveType(MOVE_MOONBLAST), TYPE_NORMAL);
+    EXPECT_EQ(GetSpeciesType(SPECIES_CLEFABLE_MEGA, 0), TYPE_NORMAL);
+    EXPECT_EQ(GetSpeciesType(SPECIES_CLEFABLE_MEGA, 1), TYPE_FLYING);
+
+    for (enum Species species = SPECIES_NONE; species < NUM_SPECIES; species++)
+    {
+        if (IsSpeciesEnabled(species) && gSpeciesInfo[species].cosmicTypes[0] != TYPE_NONE)
+            EXPECT(!IsSpeciesOfType(species, TYPE_FAIRY));
+    }
+    for (enum Move move = MOVE_NONE; move < MOVES_COUNT_ALL; move++)
+    {
+        if (gMovesInfo[move].cosmicType)
+            EXPECT_NE(GetMoveType(move), TYPE_FAIRY);
+    }
+}
+
+TEST("Cosmic type: Pokémon learn Cosmic moves at their later levels")
+{
+    static const struct { enum Species species; enum Move move; u8 level; } sLearned[] =
+    {
+        {SPECIES_CLEFAIRY,  MOVE_MOONBLAST,      46}, // Ultra Sun/Ultra Moon, new
+        {SPECIES_METAGROSS, MOVE_METEOR_MASH,    44}, // Ultra Sun/Ultra Moon, 55 in Gen 3
+        {SPECIES_MEW,       MOVE_SWIFT,          11}, // Let's Go
+        {SPECIES_CRESSELIA, MOVE_LUNAR_BLESSING, 57}, // Legends: Arceus
+        {SPECIES_LUGIA,     MOVE_SWIFT,          66}, // Gen 3, as it isn't in the later learnsets
+    };
+
+    for (u32 i = 0; i < ARRAY_COUNT(sLearned); i++)
+    {
+        const struct LevelUpMove *learnset = GetSpeciesLevelUpLearnset(sLearned[i].species);
+        u32 count = 0;
+        for (u32 j = 0; learnset[j].move != LEVEL_UP_MOVE_END; j++)
+        {
+            if (learnset[j].move == sLearned[i].move)
+            {
+                EXPECT_EQ(learnset[j].level, sLearned[i].level);
+                count++;
+            }
+        }
+        EXPECT_EQ(count, 1);
+    }
+}
+
 SINGLE_BATTLE_TEST("Cosmic type: Swift affects Dragon types while the option is off")
 {
     GIVEN {
