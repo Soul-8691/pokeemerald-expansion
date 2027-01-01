@@ -179,7 +179,8 @@ struct MoveInfo
     // end of word
     bool32 accDecreaseIfUserNotSameType:1; // Accuracy is increased by 10% if user is of same type as move
     bool32 twoTurn:1;
-    bool32 padding1:30;
+    bool32 cosmicType:1; // Cosmic type while the Cosmic Type option is on
+    bool32 padding1:29;
     // end of word
 
     // Ban flags
@@ -294,9 +295,14 @@ static inline const u8 *GetMoveDescription(enum Move moveId)
     return gMovesInfo[moveId].description;
 }
 
+bool32 IsCosmicTypeEnabled(void); // pokemon.c
+
 static inline enum Type GetMoveType(enum Move moveId)
 {
-    return gMovesInfo[SanitizeMoveId(moveId)].type;
+    moveId = SanitizeMoveId(moveId);
+    if (gMovesInfo[moveId].cosmicType && IsCosmicTypeEnabled())
+        return TYPE_COSMIC;
+    return gMovesInfo[moveId].type;
 }
 
 static inline enum DamageCategory GetMoveCategory(enum Move moveId)

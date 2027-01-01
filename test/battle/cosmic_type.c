@@ -26,7 +26,7 @@ TEST("Cosmic type: matchups are those of pokefirered's cosmic branch")
     }
 }
 
-TEST("Cosmic type: Pokémon have their new types")
+TEST("Cosmic type: Pokémon have their new types while the option is on")
 {
     static const struct { enum Species species; enum Type types[2]; } sSpecies[] =
     {
@@ -61,6 +61,7 @@ TEST("Cosmic type: Pokémon have their new types")
         {SPECIES_CRESSELIA,            {TYPE_COSMIC, TYPE_COSMIC}},
     };
 
+    gSaveBlock2Ptr->optionsCosmicType = TRUE;
     for (u32 i = 0; i < ARRAY_COUNT(sSpecies); i++)
     {
         EXPECT_EQ(GetSpeciesType(sSpecies[i].species, 0), sSpecies[i].types[0]);
@@ -68,7 +69,7 @@ TEST("Cosmic type: Pokémon have their new types")
     }
 }
 
-TEST("Cosmic type: moves have their new type")
+TEST("Cosmic type: moves have their new type while the option is on")
 {
     static const enum Move sMoves[] =
     {
@@ -77,13 +78,47 @@ TEST("Cosmic type: moves have their new type")
         MOVE_SUNSTEEL_STRIKE, MOVE_HYPERSPACE_HOLE, MOVE_HYPERSPACE_FURY, MOVE_SPACIAL_REND, MOVE_LUNAR_DANCE, MOVE_LUNAR_BLESSING,
     };
 
+    gSaveBlock2Ptr->optionsCosmicType = TRUE;
     for (u32 i = 0; i < ARRAY_COUNT(sMoves); i++)
         EXPECT_EQ(GetMoveType(sMoves[i]), TYPE_COSMIC);
+}
+
+TEST("Cosmic type: no Pokémon or move has it by default")
+{
+    EXPECT(!IsCosmicTypeEnabled());
+    for (enum Species species = SPECIES_NONE; species < NUM_SPECIES; species++)
+    {
+        if (IsSpeciesEnabled(species))
+            EXPECT(!IsSpeciesOfType(species, TYPE_COSMIC));
+    }
+    for (enum Move move = MOVE_NONE; move < MOVES_COUNT_ALL; move++)
+        EXPECT_NE(GetMoveType(move), TYPE_COSMIC);
+
+    EXPECT_EQ(GetSpeciesType(SPECIES_CLEFABLE, 0), TYPE_NORMAL); // as in Gen 3
+    EXPECT_EQ(GetSpeciesType(SPECIES_UMBREON, 0), TYPE_DARK);
+    EXPECT_EQ(GetSpeciesType(SPECIES_METAGROSS, 1), TYPE_PSYCHIC);
+    EXPECT_EQ(GetSpeciesType(SPECIES_MINIOR_CORE_RED, 1), TYPE_FLYING);
+    EXPECT_EQ(GetSpeciesType(SPECIES_ETERNATUS, 0), TYPE_POISON);
+    EXPECT_EQ(GetMoveType(MOVE_MOONLIGHT), TYPE_NORMAL);
+    EXPECT_EQ(GetMoveType(MOVE_DRACO_METEOR), TYPE_DRAGON);
+}
+
+SINGLE_BATTLE_TEST("Cosmic type: Swift affects Dragon types while the option is off")
+{
+    GIVEN {
+        PLAYER(SPECIES_CLEFABLE);
+        OPPONENT(SPECIES_DRATINI);
+    } WHEN {
+        TURN { MOVE(player, MOVE_SWIFT); }
+    } SCENE {
+        HP_BAR(opponent);
+    }
 }
 
 SINGLE_BATTLE_TEST("Cosmic type: Swift is super effective against Steel types")
 {
     GIVEN {
+        gSaveBlock2Ptr->optionsCosmicType = TRUE;
         PLAYER(SPECIES_CLEFABLE);
         OPPONENT(SPECIES_REGISTEEL);
     } WHEN {
@@ -98,6 +133,7 @@ SINGLE_BATTLE_TEST("Cosmic type: Swift is super effective against Steel types")
 SINGLE_BATTLE_TEST("Cosmic type: Swift doesn't affect Dragon types")
 {
     GIVEN {
+        gSaveBlock2Ptr->optionsCosmicType = TRUE;
         PLAYER(SPECIES_CLEFABLE);
         OPPONENT(SPECIES_DRATINI);
     } WHEN {

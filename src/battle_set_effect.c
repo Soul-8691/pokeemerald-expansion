@@ -2547,6 +2547,8 @@ static u32 GetResistTypes(enum Type typeToCheck)
 
     for (u32 i = 0; i < NUMBER_OF_MON_TYPES; i++) // Find all types that resist.
     {
+        if (i == TYPE_COSMIC && !IsCosmicTypeEnabled())
+            continue;
         switch (GetTypeModifier(typeToCheck, i))
         {
         case UQ_4_12(0):

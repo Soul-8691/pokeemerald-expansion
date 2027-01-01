@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Gives Pokémon and moves the types they have in ../pokefirered's cosmic branch, plus a few more.
+"""Gives Pokémon and moves, for when the Cosmic Type option is on, the types they have in ../pokefirered's cosmic branch, plus a few more.
 
-Other forms follow the form that is listed there. Only types change: no Abilities, stats or learnsets.
+The types are written next to the
+original ones, as .cosmicTypes and .cosmicType. Other forms follow the form that is listed there. Only types change: no Abilities, stats or learnsets.
 Safe to run again:  python dev_scripts/cosmic_type/retype.py
 """
 import re
@@ -29,15 +30,16 @@ MOVES = """COMET_PUNCH SWIFT MOONLIGHT WISH METEOR_MASH COSMIC_POWER DOOM_DESIRE
     SPACIAL_REND LUNAR_DANCE LUNAR_BLESSING""".split()  # the last three are not in ../pokefirered
 
 
-def replace(text, start, field, value):
-    """Changes the first `field` after `start`, which must belong to the same entry"""
+def add_after(text, start, field, new_field, value):
+    """Writes `new_field` under the first `field` after `start`, which must belong to the same entry"""
     at = text.index(start)
-    line = re.compile(r"^( +)\.%s = .*?,( *\\)?$" % field, re.M).search(text, at + len(start))
+    line = re.compile(r"^( +)\.%s = .*?,( *\\)?\n" % field, re.M).search(text, at + len(start))
     assert "] =\n" not in text[at + len(start) + 2:line.start()], start
-    new = f"{line[1]}.{field} = {value},"
+    new = f"{line[1]}.{new_field} = {value},"
     if line[2]:
-        new = new.ljust(len(line[0]) - 1) + "\\"
-    return text[:line.start()] + new + text[line.end():]
+        new = new.ljust(len(line[0]) - 2) + "\\"
+    rest = re.sub(r"\A +\.%s = .*\n" % new_field, "", text[line.end():])  # from an earlier run
+    return text[:line.end()] + new + "\n" + rest
 
 
 def main():
@@ -48,7 +50,7 @@ def main():
             start = "#define MINIOR_MISC_INFO" if name == "MINIOR" else f"[SPECIES_{name}] ="
             if start in text:
                 types = ", ".join("TYPE_" + t for t in todo.pop(name).split())
-                text = replace(text, start, "types", f"MON_TYPES({types})")
+                text = add_after(text, start, "types", "cosmicTypes", f"MON_TYPES({types})")
         if text != old:
             path.write_bytes(text.encode())
     assert not todo, todo
@@ -56,7 +58,7 @@ def main():
     path = ROOT / "src/data/moves_info.h"
     text = old = path.read_bytes().decode()
     for name in MOVES:
-        text = replace(text, f"[MOVE_{name}] =", "type", "TYPE_COSMIC")
+        text = add_after(text, f"[MOVE_{name}] =", "type", "cosmicType", "TRUE")
     if text != old:
         path.write_bytes(text.encode())
 

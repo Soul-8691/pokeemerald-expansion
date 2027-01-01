@@ -867,28 +867,37 @@ static const struct WindowTemplate sWindowTemplate_TradingBoardRequestType = {
     .baseBlock = 0x0001
 };
 
+#define TRADING_BOARD_ORIGINAL_TYPES \
+    { gTypesInfo[TYPE_NORMAL].name,   TYPE_NORMAL         }, \
+    { gTypesInfo[TYPE_FIRE].name,     TYPE_FIRE           }, \
+    { gTypesInfo[TYPE_WATER].name,    TYPE_WATER          }, \
+    { gTypesInfo[TYPE_ELECTRIC].name, TYPE_ELECTRIC       }, \
+    { gTypesInfo[TYPE_GRASS].name,    TYPE_GRASS          }, \
+    { gTypesInfo[TYPE_ICE].name,      TYPE_ICE            }, \
+    { gTypesInfo[TYPE_GROUND].name,   TYPE_GROUND         }, \
+    { gTypesInfo[TYPE_ROCK].name,     TYPE_ROCK           }, \
+    { gTypesInfo[TYPE_FLYING].name,   TYPE_FLYING         }, \
+    { gTypesInfo[TYPE_PSYCHIC].name,  TYPE_PSYCHIC        }, \
+    { gTypesInfo[TYPE_FIGHTING].name, TYPE_FIGHTING       }, \
+    { gTypesInfo[TYPE_POISON].name,   TYPE_POISON         }, \
+    { gTypesInfo[TYPE_BUG].name,      TYPE_BUG            }, \
+    { gTypesInfo[TYPE_GHOST].name,    TYPE_GHOST          }, \
+    { gTypesInfo[TYPE_DRAGON].name,   TYPE_DRAGON         }, \
+    { gTypesInfo[TYPE_STEEL].name,    TYPE_STEEL          }, \
+    { gTypesInfo[TYPE_DARK].name,     TYPE_DARK           }, \
+    { gTypesInfo[TYPE_FAIRY].name,    TYPE_FAIRY          }, \
+    { gTypesInfo[TYPE_CRYSTAL].name,  TYPE_CRYSTAL        }
+
 // Subtract two from the total type count to handle in-battle types not for display
 static const struct ListMenuItem sTradingBoardTypes[NUMBER_OF_MON_TYPES - 2] = {
-    { gTypesInfo[TYPE_NORMAL].name,   TYPE_NORMAL         },
-    { gTypesInfo[TYPE_FIRE].name,     TYPE_FIRE           },
-    { gTypesInfo[TYPE_WATER].name,    TYPE_WATER          },
-    { gTypesInfo[TYPE_ELECTRIC].name, TYPE_ELECTRIC       },
-    { gTypesInfo[TYPE_GRASS].name,    TYPE_GRASS          },
-    { gTypesInfo[TYPE_ICE].name,      TYPE_ICE            },
-    { gTypesInfo[TYPE_GROUND].name,   TYPE_GROUND         },
-    { gTypesInfo[TYPE_ROCK].name,     TYPE_ROCK           },
-    { gTypesInfo[TYPE_FLYING].name,   TYPE_FLYING         },
-    { gTypesInfo[TYPE_PSYCHIC].name,  TYPE_PSYCHIC        },
-    { gTypesInfo[TYPE_FIGHTING].name, TYPE_FIGHTING       },
-    { gTypesInfo[TYPE_POISON].name,   TYPE_POISON         },
-    { gTypesInfo[TYPE_BUG].name,      TYPE_BUG            },
-    { gTypesInfo[TYPE_GHOST].name,    TYPE_GHOST          },
-    { gTypesInfo[TYPE_DRAGON].name,   TYPE_DRAGON         },
-    { gTypesInfo[TYPE_STEEL].name,    TYPE_STEEL          },
-    { gTypesInfo[TYPE_DARK].name,     TYPE_DARK           },
-    { gTypesInfo[TYPE_FAIRY].name,    TYPE_FAIRY          },
-    { gTypesInfo[TYPE_CRYSTAL].name,  TYPE_CRYSTAL        },
+    TRADING_BOARD_ORIGINAL_TYPES,
     { gTypesInfo[TYPE_COSMIC].name,   TYPE_COSMIC         },
+    { sText_Exit,                NUMBER_OF_MON_TYPES }
+};
+
+// Without Cosmic, while the Cosmic Type option is off
+static const struct ListMenuItem sTradingBoardTypesOriginal[NUMBER_OF_MON_TYPES - 3] = {
+    TRADING_BOARD_ORIGINAL_TYPES,
     { sText_Exit,                NUMBER_OF_MON_TYPES }
 };
 
@@ -897,6 +906,27 @@ static const struct ListMenuTemplate sMenuTemplate_TradingBoardRequestType = {
     .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
     .itemPrintFunc = NULL,
     .totalItems = ARRAY_COUNT(sTradingBoardTypes),
+    .maxShowed = 6,
+    .windowId = 0,
+    .header_X = 0,
+    .item_X = 8,
+    .cursor_X = 0,
+    .upText_Y = 1,
+    .cursorPal = 2,
+    .fillValue = 1,
+    .cursorShadowPal = 3,
+    .lettersSpacing = 0,
+    .itemVerticalPadding = 0,
+    .scrollMultiple = LIST_NO_MULTIPLE_SCROLL,
+    .fontId = FONT_NORMAL,
+    .cursorKind = CURSOR_BLACK_ARROW
+};
+
+static const struct ListMenuTemplate sMenuTemplate_TradingBoardRequestTypeOriginal = {
+    .items = sTradingBoardTypesOriginal,
+    .moveCursorFunc = ListMenuDefaultCursorMoveFunc,
+    .itemPrintFunc = NULL,
+    .totalItems = ARRAY_COUNT(sTradingBoardTypesOriginal),
     .maxShowed = 6,
     .windowId = 0,
     .header_X = 0,

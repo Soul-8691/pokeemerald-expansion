@@ -418,6 +418,7 @@ struct SpeciesInfo /*0xC4*/
     enum EggGroup eggGroups[EGG_GROUPS_PER_MON];
     enum Ability abilities[NUM_ABILITY_SLOTS]; // 3 abilities, no longer u8 because we have over 255 abilities now.
     u8 safariZoneFleeRate;
+    enum Type cosmicTypes[2]; // types while the Cosmic Type option is on, if not TYPE_NONE
 
     // Pokédex data
     u8 categoryName[13];
@@ -844,6 +845,7 @@ const u8 *GetSpeciesCategory(enum Species species);
 const u8 *GetSpeciesPokedexDescription(enum Species species);
 u32 GetSpeciesHeight(enum Species species);
 u32 GetSpeciesWeight(enum Species species);
+bool32 IsCosmicTypeEnabled(void);
 enum Type GetSpeciesType(enum Species species, u8 slot);
 enum Ability GetSpeciesAbility(enum Species species, u8 slot);
 u32 GetSpeciesBaseHP(enum Species species);

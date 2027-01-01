@@ -3103,7 +3103,7 @@ static void Task_RunUnionRoom(u8 taskId)
                                                   &uroom->tradeBoardMainWindowId,
                                                   &uroom->tradeBoardHeaderWindowId,
                                                   &sWindowTemplate_TradingBoardRequestType,
-                                                  &sMenuTemplate_TradingBoardRequestType);
+                                                  IsCosmicTypeEnabled() ? &sMenuTemplate_TradingBoardRequestType : &sMenuTemplate_TradingBoardRequestTypeOriginal);
         if (input != LIST_NOTHING_CHOSEN)
         {
             switch (input)

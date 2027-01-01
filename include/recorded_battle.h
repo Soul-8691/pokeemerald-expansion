@@ -24,7 +24,7 @@ struct RecordedBattleSave
     u16 battleScene:1;
     u16 textSpeed:3;
     u16 playersGender:4; // 1 bit per player; please don't hate me
-    u16 padding:1;
+    u16 cosmicType:1;
     u64 AI_scripts[MAX_BATTLERS_COUNT];
     u8 recordMixFriendName[PLAYER_NAME_LENGTH + 1];
     u8 recordMixFriendClass;
@@ -81,6 +81,7 @@ void RecordedBattle_SetFrontierPassFlagFromHword(u16 flags);
 u8 RecordedBattle_GetFrontierPassFlag(void);
 u8 GetBattleSceneInRecordedBattle(void);
 u8 GetTextSpeedInRecordedBattle(void);
+bool32 GetCosmicTypeInRecordedBattle(void);
 void RecordedBattle_CopyBattlerMoves(enum BattlerId battler);
 void RecordedBattle_CheckMovesetChanges(u8 mode);
 u64 GetAiScriptsInRecordedBattle(enum BattlerId battler);

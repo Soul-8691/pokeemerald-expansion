@@ -1302,6 +1302,15 @@ static const struct SearchOption sSearchOptions[] =
     [SEARCH_MODE]       = {sDexModeOptions,        2,  3, ARRAY_COUNT(sDexModeOptions) - 1},
 };
 
+static u32 GetLastSearchOption(u32 menuItem)
+{
+    u32 lastOption = sSearchOptions[menuItem].numOptions - 1;
+
+    if ((menuItem == SEARCH_TYPE_LEFT || menuItem == SEARCH_TYPE_RIGHT) && !IsCosmicTypeEnabled())
+        lastOption--; // TYPE_COSMIC is the last one
+    return lastOption;
+}
+
 const struct BgTemplate sSearchMenu_BgTemplate[] =
 {
     {
@@ -5401,7 +5410,7 @@ static void Task_HandleSearchParameterInput(u8 taskId)
     texts = sSearchOptions[menuItem].texts;
     cursorPos = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataCursorPos];
     scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
-    maxOption = sSearchOptions[menuItem].numOptions - 1;
+    maxOption = GetLastSearchOption(menuItem);
     if (JOY_NEW(A_BUTTON))
     {
         PlaySE(SE_PIN);
@@ -5799,7 +5808,7 @@ static bool8 SearchParamCantScrollUp(u8 taskId)
 {
     u8 menuItem = gTasks[taskId].tMenuItem;
     const s16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
-    u16 lastOption = sSearchOptions[menuItem].numOptions - 1;
+    u16 lastOption = GetLastSearchOption(menuItem);
 
     if (lastOption > MAX_SEARCH_PARAM_CURSOR_POS && *scrollOffset != 0)
         return FALSE;
@@ -5811,7 +5820,7 @@ static bool8 SearchParamCantScrollDown(u8 taskId)
 {
     u8 menuItem = gTasks[taskId].tMenuItem;
     const s16 *scrollOffset = &gTasks[taskId].data[sSearchOptions[menuItem].taskDataScrollOffset];
-    u16 lastOption = sSearchOptions[menuItem].numOptions - 1;
+    u16 lastOption = GetLastSearchOption(menuItem);
 
     if (lastOption > MAX_SEARCH_PARAM_CURSOR_POS && *scrollOffset < lastOption - MAX_SEARCH_PARAM_CURSOR_POS)
         return FALSE;

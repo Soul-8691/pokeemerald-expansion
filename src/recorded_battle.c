@@ -48,6 +48,7 @@ EWRAM_DATA u8 gRecordedBattleMultiplayerId = 0;
 EWRAM_DATA static u8 sFrontierPassFlag = 0;
 EWRAM_DATA static u8 sBattleScene = 0;
 EWRAM_DATA static u8 sTextSpeed = 0;
+EWRAM_DATA static bool8 sCosmicType = FALSE;
 EWRAM_DATA static u32 sBattleFlags = 0;
 EWRAM_DATA static u64 sAI_Scripts[MAX_BATTLERS_COUNT] = {0};
 EWRAM_DATA static struct Pokemon *sSavedParties = NULL;
@@ -350,6 +351,7 @@ bool32 MoveRecordedBattleToSaveData(void)
     battleSave->frontierBrainSymbol = sFrontierBrainSymbol;
     battleSave->battleScene = gSaveBlock2Ptr->optionsBattleSceneOff;
     battleSave->textSpeed = gSaveBlock2Ptr->optionsTextSpeed;
+    battleSave->cosmicType = !(sBattleFlags & BATTLE_TYPE_LINK) && gSaveBlock2Ptr->optionsCosmicType;
 
     if (TRAINER_BATTLE_PARAM.opponentA >= TRAINER_RECORD_MIXING_FRIEND && TRAINER_BATTLE_PARAM.opponentA < TRAINER_RECORD_MIXING_APPRENTICE)
     {
@@ -528,6 +530,7 @@ void SetVariablesForRecordedBattle(struct RecordedBattleSave *src)
     sFrontierBrainSymbol = src->frontierBrainSymbol;
     sBattleScene = src->battleScene;
     sTextSpeed = src->textSpeed;
+    sCosmicType = src->cosmicType;
 
     for (i = 0; i < PLAYER_NAME_LENGTH + 1; i++)
         sRecordMixFriendName[i] = src->recordMixFriendName[i];
@@ -640,6 +643,11 @@ u8 GetBattleSceneInRecordedBattle(void)
 u8 GetTextSpeedInRecordedBattle(void)
 {
     return sTextSpeed;
+}
+
+bool32 GetCosmicTypeInRecordedBattle(void)
+{
+    return sCosmicType;
 }
 
 void RecordedBattle_CopyBattlerMoves(enum BattlerId battler)
