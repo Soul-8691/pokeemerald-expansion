@@ -22,7 +22,7 @@ It starts from a port of [Pokémon Orange Islands](https://www.pokecommunity.com
 | Moon | Tileset added, no maps yet |
 | Effective level 100 | Planned |
 | UU to OU progression | Planned |
-| Roster of Gen 1–3 and later Cosmic Pokémon | Planned |
+| Roster of Gen 1–3, their later evolutions, and later Cosmic Pokémon | Planned |
 | Mega Evolution | Planned, forms already in the ROM |
 | Lovecraftian Fakemon and their locations | Planned |
 | Neural network battle AI | Planned, still being explored |
@@ -43,9 +43,10 @@ Mechanics follow Gen 3 standards. Among other things, a move's type decides whet
 
 ### The Pokémon
 
-Three groups of Pokémon will be obtainable:
+Four groups of Pokémon will be obtainable:
 
 - **Gens 1–3**
+- **Gen 4–9 evolutions and pre-evolutions** of those Pokémon, such as Weavile, Togekiss and Munchlax
 - **Cosmic Pokémon from Gens 4–9**, such as Cresselia, Lunala and Eternatus ([full list](#later-generations))
 - **Fakemon** based on H.P. Lovecraft's bestiary
 
