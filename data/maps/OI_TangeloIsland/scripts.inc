@@ -69,7 +69,7 @@ OI_TangeloIsland_EventScript_Trigger3_1:: @ 0x8945cae
 	removeobject 12
 	setflag FLAG_OI_LAPRAS_IN_THE_POOL
 	givemon SPECIES_LAPRAS, 10
-	setmonmove PARTY_SIZE+1, 0, MOVE_SURF
+	setmonmove PARTY_SIZE+1, 1, MOVE_SURF
 	waitmessage
 	waitfanfare
 	msgbox OI_TangeloIsland_Text_DoYouWantToGive2, MSGBOX_YESNO
@@ -409,7 +409,7 @@ OI_TangeloIsland_EventScript_Trigger2_1:: @ 0x8a672d1
 	removeobject 12
 	setflag FLAG_OI_LAPRAS_IN_THE_POOL
 	givemon SPECIES_LAPRAS, 10
-	setmonmove PARTY_SIZE+1, 0, MOVE_SURF
+	setmonmove PARTY_SIZE+1, 1, MOVE_SURF
 	waitmessage
 	waitfanfare
 	msgbox OI_TangeloIsland_Text_DoYouWantToGive, MSGBOX_YESNO
